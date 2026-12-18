@@ -66,6 +66,10 @@ function toArray(val) {
   return [val];
 }
 
+function safeIdSlug(id = "") {
+  return String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -341,11 +345,9 @@ function renderHeader() {
       (u) => `<button class="intent-pill ${ui.activeUseCase === u ? "active" : ""}" data-usecase="${u}">${u}</button>`
     ).join("");
 
-  $("#envModeLabel").textContent = ui.supabase
-    ? "雲端模式（已連線 Supabase 多人社群）"
-    : ui.serverOnline
-    ? "本機即時伺服器模式（支援一鍵抓取更新）"
-    : "靜態雲端模式（由 GitHub Actions 每小時整點自動更新）";
+  $("#envModeLabel").textContent = ui.serverOnline
+    ? "本機預覽伺服器模式（/admin/ 可管理來源）"
+    : "靜態預渲染 SEO 版（每日自動更新）";
 }
 
 function renderCard(item) {
@@ -371,7 +373,7 @@ function renderCard(item) {
         <h3 class="card-title">${escapeHtml(item.title)}</h3>
         <p class="card-oneliner">${escapeHtml(item.oneLiner || item.rawDescription || "")}</p>
         <div class="card-help-chip">
-          <strong>能幫我：</strong>${escapeHtml(item.howItHelpsMe || "點開看詳細應用與實戰 Prompt")}
+          <strong>台灣應用：</strong>${escapeHtml(item.taiwanUseCase || item.howItHelpsMe || "點開看詳細應用與實戰 Prompt")}
         </div>
         <div class="card-foot">
           <div style="display:flex; gap:6px; align-items:center;">
@@ -379,10 +381,9 @@ function renderCard(item) {
               ${icon("arrowUp", 13)}
               <span>${getUpvotes(item)}</span>
             </button>
-            <button class="btn btn-ghost btn-sm" data-open-id="${escapeHtml(item.id)}">
-              ${icon("social", 13)}
-              <span>${cCount}</span>
-            </button>
+            <a class="btn btn-ghost btn-sm" href="./p/${escapeHtml(safeIdSlug(item.id))}/" onclick="event.stopPropagation()" title="開啟獨立永久頁面">
+              獨立頁 ↗
+            </a>
           </div>
           <div style="display:flex; gap:4px; align-items:center;">
             <button class="btn btn-ghost btn-icon" data-bookmark="${escapeHtml(item.id)}" title="收藏">
@@ -702,12 +703,24 @@ function renderReader(id) {
       <strong>30 秒看懂：</strong>${escapeHtml(item.oneLiner || item.rawDescription || "")}
     </div>
 
+    ${
+      item.editorTake || item.taiwanUseCase
+        ? `<div style="background:#fff0ed; border-left:4px solid var(--brand); padding:12px 16px; border-radius:0 10px 10px 0; font-size:0.9rem;">
+            ${item.editorTake ? `<div><strong>編輯觀點：</strong>${escapeHtml(item.editorTake)}</div>` : ""}
+            ${item.taiwanUseCase ? `<div style="margin-top:4px;"><strong>台灣職場／創作應用：</strong>${escapeHtml(item.taiwanUseCase)}</div>` : ""}
+          </div>`
+        : ""
+    }
+
     <div>
       <h4 style="margin:0 0 8px;">它能做什麼？對我有什麼幫助？</h4>
       <p style="margin:0 0 10px; font-size:0.93rem;">${escapeHtml(item.howItHelpsMe || "")}</p>
       <ul style="margin:0; padding-left:20px; font-size:0.9rem; color:var(--ink-2);">
         ${toArray(item.whatItCanDo).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
       </ul>
+      <div style="margin-top:10px; font-size:0.8rem; color:var(--ink-3);">
+        資料來源：${escapeHtml(item.sourceName)}（本文為繁體中文整理導讀，完整內容請點擊下方前往原廠原文）
+      </div>
     </div>
 
     ${
@@ -726,9 +739,7 @@ function renderReader(id) {
       <div style="display:flex; gap:8px; align-items:center;">
         <button class="btn btn-outline btn-sm" id="readerPrevBtn">← 上一則</button>
         <button class="btn btn-outline btn-sm" id="readerNextBtn">下一則 →</button>
-        <button class="btn btn-outline btn-sm" id="readerGeminiBtn">
-          ${icon("sparkles", 14)} ${item.aiAnalyzed ? "重新導讀" : "Gemini 中文導讀"}
-        </button>
+        <a class="btn btn-outline btn-sm" href="./p/${escapeHtml(safeIdSlug(item.id))}/">獨立頁面 ↗</a>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         ${
@@ -737,7 +748,7 @@ function renderReader(id) {
             : ""
         }
         <a class="btn btn-dark btn-sm" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">
-          ${icon("external", 14)} 前往原始網頁
+          ${icon("external", 14)} 前往原始出處
         </a>
       </div>
     </div>
@@ -752,7 +763,6 @@ function renderReader(id) {
 
   $("#readerPrevBtn").addEventListener("click", () => stepReader(-1));
   $("#readerNextBtn").addEventListener("click", () => stepReader(1));
-  $("#readerGeminiBtn").addEventListener("click", () => enrichItemWithGemini(item.id));
 }
 
 function stepReader(delta) {
@@ -1091,7 +1101,8 @@ function closeSettingsModal() {
 
 // ---------- Event Binding ----------
 function bindEvents() {
-  $("#brandHomeBtn").addEventListener("click", () => {
+  $("#brandHomeBtn").addEventListener("click", (e) => {
+    e.preventDefault();
     ui.activeChannel = "all";
     ui.activeUseCase = "全部用途";
     ui.searchQuery = "";
@@ -1130,27 +1141,20 @@ function bindEvents() {
     renderAll();
   });
 
-  $("#refreshBtn").addEventListener("click", refreshFeedAction);
-  $("#openSettingsBtn").addEventListener("click", openSettingsModal);
-  $("#footerSettingsBtn").addEventListener("click", openSettingsModal);
-  $("#settingsCloseBtn").addEventListener("click", closeSettingsModal);
-
-  $("#exportFeedBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(feedData, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `ai-pulse-feed-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-
-  $("#saveSettingsBtn").addEventListener("click", () => {
-    settings.geminiApiKey = $("#geminiApiKeyInput").value.trim();
-    settings.geminiModel = $("#geminiModelSelect").value;
-    localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
-    closeSettingsModal();
-    showToast("設定已儲存！");
-  });
+  if ($("#newsletterForm")) {
+    $("#newsletterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = $("#newsletterEmail")?.value.trim();
+      if (!email) return;
+      if (PORTAL_CONFIG.newsletterActionUrl) {
+        window.open(`${PORTAL_CONFIG.newsletterActionUrl}?email=${encodeURIComponent(email)}`, "_blank", "noopener");
+      } else {
+        localStorage.setItem("ai_pulse_newsletter_email", email);
+        showToast(`已登記訂閱通知（${email}）！建議同時訂閱 RSS 搶先收到每小時更新`);
+      }
+      if ($("#newsletterEmail")) $("#newsletterEmail").value = "";
+    });
+  }
 
   $("#readerCloseBtn").addEventListener("click", closeReader);
   $("#readerOverlay").addEventListener("click", (e) => {
@@ -1213,7 +1217,6 @@ function bindEvents() {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (e.key === "Escape") {
       closeReader();
-      closeSettingsModal();
     } else if (ui.openItemId) {
       if (e.key.toLowerCase() === "j") stepReader(1);
       if (e.key.toLowerCase() === "k") stepReader(-1);

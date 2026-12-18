@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>站長管理後台｜AI 脈動日報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="../" style="color:inherit; text-decoration:none;">
+        <div class="brand-mark">AI</div>
+        <div>
+          <div class="brand-title">AI 脈動日報 · 站長後台</div>
+          <div class="brand-sub">僅供內部維護來源、排程與 API 設定使用</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="../">← 返回公開首頁</a>
+        <button id="adminRefreshBtn" class="btn btn-brand btn-sm hidden">↻ 本機立即抓取更新</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" style="max-width:960px;">
+    <div id="adminKpiGrid" class="admin-kpi-grid"></div>
+
+    <section style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px;">
+      <h2 style="margin:0 0 12px; font-size:1.1rem;">目前活躍追蹤來源（自動去重與熱度評分）</h2>
+      <div id="adminSourceBreakdown" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+
+    <section style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+      <h2 style="margin:0; font-size:1.1rem;">Gemini AI 引擎與整點快取設定</h2>
+      <p style="margin:0; font-size:0.86rem; color:var(--ink-2);">
+        雲端排程使用 GitHub Repository Secret（<code>GEMINI_API_KEY</code>）於伺服器端預先生成繁中導讀與靜態網頁，訪客不會看到此頁或金鑰。
+      </p>
+      <div class="form-group">
+        <label for="geminiApiKeyInput">本機備用 Gemini API Key（僅存於此瀏覽器本機）</label>
+        <input id="geminiApiKeyInput" class="form-input" type="password" placeholder="貼上你的 AIza... 金鑰" />
+      </div>
+      <div class="form-group">
+        <label for="geminiModelSelect">AI 解析模型（含自動備援鏈）</label>
+        <select id="geminiModelSelect" class="form-select">
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite（推薦：極速穩定）</option>
+          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（塞車時自動備援）</option>
+          <option value="gemini-4-neon">Gemini 4 Neon</option>
+          <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button id="exportFeedBtn" class="btn btn-outline btn-sm" type="button">匯出 feed.json 備份</button>
+        <button id="saveSettingsBtn" class="btn btn-brand">儲存本機設定</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    const STORAGE_SETTINGS = "ai_pulse_settings_v1";
+    const $ = (s) => document.querySelector(s);
+    const showToast = (msg) => {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3000);
+    };
+
+    const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    let feedData = { items: [], stats: {} };
+
+    async function load() {
+      let localOnline = false;
+      if (isLocal) {
+        try {
+          const h = await fetch("/api/health", { cache: "no-store" });
+          localOnline = h.ok;
+        } catch {}
+      }
+      if (localOnline) {
+        $("#adminRefreshBtn").classList.remove("hidden");
+        $("#adminRefreshBtn").addEventListener("click", async () => {
+          $("#adminRefreshBtn").disabled = true;
+          $("#adminRefreshBtn").textContent = "抓取中...";
+          const r = await fetch("/api/refresh-all", { method: "POST" });
+          if (r.ok) {
+            feedData = await r.json();
+            renderStats();
+            showToast("本機資料已更新！");
+          }
+          $("#adminRefreshBtn").disabled = false;
+          $("#adminRefreshBtn").textContent = "↻ 本機立即抓取更新";
+        });
+      }
+
+      const res = await fetch(localOnline ? "/api/feed" : "../data/feed.json", { cache: "no-store" });
+      if (res.ok) feedData = await res.json();
+      renderStats();
+
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || "{}");
+        if (s.geminiApiKey) $("#geminiApiKeyInput").value = s.geminiApiKey;
+        if (s.geminiModel) $("#geminiModelSelect").value = s.geminiModel;
+      } catch {}
+    }
+
+    function renderStats() {
+      const items = feedData.items || [];
+      const st = feedData.stats || {};
+      const counts = {};
+      for (const it of items) counts[it.sourceName] = (counts[it.sourceName] || 0) + 1;
+
+      $("#adminKpiGrid").innerHTML = `
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${st.sourceCount || Object.keys(counts).length} 源</div><div class="admin-kpi-lbl">活躍來源數</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${items.length} 則</div><div class="admin-kpi-lbl">收錄情報總數</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${st.mergedDuplicates || 0} 則</div><div class="admin-kpi-lbl">自動去重合併</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${items.filter((i) => i.aiAnalyzed).length} 則</div><div class="admin-kpi-lbl">已完成中文導讀</div></div>
+      `;
+
+      $("#adminSourceBreakdown").innerHTML = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<div class="admin-source-row"><strong>${k}</strong><span class="tag-pill tag-use">${v} 則</span></div>`)
+        .join("");
+    }
+
+    $("#saveSettingsBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify({
+        geminiApiKey: $("#geminiApiKeyInput").value.trim(),
+        geminiModel: $("#geminiModelSelect").value
+      }));
+      showToast("設定已儲存於本機！");
+    });
+
+    $("#exportFeedBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(feedData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai-pulse-feed-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    load();
+  </script>
+</body>
+</html>

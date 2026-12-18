@@ -218,6 +218,9 @@ try {
                 Send-JsonResponse -Response $res -StatusCode 403 -Object @{ error = "Forbidden" }
                 continue
             }
+            if (Test-Path $fullPath -PathType Container) {
+                $fullPath = Join-Path $fullPath "index.html"
+            }
             if (-not (Test-Path $fullPath -PathType Leaf)) {
                 Send-JsonResponse -Response $res -StatusCode 404 -Object @{ error = "Not Found" }
                 continue

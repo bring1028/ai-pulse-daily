@@ -500,6 +500,8 @@ const ANALYSIS_SCHEMA = {
   properties: {
     zhTitle: { type: "string" },
     oneLiner: { type: "string" },
+    editorTake: { type: "string", description: "台灣編輯一句話觀點：點出這件事為什麼重要或背後提醒（35字內）" },
+    taiwanUseCase: { type: "string", description: "台灣上班族、自由工作者或創作者的具體應用情境（45字內）" },
     useCases: {
       type: "array",
       items: {
@@ -512,7 +514,7 @@ const ANALYSIS_SCHEMA = {
     copyPrompt: { type: "string" },
     readiness: { type: "string", enum: ["開箱即用", "需簡單設定", "進階開發"] }
   },
-  required: ["zhTitle", "oneLiner", "useCases", "whatItCanDo", "howItHelpsMe", "copyPrompt", "readiness"]
+  required: ["zhTitle", "oneLiner", "editorTake", "taiwanUseCase", "useCases", "whatItCanDo", "howItHelpsMe", "copyPrompt", "readiness"]
 };
 
 async function callGemini(prompt, schema) {
@@ -610,6 +612,8 @@ async function main() {
       if (res) {
         item.title = res.zhTitle || item.title;
         item.oneLiner = res.oneLiner;
+        item.editorTake = res.editorTake || "";
+        item.taiwanUseCase = res.taiwanUseCase || "";
         item.useCases = res.useCases?.length ? res.useCases : item.useCases;
         item.whatItCanDo = res.whatItCanDo || item.whatItCanDo;
         item.howItHelpsMe = res.howItHelpsMe || item.howItHelpsMe;

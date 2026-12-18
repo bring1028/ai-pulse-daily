@@ -1,4 +1,4 @@
-name: Hourly AI Pulse Auto-Update & Deploy
+name: Hourly AI Pulse Auto-Update & SSG Deploy
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Fetch latest AI news, videos, social posts & summarize with Gemini
         env:
@@ -59,13 +59,21 @@ jobs:
         with:
           ref: main
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build Static Site (SSG HTML + /p/<id>/ + sitemap.xml + rss.xml)
+        run: node .github/scripts/build-ssg.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site artifact
+      - name: Upload built _site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment

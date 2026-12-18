@@ -1,10 +1,10 @@
 // 公開網站前端設定（可安全提交至 GitHub）
-// 若要啟用跨裝置真實多人「登入帳號 / 按讚投票 / 留言討論」，請依 DEPLOY_GUIDE.md 填入免費 Supabase 資訊
-
 export const PORTAL_CONFIG = {
   siteName: "AI 脈動日報",
-  siteTagline: "每小時整點更新 · 新聞 × 影片 × 社群 × 實戰工具",
-  // 留空時會自動以本機互動模式運作；填入後自動升級為 Supabase 雲端多人社群模式
+  siteTagline: "給台灣上班族與創作者的每日 AI 實用指南",
+  siteBaseUrl: "https://bring1028.github.io/ai-pulse-daily",
+  // 若有 Substack / MailerLite 訂閱表單網址可填入此處；留空則提供 RSS 訂閱與本機試用提醒
+  newsletterActionUrl: "",
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
