@@ -152,7 +152,8 @@ async function initBackendConnections() {
     if (savedCom) community = { ...community, ...JSON.parse(savedCom) };
   } catch {}
 
-  if (window.location.protocol.startsWith("http")) {
+  const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  if (isLocalHost && window.location.protocol.startsWith("http")) {
     try {
       const h = await fetch("/api/health", { cache: "no-store" });
       if (h.ok) {
