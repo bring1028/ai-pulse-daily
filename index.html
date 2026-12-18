@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 脈動日報｜每小時整點更新 AI 新聞・影片・社群・實用工具</title>
+  <meta name="description" content="每小時整點自動匯整全球與台灣 AI 科技新聞、YouTube 精選影片、社群熱議貼文與免費實用工具，30 秒看懂每個 AI 技術能幫你做什麼。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 1. Breaking Live Pulse Bar -->
+  <div class="pulse-bar">
+    <div class="container pulse-bar-inner">
+      <div class="pulse-live">
+        <span class="live-dot"></span>
+        <span>LIVE 每小時整點更新</span>
+        <span id="lastUpdatedBadge" style="font-weight:400; color:#a1a1aa;">· 更新中</span>
+      </div>
+      <div id="breakingTicker" class="pulse-ticker" title="點擊閱讀最新頭條">
+        正在載入最新 AI 脈動頭條...
+      </div>
+      <div class="pulse-countdown">
+        <span class="ic-slot" data-ic="clock"></span>
+        <span>下次整點更新：<strong id="countdownText">--:--</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Media Portal Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-mark">AI</div>
+        <div>
+          <div class="brand-title">AI 脈動日報</div>
+          <div class="brand-sub">新聞 × 影片 × 社群 × 實戰工具</div>
+        </div>
+      </div>
+
+      <nav id="channelNav" class="channel-nav" aria-label="內容頻道"></nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <span class="s-ic ic-slot" data-ic="search"></span>
+          <input id="searchInput" type="search" placeholder="搜尋新聞、影片、工具或痛點..." />
+        </div>
+        <button id="savedTabBtn" class="btn btn-outline btn-sm">
+          <span class="ic-slot" data-ic="bookmark"></span>
+          <span>收藏 (<span id="savedCountBadge">0</span>)</span>
+        </button>
+        <button id="openSettingsBtn" class="btn btn-outline btn-sm" title="來源訂閱與整點排程管理">
+          <span class="ic-slot" data-ic="settings"></span>
+          <span>來源管理</span>
+        </button>
+        <button id="refreshBtn" class="btn btn-brand btn-sm">
+          <span class="ic-slot" data-ic="refresh"></span>
+          <span id="refreshBtnText">立即更新</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Use-Case Intent Strip -->
+    <div class="intent-bar">
+      <div class="container intent-inner">
+        <div id="intentPills" class="intent-pills">
+          <span class="intent-label">你今天想用 AI 做什麼：</span>
+        </div>
+        <div class="sort-group">
+          <select id="sortSelect" class="select-sm" aria-label="排序方式">
+            <option value="latest">最新發布優先</option>
+            <option value="popular">熱度／推數最高</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4. Main Content -->
+  <main class="container main-content">
+    <!-- Hero Magazine Section (Shown on All Overview) -->
+    <section id="heroSection" class="hero-grid" aria-label="今日頭條與 60 秒速讀"></section>
+
+    <!-- Dynamic Portal Sections or Filtered Channel Grid -->
+    <div id="portalBody" style="display:flex; flex-direction:column; gap:36px;"></div>
+
+    <div id="emptyState" class="hidden" style="text-align:center; padding:56px 20px; background:var(--surface); border:1px dashed var(--border-strong); border-radius:16px;">
+      <h3 style="margin:0 0 6px;">目前沒有符合條件的情報</h3>
+      <p style="margin:0; color:var(--ink-3);">試著切換上方的頻道分類、清除搜尋文字，或點擊「立即抓取更新」。</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;">
+      <div>
+        <strong>AI 脈動日報 (AI Pulse Daily)</strong> · 每日每小時整點（:00）自動匯整全球與台灣 AI 新聞、YouTube、社群與開源專案。
+      </div>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <span id="envModeLabel">模式偵測中...</span>
+        <button id="footerSettingsBtn" class="btn btn-outline btn-sm">設定與雲端整點教學</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reader & Community Modal -->
+  <div id="readerOverlay" class="overlay hidden" aria-hidden="true">
+    <div class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <div class="modal-head">
+        <div id="readerHeadBadges" class="meta-row"></div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button id="readerShareBtn" class="btn btn-outline btn-sm">
+            <span class="ic-slot" data-ic="share"></span>
+            <span>分享</span>
+          </button>
+          <button id="readerBookmarkBtn" class="btn btn-outline btn-sm">收藏</button>
+          <button id="readerCloseBtn" class="btn btn-ghost btn-icon" aria-label="關閉">
+            <span class="ic-slot" data-ic="x"></span>
+          </button>
+        </div>
+      </div>
+      <div id="readerBody" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Sources & Hourly Scheduler Admin Modal (Matches Figma Screen 03) -->
+  <div id="settingsOverlay" class="overlay hidden" aria-hidden="true">
+    <div class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="settingsModalTitle" style="margin:0;">來源訂閱與整點自動化管理後台</h3>
+          <div style="font-size:0.78rem; color:var(--ink-3); margin-top:2px;">免登入純媒體架構 · GitHub Actions 每小時 :00 自動更新並快取 Gemini 中文導讀</div>
+        </div>
+        <button id="settingsCloseBtn" class="btn btn-ghost btn-icon" aria-label="關閉">
+          <span class="ic-slot" data-ic="x"></span>
+        </button>
+      </div>
+      <div class="modal-scroll">
+        <div id="adminKpiGrid" class="admin-kpi-grid"></div>
+
+        <div>
+          <h4 style="margin:0 0 10px;">目前活躍追蹤來源（17+ 跨平台來源）</h4>
+          <div id="adminSourceBreakdown" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div style="background:var(--surface-alt); padding:14px 16px; border-radius:12px; font-size:0.85rem;">
+          <strong>雲端無伺服器整點 (:00) 架構說明：</strong>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            <li><strong>GitHub Actions 排程</strong>：<code>.github/workflows/hourly-update.yml</code> 每小時整點執行 <code>update-feed.mjs</code>，並用 <code>GEMINI_API_KEY</code> Secret 預先翻譯快取寫入 <code>data/feed.json</code>，訪客免等即可秒開。</li>
+            <li><strong>免費託管部署</strong>：可直接連接 Cloudflare Pages 或 Vercel（詳見 <code>DEPLOY_GUIDE.md</code>）。</li>
+          </ul>
+        </div>
+
+        <div class="form-group">
+          <label for="geminiApiKeyInput">個人備用 Gemini API Key（選填：用於在本機即時補翻尚未翻譯的項目）</label>
+          <input id="geminiApiKeyInput" class="form-input" type="password" placeholder="貼上你的 AIza... 金鑰" />
+        </div>
+
+        <div class="form-group">
+          <label for="geminiModelSelect">AI 解析模型（含自動備援鏈）</label>
+          <select id="geminiModelSelect" class="form-select">
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite（推薦：極速穩定）</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（塞車時自動備援）</option>
+            <option value="gemini-4-neon">Gemini 4 Neon</option>
+            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button id="exportFeedBtn" class="btn btn-outline btn-sm" type="button">匯出 feed.json 備份</button>
+          <button id="saveSettingsBtn" class="btn btn-brand">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
