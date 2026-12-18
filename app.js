@@ -1150,9 +1150,18 @@ function bindEvents() {
         window.open(`${PORTAL_CONFIG.newsletterActionUrl}?email=${encodeURIComponent(email)}`, "_blank", "noopener");
       } else {
         localStorage.setItem("ai_pulse_newsletter_email", email);
-        showToast(`已登記訂閱通知（${email}）！建議同時訂閱 RSS 搶先收到每小時更新`);
+        showToast(`已登記訂閱通知（${email}）！`);
       }
       if ($("#newsletterEmail")) $("#newsletterEmail").value = "";
+    });
+  }
+
+  if ($("#footerRssLink")) {
+    $("#footerRssLink").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const rssUrl = new URL("./rss.xml", window.location.href).href;
+      await navigator.clipboard.writeText(rssUrl);
+      showToast("已複製 RSS 訂閱網址！可貼至 Feedly 或 Folo 等閱讀器");
     });
   }
 
