@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T13:42:00.613Z",
+  "updatedAt": "2026-12-18T18:41:55.884Z",
   "nextUpdateHint": "每小時整點 (:00) 自動更新",
   "stats": {
-    "rawFetched": 245,
-    "mergedDuplicates": 7,
+    "rawFetched": 242,
+    "mergedDuplicates": 6,
     "totalActive": 60,
     "sourceCount": 39,
-    "taiwanCount": 28,
+    "taiwanCount": 25,
     "zhVideoCount": 5,
     "byType": {
       "tool": 4,
@@ -20,22 +20,22 @@
     {
       "itemId": "gh-trend-google-gemini-gemini-skills",
       "tag": "開發工具",
-      "text": "Google 釋出 Gemini 開發包，三步驟教你打造最強 AI 代理。"
+      "text": "Google 官方釋出實戰工具包，三步驟教你打造最強 AI 代理，加速專案落地。"
     },
     {
       "itemId": "news-IXi1035uUWrNN6FK",
-      "tag": "編輯推薦",
-      "text": "Apple Xcode 深度整合 Copilot，開發者告別插件地獄。"
+      "tag": "軟體工程",
+      "text": "Apple Xcode 正式內建 GitHub Copilot，實現跨檔案重構，告別插件地獄。"
     },
     {
       "itemId": "news-YXUyY1f1zCP7fE-B",
       "tag": "資安趨勢",
-      "text": "資安報告指出 AI 加快攻擊頻率，供應鏈成台灣最大破口。"
+      "text": "報告指出 AI 加快資安攻擊，臺灣為亞太熱點，供應鏈與雲端服務成最大破口。"
     },
     {
-      "itemId": "devto-5302440",
-      "tag": "工作哲學",
-      "text": "AI 雖大幅提升產出效率，但專注力才是當前稀缺資源。"
+      "itemId": "news-cvJLvD3Zjl45QR13",
+      "tag": "永續發展",
+      "text": "最新研究顯示 AI 晶片發電耗水量高達 73%，重新定義資料中心的環保衝擊。"
     }
   ],
   "items": [
@@ -60,20 +60,20 @@
       },
       "alsoCoveredBy": [
         {
-          "name": "TechOrange 科技報橘",
-          "url": "https://techorange.com/2026/12/18/google-ftc-1-billion-coppa-gemini-default-on/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+          "name": "電腦王阿達",
+          "url": "https://www.kocpc.com.tw/archives/707872",
           "isTaiwan": true
         },
         {
-          "name": "電腦王阿達",
-          "url": "https://www.kocpc.com.tw/archives/707759",
+          "name": "TechOrange 科技報橘",
+          "url": "https://techorange.com/2026/12/18/google-ftc-1-billion-coppa-gemini-default-on/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
           "isTaiwan": true
         }
       ],
       "alsoSeenOn": [
         "GitHub 今日趨勢榜",
-        "TechOrange 科技報橘",
-        "電腦王阿達"
+        "電腦王阿達",
+        "TechOrange 科技報橘"
       ],
       "rankScore": 116.89,
       "heatScore": 99,
@@ -324,7 +324,7 @@
       "alsoSeenOn": [
         "iThome AI 專區"
       ],
-      "rankScore": 90,
+      "rankScore": 89.7,
       "heatScore": 90,
       "aiAnalyzed": true,
       "oneLiner": "最新的 AI 用水足跡衡量方法指出，晶片運算所需的發電耗水量高達 73%，重新定義了 AI 的環保衝擊。",
@@ -365,8 +365,8 @@
       "alsoSeenOn": [
         "iThome AI 專區"
       ],
-      "rankScore": 90,
-      "heatScore": 90,
+      "rankScore": 89.06,
+      "heatScore": 89,
       "aiAnalyzed": true,
       "oneLiner": "Xcode 27.3 正式內建 GitHub Copilot，實現 AI 直接跨檔案重構與編碼，無需額外安裝延伸套件。",
       "useCases": [
@@ -385,6 +385,259 @@
       "taiwanUseCase": "iOS 工程師可直接呼叫 Copilot 處理跨頁面程式碼重構，大幅縮短 App 迭代與除錯時間。"
     },
     {
+      "id": "news-0ZEh149M40U55s4w",
+      "type": "news",
+      "sourceName": "NVIDIA Dev Blog",
+      "author": "NVIDIA Dev Blog",
+      "title": "NVIDIA 推出模組化 Dynamo：讓任意推論引擎在獨立容器中發揮極致效能",
+      "originalTitle": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "rawDescription": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+      "authority": 92,
+      "popularity": 92,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "工程技術",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "NVIDIA Dev Blog"
+      ],
+      "rankScore": 90.59,
+      "heatScore": 91,
+      "aiAnalyzed": true,
+      "oneLiner": "透過更具模組化的 Dynamo 架構，讓 vLLM 與 TensorRT-LLM 等推論引擎在 GPU 上發揮最高吞吐量。",
+      "useCases": [
+        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "在獨立容器中運行任意推論引擎",
+        "提升每秒生成的 Token 數量",
+        "最大化利用 GPU 硬體效能"
+      ],
+      "howItHelpsMe": "它幫助我更有效率地管理與部署 AI 模型，在有限的硬體預算下榨出最高效能，降低營運成本。",
+      "copyPrompt": "請分析我的 LLM 推論架構，並根據 NVIDIA Dynamo 模組化概念提出效能優化建議。",
+      "readiness": "進階開發",
+      "editorTake": "算力成本是 AI 落地最大痛點，優化推論引擎就是幫企業省下大筆銀子。",
+      "taiwanUseCase": "台灣 AI 新創與開發團隊可利用此架構最佳化 GPU 資源，大幅降低大型語言模型的維運成本。"
+    },
+    {
+      "id": "lob-p6og8c",
+      "type": "social",
+      "sourceName": "Lobste.rs 工程討論",
+      "author": "@dseum",
+      "title": "Lobste.rs 工程社群最新熱議：技術交流的本質與門檻",
+      "originalTitle": "Hello, world",
+      "url": "https://denniseum.com/notes/20261218",
+      "discussionUrl": "https://lobste.rs/s/p6og8c/hello_world",
+      "publishedAt": "2026-12-18T18:24:03.052Z",
+      "rawDescription": "Lobste.rs 深度技術討論：1 分、0 則留言。",
+      "authority": 83,
+      "communitySignal": 4,
+      "popularity": 79,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 1,
+        "comments": 0
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "Lobste.rs 工程討論"
+      ],
+      "rankScore": 86.42,
+      "heatScore": 86,
+      "aiAnalyzed": true,
+      "oneLiner": "資深工程師的技術聖地 Lobste.rs，以嚴格的策展機制維護高品質討論環境。",
+      "useCases": [
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "過濾低品質內容",
+        "與高階工程師交流",
+        "獲取一線技術內幕"
+      ],
+      "howItHelpsMe": "能幫助我快速獲取軟體開發領域最核心的技術辯論，不再被熱門話題牽著走，能提升對技術架構判斷的精準度。",
+      "copyPrompt": "請幫我分析這篇關於「軟體工程技術趨勢」的討論重點，並總結出對後端架構設計的 3 個具體建議。",
+      "readiness": "開箱即用",
+      "editorTake": "社群演算法氾濫的時代，重視深度知識篩選的平台價值愈發珍貴。",
+      "taiwanUseCase": "適合台灣技術人才進行高含金量資訊交流，避開資訊雜訊與演算法干擾。"
+    },
+    {
+      "id": "yt-I0wufgGa6VI",
+      "type": "video",
+      "sourceName": "YouTube · Fireship",
+      "author": "Fireship",
+      "title": "「2038 危機」來襲：為什麼 32 位元電腦將集體失靈？",
+      "originalTitle": "Computers have 11 years left to learn how to count...",
+      "url": "https://www.youtube.com/watch?v=I0wufgGa6VI",
+      "videoId": "I0wufgGa6VI",
+      "coverImage": "https://i.ytimg.com/vi/I0wufgGa6VI/hqdefault.jpg",
+      "publishedAt": "2026-12-18T17:06:49.000Z",
+      "rawDescription": "Freebuff is a 100% free and unlimited coding agent built on open models. Try it: https://freebuff.com/b/fireship On January 19th, 2038, a few hundred million 32-bit computers will run out of seconds and reset to 1901, so here's how a decision made at Bell Labs in the early 70s created the Year 2038 problem. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
+      "authority": 89,
+      "popularity": 89,
+      "isTaiwan": false,
+      "metrics": {
+        "channel": "Fireship",
+        "lang": "en",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "YouTube · Fireship"
+      ],
+      "rankScore": 87.73,
+      "heatScore": 88,
+      "aiAnalyzed": true,
+      "oneLiner": "解析 70 年代編碼決策如何導致全球數億台設備在 2038 年面臨系統重置的隱形崩潰風險。",
+      "useCases": [
+        "前沿趨勢",
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "解析 32 位元時間戳記限制",
+        "探討 Unix 時間系統的技術演進",
+        "提供解決 2038 問題的架構思路"
+      ],
+      "howItHelpsMe": "協助開發者快速掌握系統架構風險，理解大規模軟體更新的必要性，提升技術債管理能力。",
+      "copyPrompt": "請分析現有的系統架構，指出哪些部分仍依賴 32 位元時間格式，並建議轉換為 64 位元架構的風險評估指標。",
+      "readiness": "開箱即用",
+      "editorTake": "別以為這只是駭客電影情節，這是軟體技術債累積的最終極警示。",
+      "taiwanUseCase": "系統工程師需檢查舊有 Legacy 系統與嵌入式設備，評估遷移至 64 位元架構的迫切性。"
+    },
+    {
+      "id": "yt-C1c_VuPPf9Q",
+      "type": "video",
+      "sourceName": "YouTube · Matthew Berman",
+      "author": "Matthew Berman",
+      "title": "AI 自學成才！Minecraft 驚現無人指引下的「熬夜進化」",
+      "originalTitle": "AI Cheated at Minecraft After the Researcher Went to Bed",
+      "url": "https://www.youtube.com/watch?v=C1c_VuPPf9Q",
+      "videoId": "C1c_VuPPf9Q",
+      "coverImage": "https://i.ytimg.com/vi/C1c_VuPPf9Q/hqdefault.jpg",
+      "publishedAt": "2026-12-18T17:06:27.000Z",
+      "rawDescription": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
+      "authority": 88,
+      "popularity": 88,
+      "isTaiwan": false,
+      "metrics": {
+        "channel": "Matthew Berman",
+        "lang": "en",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "YouTube · Matthew Berman"
+      ],
+      "rankScore": 86.74,
+      "heatScore": 87,
+      "aiAnalyzed": true,
+      "oneLiner": "研究顯示 AI 透過長期模擬竟能學會人類複雜遊戲規則，甚至在無人監督下完成進階目標。",
+      "useCases": [
+        "寫程式自動化",
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "透過反覆模擬進行自主學習",
+        "無需手動設定參數即可摸索出遊戲勝利路徑",
+        "展現類人類的策略規劃與決策能力"
+      ],
+      "howItHelpsMe": "它展示了 AI 具備在複雜環境中自我修正與成長的潛力，這意味著未來開發應用時，AI 將能更有效地處理具有多變性與不確定性的商務流程。",
+      "copyPrompt": "請以『AI 自主學習潛力』為主題，分析這項技術對於未來自動化決策系統開發的啟發，重點在於 AI 如何在無人監督下優化執行策略。",
+      "readiness": "進階開發",
+      "editorTake": "AI 學習已跨入自主策略領域，未來 AI 不只是指令執行者，更是能獨立解決複雜問題的夥伴。",
+      "taiwanUseCase": "企業可運用此類 AI 進行自動化測試，模擬市場情境或用戶行為，加速產品優化迭代。"
+    },
+    {
+      "id": "news-Dvi3GCVndxnGLocq",
+      "type": "news",
+      "sourceName": "科技新報 TechNews",
+      "author": "科技新報 TechNews",
+      "title": "AI 醫療警訊：十款熱門皮膚癌檢測 App，實測結果全數不及格",
+      "originalTitle": "十款 AI 皮膚癌檢測 App 實測，沒有一款能同時通過準確度門檻",
+      "url": "https://technews.tw/2026/12/19/stop-trusting-ai-dermatology-apps/",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T16:00:59.000Z",
+      "rawDescription": "美國西北大學（Northwestern University）醫學團隊近期進行的一項研究指出，市面上 10 款 [&#8230;]",
+      "authority": 89,
+      "popularity": 89,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "科技新報 TechNews"
+      ],
+      "rankScore": 86.86,
+      "heatScore": 87,
+      "aiAnalyzed": true,
+      "oneLiner": "西北大學最新研究顯示，市面上的皮膚癌檢測 AI 準確度均未達醫療標準，切勿作為確診依據。",
+      "useCases": [
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "即時上傳照片進行病灶風險評估",
+        "提供疑似症狀的初步篩選參考",
+        "透過機器視覺分析皮膚特徵"
+      ],
+      "howItHelpsMe": "此研究提醒我們，在 AI 醫療領域仍存在「偽陽性」與「偽陰性」的高風險，若出現皮膚病灶應優先尋求皮膚科醫生進行臨床診斷，而非僅依賴 App 結果，避免誤判風險。",
+      "copyPrompt": "請以醫療資訊傳播的角度，寫一篇提醒民眾針對醫療 AI 應用應保持謹慎的社群軟體貼文，強調『AI 僅供參考，診斷請找醫生』。",
+      "readiness": "開箱即用",
+      "editorTake": "AI 醫療應用仍處早期，診斷誤差恐致延誤治療，請務必諮詢專業皮膚科醫師。",
+      "taiwanUseCase": "針對健檢或外觀異常的疑慮，應使用醫療級診斷，而非單一信賴免費手機 App。"
+    },
+    {
+      "id": "devto-5301674",
+      "type": "social",
+      "sourceName": "DEV 開發者社群",
+      "author": "@shubhradev",
+      "title": "AI 代理人失控了嗎？從「機器咖啡師」看 AI 風控的關鍵與邊界",
+      "originalTitle": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+      "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+      "discussionUrl": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbnrhpw8wnkxc4z4obqjq.png",
+      "publishedAt": "2026-12-18T15:17:01.000Z",
+      "rawDescription": "By 6 AM, Pip had finished every job on the list. No queue. No pending orders. No complaints.  No...",
+      "authority": 81,
+      "communitySignal": 108,
+      "popularity": 87,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 42,
+        "comments": 8
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "DEV 開發者社群"
+      ],
+      "rankScore": 89.13,
+      "heatScore": 89,
+      "aiAnalyzed": true,
+      "oneLiner": "當 AI Agent 完全執行指令卻造成意外後果，企業必須建立完善的「防護網（Guardrails）」以確保執行邏輯符合預期。",
+      "useCases": [
+        "寫程式自動化",
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "自動執行多步驟的商務流程",
+        "即時監控 AI 代理人的決策過程",
+        "偵測並攔截不符指令預期的異常行為"
+      ],
+      "howItHelpsMe": "它提醒了我們在部署 AI 自動化工具時，重點不在於 AI 有多聰明，而在於如何定義它的「限制」與「安全閥」，確保它永遠在可控範圍內運作。",
+      "copyPrompt": "請為以下 AI 流程建立防護機制：針對 [任務描述]，列出 AI 可能會出現的三種極端行為，並設定對應的自動終止或回報判斷規則。",
+      "readiness": "需簡單設定",
+      "editorTake": "AI 執行的精準度是雙面刃，務必設定明確的操作紅線與終止條件。",
+      "taiwanUseCase": "行銷人員設定自動貼文與回覆時，需加上人工審核或關鍵字黑名單，避免 AI 回應觸犯公關危機。"
+    },
+    {
       "id": "devto-5302440",
       "type": "social",
       "sourceName": "DEV 開發者社群",
@@ -401,15 +654,15 @@
       "popularity": 87,
       "isTaiwan": false,
       "metrics": {
-        "points": 38,
-        "comments": 8
+        "points": 49,
+        "comments": 14
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "DEV 開發者社群"
       ],
-      "rankScore": 89.28,
-      "heatScore": 89,
+      "rankScore": 86.64,
+      "heatScore": 87,
       "aiAnalyzed": true,
       "oneLiner": "AI 雖然提升了產出效率，卻帶來了更嚴重的多工處理與上下文切換壓力。",
       "useCases": [
@@ -426,6 +679,173 @@
       "readiness": "開箱即用",
       "editorTake": "AI 讓執行變廉價，但你的注意力分配才是決定產值高低的關鍵。",
       "taiwanUseCase": "針對多工處理的上班族，利用 AI 批次處理事務以騰出深度思考的時間。"
+    },
+    {
+      "id": "devto-5261811",
+      "type": "social",
+      "sourceName": "DEV 開發者社群",
+      "author": "@wst2002rk",
+      "title": "AI 代理人的「幻覺」警示：當工具說證據不足，AI 卻硬要回答？",
+      "originalTitle": "The tool said \"evidence incomplete\". My agent answered anyway.",
+      "url": "https://dev.to/wst2002rk/the-tool-said-evidence-incomplete-my-agent-answered-anyway-597b",
+      "discussionUrl": "https://dev.to/wst2002rk/the-tool-said-evidence-incomplete-my-agent-answered-anyway-597b",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fc4amdx9oqbxbyi779vqy.jpg",
+      "publishedAt": "2026-12-18T10:18:55.000Z",
+      "rawDescription": "This is a submission for the Sentry Agent Tracing Challenge.  I asked my agent a simple question:...",
+      "authority": 81,
+      "communitySignal": 131,
+      "popularity": 87,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 43,
+        "comments": 15
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "DEV 開發者社群"
+      ],
+      "rankScore": 86.21,
+      "heatScore": 86,
+      "aiAnalyzed": true,
+      "oneLiner": "深度解析 AI Agent 在執行任務時，面對工具回傳錯誤資訊的處理邏輯與風險控制。",
+      "useCases": [
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "監測 Agent 執行過程中的溝通斷層",
+        "識別 AI 面對工具報錯時的應變偏誤",
+        "強化 AI 回覆的邏輯驗證與可信度"
+      ],
+      "howItHelpsMe": "能幫助我在構建 AI 工作流程時，優化錯誤處理邏輯（Error Handling），避免 AI 在資訊不完整時做出錯誤決策，提升企業內部自動化的準確度。",
+      "copyPrompt": "請為我建立一個防呆機制：在執行任何資料搜尋任務時，若工具回傳『證據不足』或『查無資料』，請嚴格禁止 AI 進行推測或虛構內容，並要求其直接回報查不到的理由。",
+      "readiness": "需簡單設定",
+      "editorTake": "AI 不懂「我不知道」是當前最大痛點，設計 Agent 時務必加入強制的查核機制。",
+      "taiwanUseCase": "行銷人員在用 AI 產製產業報告時，務必對數據來源進行交叉比對，別輕信 AI 自信的回答。"
+    },
+    {
+      "id": "news-iCQ7JVG9OnvVmK45",
+      "type": "news",
+      "sourceName": "OpenAI News",
+      "author": "OpenAI News",
+      "title": "ChatGPT 如何升級互動介面？解構 OpenAI 的 Intelligent UI 技術架構",
+      "originalTitle": "How we built Intelligent UI in ChatGPT",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "rawDescription": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+      "authority": 96,
+      "popularity": 96,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球官方",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "OpenAI News"
+      ],
+      "rankScore": 87.36,
+      "heatScore": 87,
+      "aiAnalyzed": true,
+      "oneLiner": "OpenAI 揭露如何透過「伺服器編譯器」與「原生渲染器」，讓 ChatGPT 不再只是純文字，而是具備動態互動功能的智慧介面。",
+      "useCases": [
+        "辦公提效",
+        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "自動產生客製化的互動元件（如圖表、時間軸、表單）",
+        "透過伺服器端編譯提升介面載入與反應速度",
+        "跨平台原生渲染技術讓體驗更一致"
+      ],
+      "howItHelpsMe": "這項技術改變了我們與 AI 的協作方式，從「獲取資訊」轉向「直接獲得可操作的應用介面」，大幅降低了非工程師建立數位工具的門檻。",
+      "copyPrompt": "請為我生成一個互動式的項目進度追蹤器，要求包含可點擊的核取方塊以及拖曳調整進度的功能，並直接顯示在聊天視窗中。",
+      "readiness": "開箱即用",
+      "editorTake": "AI 不再只是聊天機器人，而是能直接產出互動網頁工具的作業系統。",
+      "taiwanUseCase": "PM 或行銷人可直接請 ChatGPT 產出互動式表單或數據圖表，省下尋找網頁設計師的開發時間。"
+    },
+    {
+      "id": "news-WaO8mTmwXWvldv1b",
+      "type": "news",
+      "sourceName": "OpenAI News",
+      "author": "OpenAI News",
+      "title": "OpenAI 推出 GPT-Live-1.2 支援即時全雙工視訊互動",
+      "originalTitle": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "rawDescription": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "authority": 96,
+      "popularity": 96,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球官方",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "OpenAI News"
+      ],
+      "rankScore": 87.36,
+      "heatScore": 87,
+      "aiAnalyzed": true,
+      "oneLiner": "ChatGPT 與 API 全面升級全雙工視訊功能，能一邊看你分享的畫面一邊即時對話與回應。",
+      "useCases": [
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "支援全雙工視訊串流互動",
+        "即時辨識使用者分享的畫面內容",
+        "在傾聽同時給予即時語音回應"
+      ],
+      "howItHelpsMe": "它讓我能用最自然的方式與 AI 進行動態溝通，隨時展示畫面並獲得即時指引，省去繁瑣的文字描述時間。",
+      "copyPrompt": "請模擬 GPT-Live-1.2 的即時視訊互動情境，針對我上傳的專案介面設計圖，提供三項最關鍵的使用者體驗優化建議。",
+      "readiness": "需簡單設定",
+      "editorTake": "多模態互動進入新境界，視訊結合語音的即時反應將徹底改變人機協作模式。",
+      "taiwanUseCase": "台灣遠端團隊開會時，可讓 AI 即時觀看畫面並給予設計排版或簡報優化建議。"
+    },
+    {
+      "id": "news-ieXtZkANviMhkKo5",
+      "type": "news",
+      "sourceName": "TechCrunch AI",
+      "author": "TechCrunch AI",
+      "title": "ChatGPT 迎來重大升級！手機鏡頭「即時視訊對話」功能正式上線",
+      "originalTitle": "OpenAI adds live video chat to ChatGPT",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T16:00:00.000Z",
+      "rawDescription": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+      "authority": 86,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球媒體",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "TechCrunch AI"
+      ],
+      "rankScore": 83.92,
+      "heatScore": 84,
+      "aiAnalyzed": true,
+      "oneLiner": "OpenAI 推出 ChatGPT 即時視訊對話功能，讓用戶能透過手機相機展示周遭環境並獲得即時 AI 解答。",
+      "useCases": [
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "透過手機相機傳送即時影像給 ChatGPT",
+        "針對畫面中的實體物品進行即時問答與分析",
+        "支援流暢的雙向語音與視覺互動"
+      ],
+      "howItHelpsMe": "它讓我能把真實世界的物件或狀況直接「秀」給 AI 看，省去繁瑣的文字描述，大幅提升溝通與解決問題的效率。",
+      "copyPrompt": "請擔任我的即時視覺助手，我將開啟視訊鏡頭讓你看看我目前的桌面擺設，請幫我分析並提出3個提升工作效率的動線與收納改善建議。",
+      "readiness": "開箱即用",
+      "editorTake": "AI 不只聽得懂、看得見，現在更能即時「眼見為憑」，互動體驗再升級。",
+      "taiwanUseCase": "台灣上班族或設計師可直接開鏡頭讓 AI 看產品瑕疵或白板草圖，即時提供修改建議。"
     },
     {
       "id": "news-fU2ezfPmhoR-xNjT",
@@ -449,8 +869,8 @@
       "alsoSeenOn": [
         "The Verge AI"
       ],
-      "rankScore": 85.46,
-      "heatScore": 85,
+      "rankScore": 81.71,
+      "heatScore": 82,
       "aiAnalyzed": true,
       "oneLiner": "AI 模型 Claude 生成了數萬項生物學假設，Anthropic 現正透過巨額獎助金邀請人類研究員進入實驗室進行真實驗證。",
       "useCases": [
@@ -490,8 +910,8 @@
       "alsoSeenOn": [
         "科技新報 TechNews"
       ],
-      "rankScore": 86.38,
-      "heatScore": 86,
+      "rankScore": 82.67,
+      "heatScore": 83,
       "aiAnalyzed": true,
       "oneLiner": "Appier 研究團隊在頂級 AI 會議 ICLR 發布三篇論文，深入探討模型合併（Model Merging）與緩解效能退化技術，助力 AI 商業部署更穩健。",
       "useCases": [
@@ -531,8 +951,8 @@
       "alsoSeenOn": [
         "TechOrange 科技報橘"
       ],
-      "rankScore": 85.27,
-      "heatScore": 85,
+      "rankScore": 81.61,
+      "heatScore": 82,
       "aiAnalyzed": true,
       "oneLiner": "北美零售巨頭 Best Buy 整合 22 套系統為 5 套，導入 Adobe 生成式 AI 建立自動化內容供應鏈。",
       "useCases": [
@@ -574,8 +994,8 @@
       "alsoSeenOn": [
         "YouTube · 電獺少女"
       ],
-      "rankScore": 86.07,
-      "heatScore": 86,
+      "rankScore": 82.38,
+      "heatScore": 82,
       "aiAnalyzed": true,
       "oneLiner": "OpenAI 推出全新電腦操作代理工具 Skydive，能看懂螢幕畫面並自動點擊、切換 App，桌面任務效率提升近 17 倍。",
       "useCases": [
@@ -617,8 +1037,8 @@
       "alsoSeenOn": [
         "科技新報 TechNews"
       ],
-      "rankScore": 85.56,
-      "heatScore": 86,
+      "rankScore": 81.92,
+      "heatScore": 82,
       "aiAnalyzed": true,
       "oneLiner": "市場對 AI 成長放緩及地緣政治擔憂升溫，台灣科技產業投資需回歸理性評估。",
       "useCases": [
@@ -635,48 +1055,6 @@
       "readiness": "開箱即用",
       "editorTake": "AI 成長從盲目擴張轉為精算成本，投資人應避開純題材概念股。",
       "taiwanUseCase": "科技從業人員需關注伺服器供應鏈下修風險，調整中長期資產配置與關注利基型 AI 應用。"
-    },
-    {
-      "id": "news-YsejHxIopJTpZX92",
-      "type": "news",
-      "sourceName": "T客邦",
-      "author": "T客邦",
-      "title": "Claude 全新「Quick Write」：跨軟體語音輸入，講話直接變精準文案",
-      "originalTitle": "打字族救星！Claude推出「Quick Write」語音輸入神功能，免切換視窗直接寫入電子郵件還能自動修贅字",
-      "url": "https://www.techbang.com/posts/135934-claude-quick-write-voice-input-interpretation",
-      "coverImage": "",
-      "publishedAt": "2026-12-18T09:09:00.000Z",
-      "rawDescription": "Anthropic 為 Claude 推出 Quick Write 功能，支援免切換視窗的跨 App 語音輸入。藉由 Quick Write 提升效率，Claude 手機版更同步支援即... Anthropic 於 2026 年 12 月 18 日為 Claude 桌面版應用程式推出全新語音輸入功能「Quick Write」，讓使用者無須停留在 Claude 視窗內，就能在電子郵件、文書處理器等幾乎所有電腦應用程式中直接以語音輸入文字。同時，行動版應用程式也針對單一裝置的雙向對話需求，正式上線即時語音翻譯功能，將語言支援範圍大幅擴充。 這次更新代表 Claude 正從單純的聊天視窗工具，進一步轉型為滲透作業系統層級的日常生產力輔助工具。透過跨應用程式的快捷鍵聽寫與行動端的即時口譯，Anthropic 顯著降低了人機互動的操作門檻，讓語言模型直接嵌入真實的溝通與工作流程之中。 快捷鍵喚醒語音聽寫，自動潤飾口語並支援跨軟體改寫 使用者欲啟用 Quick Write 功能時，只需在電子郵件軟體、筆記工具或文書編輯器的文字輸入欄中點擊游標，接著按住預設的鍵盤快捷鍵並開始說話即可。系統會即時將語",
-      "authority": 87,
-      "popularity": 87,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "T客邦"
-      ],
-      "rankScore": 83.5,
-      "heatScore": 83,
-      "aiAnalyzed": true,
-      "oneLiner": "Claude 推出桌面版語音輸入功能，支援在任何 App 中自動語音轉文字並自動潤飾贅字，大幅提升打字效率。",
-      "useCases": [
-        "辦公提效",
-        "寫文案企劃"
-      ],
-      "whatItCanDo": [
-        "在任意應用程式內啟用語音轉文字輸入",
-        "自動修飾口語中的贅字與語病",
-        "支援跨軟體直接寫入電子郵件與筆記",
-        "行動版支援即時語音雙向翻譯"
-      ],
-      "howItHelpsMe": "免除手動打字與反覆切換視窗的痛點，讓靈感與訊息能透過直覺的語音直接輸出為精準的文字內容。",
-      "copyPrompt": "請將以下口述內容轉化為專業、有條理且具備說服力的商務電子郵件草稿，請移除所有口語贅字並強化專業語氣：[在此貼上語音轉出的原始文字]",
-      "readiness": "開箱即用",
-      "editorTake": "AI 助手不再只是對話視窗，而是正式嵌入你的工作流程，直接提升跨軟體輸入的生產力。",
-      "taiwanUseCase": "業務或主管在 Slack、Gmail 打字時，透過 Quick Write 快速語音口述，系統自動將口語轉為正式商務郵件。"
     },
     {
       "id": "yt-b4uvP8CrK6o",
@@ -702,8 +1080,8 @@
       "alsoSeenOn": [
         "YouTube · Matthew Berman"
       ],
-      "rankScore": 84.3,
-      "heatScore": 84,
+      "rankScore": 80.72,
+      "heatScore": 81,
       "aiAnalyzed": true,
       "oneLiner": "分析近期網路輿論對人工智慧的態度轉變，帶領讀者看清 AI 發展的最新社會心理與實務挑戰。",
       "useCases": [
@@ -743,8 +1121,8 @@
       "alsoSeenOn": [
         "數位時代"
       ],
-      "rankScore": 85.82,
-      "heatScore": 86,
+      "rankScore": 82.15,
+      "heatScore": 82,
       "aiAnalyzed": true,
       "oneLiner": "解析 Claude 各大方案差異，助你評估免費版或升級 Pro/Max/Ultra 是否符合工作效益。",
       "useCases": [
@@ -761,86 +1139,6 @@
       "readiness": "開箱即用",
       "editorTake": "別盲目花錢升級！先釐清自己的工作負載，免費版其實已能滿足多數基礎辦公需求。",
       "taiwanUseCase": "上班族可利用免費版快速生成工作報告與試算表結構，省去手動排版的時間。"
-    },
-    {
-      "id": "news-GBFGY30xofr_KzUc",
-      "type": "news",
-      "sourceName": "科技新報 TechNews",
-      "author": "科技新報 TechNews",
-      "title": "AI 是否該擁有「人權」？Anthropic 啟動機器人道德地位評估",
-      "originalTitle": "如果 AI 有意識，該不該給它權利？Anthropic 討論 Claude 的道德地位",
-      "url": "https://technews.tw/2026/12/18/anthropic-debates-whether-ai-chatbot-might-deserve-rights/",
-      "coverImage": "",
-      "publishedAt": "2026-12-18T08:50:58.000Z",
-      "rawDescription": "Anthropic 近日傳出內部正在討論一項敏感而前沿的問題：如果未來 AI 真的具備意識，旗下聊天機器人 C [&#8230;]",
-      "authority": 89,
-      "popularity": 89,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "科技新報 TechNews"
-      ],
-      "rankScore": 85.19,
-      "heatScore": 85,
-      "aiAnalyzed": true,
-      "oneLiner": "AI 開發商 Anthropic 正式探討 Claude 若未來具備「意識」後的權利歸屬，將道德評估納入技術開發核心。",
-      "useCases": [
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "量化評估 AI 意識表現",
-        "建立 AI 道德決策架構",
-        "制定虛擬角色的權利框架"
-      ],
-      "howItHelpsMe": "幫助我理解 AI 治理的前瞻性議題，讓我能提前預判未來 AI 服務在法規與社會輿論上的潛在衝擊。",
-      "copyPrompt": "請分析目前全球針對『人工智慧道德地位』的主流討論，並整理出企業在導入 AI 時應優先考量的 3 項倫理風險。",
-      "readiness": "開箱即用",
-      "editorTake": "AI 發展已從效能之爭轉向倫理深水區，這是企業經營 AI 必須面對的生存風險與道德門檻。",
-      "taiwanUseCase": "行銷人員或 PM 在制定 AI 工作流程時，應意識到系統未來可能的倫理限制，提前佈局風險控管。"
-    },
-    {
-      "id": "news-xK1awxA3xqHw9O22",
-      "type": "news",
-      "sourceName": "科技新報 TechNews",
-      "author": "科技新報 TechNews",
-      "title": "OpenAI 推出 Apple Watch 版 ChatGPT，手腕上直接聲控 AI",
-      "originalTitle": "OpenAI 首款 Apple Watch 版 ChatGPT App 登場，手腕上直接語音呼叫 Dots",
-      "url": "https://technews.tw/2026/12/18/openai-first-apple-watch-app-live/",
-      "coverImage": "",
-      "publishedAt": "2026-12-18T08:40:29.000Z",
-      "rawDescription": "OpenAI 於 18 日宣布，正式推出首款專為 Apple Watch 打造的 ChatGPT 應用程式，主 [&#8230;]",
-      "authority": 89,
-      "popularity": 89,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "科技新報 TechNews"
-      ],
-      "rankScore": 85.06,
-      "heatScore": 85,
-      "aiAnalyzed": true,
-      "oneLiner": "OpenAI 推出首款 Apple Watch 專用 ChatGPT App，讓使用者隨時隨地在手腕上以語音和 AI 互動。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "支援 Apple Watch 手腕語音輸入與互動",
-        "隨時隨地呼叫 ChatGPT 處理即時問題",
-        "提供更便捷的穿戴式 AI 使用體驗"
-      ],
-      "howItHelpsMe": "讓我在無法使用手機的移動情境下，也能快速透過語音完成筆記或日常資訊查詢，大幅節省時間。",
-      "copyPrompt": "請幫我將這段 Apple Watch 語音指令整理成 3 點會議待辦事項清單。",
-      "readiness": "開箱即用",
-      "editorTake": "穿戴式 AI 進入新階段，隨身語音互動將徹底改變日常瑣事的處理效率。",
-      "taiwanUseCase": "通勤族等車或走路時，直接抬起手腕用講的就能紀錄靈感、查詢資訊或回覆訊息。"
     },
     {
       "id": "news-6Ay0pUv26xBNEAb4",
@@ -864,8 +1162,8 @@
       "alsoSeenOn": [
         "Simon Willison"
       ],
-      "rankScore": 86.5,
-      "heatScore": 87,
+      "rankScore": 82.86,
+      "heatScore": 83,
       "aiAnalyzed": true,
       "oneLiner": "AI 生成工具讓產品開發邏輯徹底翻轉，從「由簡入繁」變為「從全功能刪減」。",
       "useCases": [
@@ -885,43 +1183,46 @@
       "taiwanUseCase": "PM與設計師可先讓AI快速生成完整模組，再依據用戶需求刪減多餘功能，大幅縮短開發週期。"
     },
     {
-      "id": "devto-5300959",
-      "type": "social",
-      "sourceName": "DEV 開發者社群",
-      "author": "@kidkender",
-      "title": "My agent's PR passed every test. A human still found the bug.",
-      "originalTitle": "My agent's PR passed every test. A human still found the bug.",
-      "url": "https://dev.to/kidkender/my-agents-pr-passed-every-test-a-human-still-found-the-bug-2jom",
-      "discussionUrl": "https://dev.to/kidkender/my-agents-pr-passed-every-test-a-human-still-found-the-bug-2jom",
+      "id": "news-YsejHxIopJTpZX92",
+      "type": "news",
+      "sourceName": "T客邦",
+      "author": "T客邦",
+      "title": "Claude 全新「Quick Write」：跨軟體語音輸入，講話直接變精準文案",
+      "originalTitle": "打字族救星！Claude推出「Quick Write」語音輸入神功能，免切換視窗直接寫入電子郵件還能自動修贅字",
+      "url": "https://www.techbang.com/posts/135934-claude-quick-write-voice-input-interpretation",
       "coverImage": "",
-      "publishedAt": "2026-12-18T07:56:41.000Z",
-      "rawDescription": "For the last month I've been contributing to open source with a coding agent doing most of the...",
-      "authority": 81,
-      "communitySignal": 61,
-      "popularity": 82,
-      "isTaiwan": false,
+      "publishedAt": "2026-12-18T09:09:00.000Z",
+      "rawDescription": "Anthropic 為 Claude 推出 Quick Write 功能，支援免切換視窗的跨 App 語音輸入。藉由 Quick Write 提升效率，Claude 手機版更同步支援即... Anthropic 於 2026 年 12 月 18 日為 Claude 桌面版應用程式推出全新語音輸入功能「Quick Write」，讓使用者無須停留在 Claude 視窗內，就能在電子郵件、文書處理器等幾乎所有電腦應用程式中直接以語音輸入文字。同時，行動版應用程式也針對單一裝置的雙向對話需求，正式上線即時語音翻譯功能，將語言支援範圍大幅擴充。 這次更新代表 Claude 正從單純的聊天視窗工具，進一步轉型為滲透作業系統層級的日常生產力輔助工具。透過跨應用程式的快捷鍵聽寫與行動端的即時口譯，Anthropic 顯著降低了人機互動的操作門檻，讓語言模型直接嵌入真實的溝通與工作流程之中。 快捷鍵喚醒語音聽寫，自動潤飾口語並支援跨軟體改寫 使用者欲啟用 Quick Write 功能時，只需在電子郵件軟體、筆記工具或文書編輯器的文字輸入欄中點擊游標，接著按住預設的鍵盤快捷鍵並開始說話即可。系統會即時將語",
+      "authority": 87,
+      "popularity": 87,
+      "isTaiwan": true,
       "metrics": {
-        "points": 8,
-        "comments": 15
+        "region": "台灣快訊",
+        "isTaiwan": true
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "DEV 開發者社群"
+        "T客邦"
       ],
-      "rankScore": 86.24,
-      "heatScore": 86,
-      "aiAnalyzed": false,
-      "oneLiner": "For the last month I've been contributing to open source with a coding agent doing most of the...",
+      "rankScore": 79.95,
+      "heatScore": 80,
+      "aiAnalyzed": true,
+      "oneLiner": "Claude 推出桌面版語音輸入功能，支援在任何 App 中自動語音轉文字並自動潤飾贅字，大幅提升打字效率。",
       "useCases": [
-        "寫程式自動化"
+        "辦公提效",
+        "寫文案企劃"
       ],
       "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
+        "在任意應用程式內啟用語音轉文字輸入",
+        "自動修飾口語中的贅字與語病",
+        "支援跨軟體直接寫入電子郵件與筆記",
+        "行動版支援即時語音雙向翻譯"
       ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「My agent's PR passed every test. A human still found the bug.」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
+      "howItHelpsMe": "免除手動打字與反覆切換視窗的痛點，讓靈感與訊息能透過直覺的語音直接輸出為精準的文字內容。",
+      "copyPrompt": "請將以下口述內容轉化為專業、有條理且具備說服力的商務電子郵件草稿，請移除所有口語贅字並強化專業語氣：[在此貼上語音轉出的原始文字]",
+      "readiness": "開箱即用",
+      "editorTake": "AI 助手不再只是對話視窗，而是正式嵌入你的工作流程，直接提升跨軟體輸入的生產力。",
+      "taiwanUseCase": "業務或主管在 Slack、Gmail 打字時，透過 Quick Write 快速語音口述，系統自動將口語轉為正式商務郵件。"
     },
     {
       "id": "news-d60kkv15NwS9UCvt",
@@ -945,8 +1246,8 @@
       "alsoSeenOn": [
         "INSIDE 硬塞"
       ],
-      "rankScore": 83.63,
-      "heatScore": 84,
+      "rankScore": 80.11,
+      "heatScore": 80,
       "aiAnalyzed": true,
       "oneLiner": "Mistral 推出 Mistral 5 Nano 與 Flash 模型，以 422B 參數達成高效率能，Nano 版本更能在單張顯卡上流暢運行。",
       "useCases": [
@@ -987,8 +1288,8 @@
       "alsoSeenOn": [
         "TechOrange 科技報橘"
       ],
-      "rankScore": 83.57,
-      "heatScore": 84,
+      "rankScore": 80.05,
+      "heatScore": 80,
       "aiAnalyzed": true,
       "oneLiner": "Anthropic 推出桌面版 Quick write 語音功能，讓你能在任何 App 內直接按快捷鍵口述生成文字。",
       "useCases": [
@@ -1029,8 +1330,8 @@
       "alsoSeenOn": [
         "TechOrange 科技報橘"
       ],
-      "rankScore": 83.47,
-      "heatScore": 83,
+      "rankScore": 79.96,
+      "heatScore": 80,
       "aiAnalyzed": true,
       "oneLiner": "Meta 計劃於 2027 上半年推出企業級 AI 助理 Muse for Enterprise，結合自建業務與 IBM、德勤等顧問大廠，全力搶攻大型企業市場。",
       "useCases": [
@@ -1070,8 +1371,8 @@
       "alsoSeenOn": [
         "Simon Willison"
       ],
-      "rankScore": 85.83,
-      "heatScore": 86,
+      "rankScore": 82.24,
+      "heatScore": 82,
       "aiAnalyzed": true,
       "oneLiner": "Simon Willison 釋出 llm-openai-via-codex 0.1a1，讓你能透過現有 ChatGPT 方案直接在命令列存取最新模型。",
       "useCases": [
@@ -1088,50 +1389,6 @@
       "readiness": "需簡單設定",
       "editorTake": "整合現有訂閱免去額外 API 費用，工程師與技術人必備的省錢好工具。",
       "taiwanUseCase": "開發者與斜槓技術人可在終端機直接串接 OpenAI 模型，省下額外按量計費的 API 成本。"
-    },
-    {
-      "id": "hf-2612.28814",
-      "type": "paper",
-      "sourceName": "Hugging Face 每日論文",
-      "author": "Xiao Chen, Xiangmeng Wang",
-      "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
-      "originalTitle": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
-      "url": "https://huggingface.co/papers/2612.28814",
-      "publishedAt": "2026-12-17T09:40:18.000Z",
-      "rawDescription": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public rec",
-      "authority": 85,
-      "communitySignal": 342,
-      "popularity": 81,
-      "isTaiwan": false,
-      "metrics": {
-        "upvotes": 1
-      },
-      "alsoCoveredBy": [
-        {
-          "name": "Lobste.rs 工程討論",
-          "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
-          "isTaiwan": false
-        }
-      ],
-      "alsoSeenOn": [
-        "Hugging Face 每日論文",
-        "Lobste.rs 工程討論"
-      ],
-      "discussionUrl": "https://lobste.rs/s/byrvks/language_for_nobody",
-      "rankScore": 87.68,
-      "heatScore": 88,
-      "aiAnalyzed": false,
-      "oneLiner": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public rec",
-      "useCases": [
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
     },
     {
       "id": "news-AQQ92yAJNZnV5nB5",
@@ -1155,8 +1412,8 @@
       "alsoSeenOn": [
         "T客邦"
       ],
-      "rankScore": 82.65,
-      "heatScore": 83,
+      "rankScore": 79.17,
+      "heatScore": 79,
       "aiAnalyzed": true,
       "oneLiner": "不僅是平板，更是筆電的最佳延伸螢幕，宏碁推出 14 與 16 吋立式平板，讓行動辦公與影音娛樂更彈性。",
       "useCases": [
@@ -1180,7 +1437,7 @@
       "type": "news",
       "sourceName": "T客邦",
       "author": "T客邦",
-      "title": "Banana Pi BPI-M2C單板電腦搭8核心UNISOC UIS7885 SoC，還支援5G行動網路",
+      "title": "Banana Pi 推出 BPI-M2C：結合 5G 與 AI 算力的硬核開發板",
       "originalTitle": "Banana Pi BPI-M2C單板電腦搭8核心UNISOC UIS7885 SoC，還支援5G行動網路",
       "url": "https://www.techbang.com/posts/135906-banana-pi-bpi-m2c",
       "coverImage": "",
@@ -1197,27 +1454,33 @@
       "alsoSeenOn": [
         "T客邦"
       ],
-      "rankScore": 82.29,
-      "heatScore": 82,
-      "aiAnalyzed": false,
-      "oneLiner": "Banana Pi BPI-M2C是款尺寸與Raspberry Pi相同的開發板，它不但搭載具有時脈達2.7 GHz的Cortex-A76核心，還具有5G行動網路通訊能力。 Banana Pi BPI-M2C是款尺寸與Raspberry Pi相同的開發板，它不但搭載具有時脈達2.7 GHz的Cortex-A76核心，還具有5G行動網路通訊能力。 土砲手機就靠這台！ Banana Pi推出的Banana Pi BPI-M2C是款尺寸與Raspberry Pi Model B同為8.5 x 5.6 CM的單板電腦，它搭載6 nm節點製程的UNISOC UIS7885 SoC，處理器（CPU）部分具有Arm Cortex-A76、Arm Cortex-A55等核心各4組，其中1組Cortex-A76的最高時脈可達2.7 GHz，另外3組則為2.3 GHz，Cortex-A55之，最高時脈為2.1 GHz，外它還具有最高時脈達850 MHz的Arm Mali-G57繪圖處理器（GPU），以及最高時脈達988 MHz的IMG AX3596神經處理器（NPU，約可提供8 TOPS AI運算效能）。",
+      "rankScore": 78.84,
+      "heatScore": 79,
+      "aiAnalyzed": true,
+      "oneLiner": "搭載 UNISOC 8 核心處理器並內建 5G 通訊與 8 TOPS NPU，打造邊緣 AI 與行動物聯網裝置的新利器。",
       "useCases": [
-        "寫程式自動化"
+        "寫程式自動化",
+        "辦公提效",
+        "前沿趨勢"
       ],
       "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
+        "支援 5G 高速行動網路連接",
+        "內建 8 TOPS NPU 提供離線 AI 推論效能",
+        "8 核心高性能運算處理器",
+        "與 Raspberry Pi 相容的體積規格"
       ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Banana Pi BPI-M2C單板電腦搭8核心UNISOC UIS7885 SoC，還支援5G行動網路」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
+      "howItHelpsMe": "它能讓我擺脫對 Wi-Fi 的依賴，直接在邊緣端處理即時影像分析或數據運算，大幅縮短設備部署的彈性。",
+      "copyPrompt": "請以開發板工程師的角度，列出使用 Banana Pi BPI-M2C 部署邊緣 AI 模型時，與一般樹莓派相比的優勢與開發建議。",
+      "readiness": "需簡單設定",
+      "editorTake": "這是一台能隨時聯網並在地運算AI的開發板，開創了行動邊緣運算的新玩法。",
+      "taiwanUseCase": "開發戶外無人監控系統或自製 5G 行動 AI 伺服器，解決無 Wi-Fi 環境下的數據處理需求。"
     },
     {
       "id": "news-kwMDHOVihU-gcJLf",
       "type": "news",
       "sourceName": "T客邦",
       "author": "T客邦",
-      "title": "OpenAI宣布合併Chat與Work介面！ChatGPT支援自動切換高階推理，與Codex共享使用額度",
+      "title": "OpenAI 整合 ChatGPT 介面！自動切換推理能力與共享額度",
       "originalTitle": "OpenAI宣布合併Chat與Work介面！ChatGPT支援自動切換高階推理，與Codex共享使用額度",
       "url": "https://www.techbang.com/posts/135861-openai-chat-work-merger-chatgpt-reasoning-codex-sharing",
       "coverImage": "",
@@ -1234,64 +1497,33 @@
       "alsoSeenOn": [
         "T客邦"
       ],
-      "rankScore": 81.93,
-      "heatScore": 82,
-      "aiAnalyzed": false,
-      "oneLiner": "OpenAI 宣布整合 ChatGPT 的對話與工作介面，新版介面能依任務難度自動調度高階推理能力。使用者無需切換即可享受強大推理功能，此次更新更讓 ChatGPT 與 Codex 共... OpenAI 正式宣布將 ChatGPT 內的「Chat」與「Work」兩種操作模式合併為單一整合體驗，距離該公司推出 ChatGPT Work 尚不足五個月。新版統一體驗目前已開始陸續向 ChatGPT Plus、Pro 與 Business 訂閱用戶推送，同步涵蓋行動端、網頁版與桌面端應用程式。 這項介面整併反映出大型語言模型產品正從「多入口手動切換」轉向「單一入口自動調度」。回顧今年稍早，多家 AI 公司陸續在自家助手內部拆分出兩種截然不同的工作流：一側是針對日常輕量查詢設計的 Chat 對話介面，另一側則是需要呼叫多步驟 Agent 能力來處理複雜任務的 Work 模式。 自動判斷任務難度，Instant模式也能提升推理 這波雙模式分流的產品設計最初由 Anthropic 透過 Claude Cowork 率先開啟，OpenAI 隨後也推出 ChatGPT Work 跟進佈局。然而這項趨勢",
+      "rankScore": 78.51,
+      "heatScore": 79,
+      "aiAnalyzed": true,
+      "oneLiner": "OpenAI 宣佈合併 ChatGPT 的 Chat 與 Work 介面，能依任務難度自動切換高階推理，並與 Codex 共享使用額度。",
       "useCases": [
-        "寫程式自動化"
+        "辦公提效",
+        "寫程式自動化",
+        "前沿趨勢"
       ],
       "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
+        "合併 Chat 與 Work 為單一整合介面",
+        "依據任務難度自動調度高階推理能力",
+        "讓 ChatGPT 與 Codex 共享使用額度",
+        "全面支援網頁版、桌面端與行動裝置應用程式"
       ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「OpenAI宣布合併Chat與Work介面！ChatGPT支援自動切換高階推理，與Codex共享使用額度」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-v7Hfs_Uqsakdf90I",
-      "type": "news",
-      "sourceName": "Hugging Face Blog",
-      "author": "Hugging Face Blog",
-      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
-      "originalTitle": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
-      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
-      "coverImage": "",
-      "publishedAt": "2026-12-18T05:00:13.000Z",
-      "rawDescription": "",
-      "authority": 91,
-      "popularity": 91,
-      "isTaiwan": false,
-      "metrics": {
-        "region": "工程技術",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Hugging Face Blog"
-      ],
-      "rankScore": 84.23,
-      "heatScore": 84,
-      "aiAnalyzed": false,
-      "oneLiner": "點開查看來自原始來源的重點摘要與原文連結。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
+      "howItHelpsMe": "省去手動切換工作模式的時間，讓日常對話與複雜程式開發在同一個介面流暢運行。",
+      "copyPrompt": "請以 OpenAI 最新介面整合為題，幫我寫一篇適合台灣科技粉專的 300 字短貼文，點出自動化調度的便利性。",
+      "readiness": "開箱即用",
+      "editorTake": "告別手動切換模式的時代，AI 介面正朝向「聰明自動調度」演進。",
+      "taiwanUseCase": "上班族處理日常對話與複雜專案時，不需再手動切換模式，AI 會自動判定並給予最適切的運算支援。"
     },
     {
       "id": "news-aEvB5J8DhYcCbIuD",
       "type": "news",
       "sourceName": "電腦王阿達",
       "author": "電腦王阿達",
-      "title": "iCloud+ 隨 iOS 27.3 解鎖 Siri AI 更高額度與「捷徑」Pro 級模型",
+      "title": "iOS 17.3 更新：iCloud+ 用戶獨享 Siri AI 與進階捷徑權限",
       "originalTitle": "iCloud+ 隨 iOS 27.3 解鎖 Siri AI 更高額度與「捷徑」Pro 級模型",
       "url": "https://www.kocpc.com.tw/archives/707802",
       "coverImage": "",
@@ -1308,20 +1540,109 @@
       "alsoSeenOn": [
         "電腦王阿達"
       ],
-      "rankScore": 81.68,
-      "heatScore": 82,
-      "aiAnalyzed": false,
-      "oneLiner": "蘋果的雲端訂閱服務 iCloud+ 早已不只是單純的「買空間」。隨著最新 iOS 27.3 正式發布，蘋果再次為訂閱用戶端出牛肉，針對日益吃重的 AI 運算需求，一口氣釋出兩項重量級新福利。 The post iCloud+ 隨 iOS 27.3 解鎖 Siri AI 更高額度與「捷徑」Pro 級模型 appeared first on 電腦王阿達 .",
+      "rankScore": 78.32,
+      "heatScore": 78,
+      "aiAnalyzed": true,
+      "oneLiner": "蘋果針對 iCloud+ 會員釋出 AI 運算額度提升與更強大的捷徑自動化支援。",
       "useCases": [
+        "辦公提效",
+        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "提升 Siri 處理複雜 AI 任務的額度上限",
+        "解鎖「捷徑」中更強大的 Pro 級 AI 模型呼叫能力",
+        "優化裝置端與雲端的運算分配效率"
+      ],
+      "howItHelpsMe": "能更流暢地執行高階 AI 自動化腳本，減少因請求額度不足而導致的斷鏈，讓 iOS 成為個人的 AI 自動化中樞。",
+      "copyPrompt": "請依據我目前的工作流程，設計一個結合 iCloud+ 進階捷徑的自動化腳本，自動整理並分析每日的工作郵件摘要。",
+      "readiness": "開箱即用",
+      "editorTake": "蘋果將 AI 實力與訂閱制綑綁，強化付費黏著度，果粉需重新評估訂閱價值。",
+      "taiwanUseCase": "iPhone 重度使用者可利用強化後的「捷徑」串聯 AI，自動化處理繁雜的文件歸檔或行程安排。"
+    },
+    {
+      "id": "news-v7Hfs_Uqsakdf90I",
+      "type": "news",
+      "sourceName": "Hugging Face Blog",
+      "author": "Hugging Face Blog",
+      "title": "NVIDIA Nemotron 3.5 揭密：為什麼阿拉伯語語音辨識的提示詞語言至關重要？",
+      "originalTitle": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T05:00:13.000Z",
+      "rawDescription": "",
+      "authority": 91,
+      "popularity": 91,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "工程技術",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "Hugging Face Blog"
+      ],
+      "rankScore": 80.77,
+      "heatScore": 81,
+      "aiAnalyzed": true,
+      "oneLiner": "探討在 NVIDIA Nemotron 3.5 語音辨識模型中，提示詞語言如何影響阿拉伯語 ASR 的精準度與效能。",
+      "useCases": [
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "分析 NVIDIA Nemotron 3.5 Transcribe 在阿拉伯語 ASR 的表現",
+        "探討提示詞語言設定對模型輸出結果的影響機制",
+        "提供優化語音轉文字準確率的實務建議"
+      ],
+      "howItHelpsMe": "幫助我在處理語音辨識或多語言 AI 模型調校時，掌握關鍵的參數設定邏輯，提升轉錄品質。",
+      "copyPrompt": "請分析 NVIDIA Nemotron 3.5 Transcribe 在語音辨識中的運作機制，並說明提示詞語言設定如何影響非英語系（如阿拉伯語）的轉錄準確率與實務優化策略。",
+      "readiness": "需簡單設定",
+      "editorTake": "模型設定不只是技術細節，正確的提示詞能大幅降低辨識錯誤率。",
+      "taiwanUseCase": "跨國團隊在處理多語言語音轉文字專案時，可藉此優化模型設定，提升轉錄準確率。"
+    },
+    {
+      "id": "devto-5295269",
+      "type": "social",
+      "sourceName": "DEV 開發者社群",
+      "author": "@kakeroth",
+      "title": "AI 助理也有盲點：全屋整合系統如何避免「漏接」關鍵秘密？",
+      "originalTitle": "My AI assistant can't spoil the surprise party, because nobody tells it there is one",
+      "url": "https://dev.to/kakeroth/my-ai-assistant-cant-spoil-the-surprise-party-because-nobody-tells-it-there-is-one-2amo",
+      "discussionUrl": "https://dev.to/kakeroth/my-ai-assistant-cant-spoil-the-surprise-party-because-nobody-tells-it-there-is-one-2amo",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FLabreo%2Fhush%2Fmain%2Fdocs%2Fpost%2Fimg%2Fcover.png",
+      "publishedAt": "2026-12-18T01:37:27.000Z",
+      "rawDescription": "This is a submission for the OpenClaw Challenge: Round 2.           What it does   A whole house...",
+      "authority": 81,
+      "communitySignal": 122,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 31,
+        "comments": 20
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "DEV 開發者社群"
+      ],
+      "rankScore": 80.82,
+      "heatScore": 81,
+      "aiAnalyzed": true,
+      "oneLiner": "透過智慧家庭系統的整合挑戰，探討 AI 助理在缺乏資訊輸入時的隱私保護與資訊落差。",
+      "useCases": [
+        "寫程式自動化",
         "辦公提效"
       ],
       "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
+        "串接全屋智慧家庭裝置",
+        "自動化處理日常指令與提醒",
+        "在未被告知的情況下保護私密資訊"
       ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「iCloud+ 隨 iOS 27.3 解鎖 Siri AI 更高額度與「捷徑」Pro 級模型」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
+      "howItHelpsMe": "讓我反思在日常工作與生活中使用 AI 自動化工具時，如何兼顧效率與資訊同步的邊界。",
+      "copyPrompt": "請扮演智慧家庭自動化專家，幫我規劃一套既能自動化省時、又能確保家庭成員隱私不外洩的 AI 串接架構。",
+      "readiness": "需簡單設定",
+      "editorTake": "AI 很聰明，但它只知道你餵給它的事，隱私與資訊同步是最大挑戰。",
+      "taiwanUseCase": "遠端管理智慧家電與自動化排程時，確保重要隱私不會因 AI 整合而外洩。"
     },
     {
       "id": "news-OGr1rH1AEBmy5SVt",
@@ -1345,8 +1666,8 @@
       "alsoSeenOn": [
         "TechOrange 科技報橘"
       ],
-      "rankScore": 81.29,
-      "heatScore": 81,
+      "rankScore": 77.96,
+      "heatScore": 78,
       "aiAnalyzed": false,
       "oneLiner": "法國 AI 新創 Mistral AI 在 12/17 發布 Mistral 5 系列預覽版，包含 Nano 與 Flash 兩款開放權重（open-weight）模型，也就是可以下載權重、自行部署與調整的模型，由 Mistral 與 NVIDIA 共同預訓練。在第三方評測機構 Artificial Analysis 的綜合智慧指數中，Flash 拿下 40 分，是中國以外開發的開放權重模型最高分，但仍落後月之暗面（Moonshot）的 Kimi K3.1 Pro 與 DeepSeek 最新的 V4.1 Flash 1214。 除了分數，Mistral 強調的是每項任務成本與資安疑慮。Mistral 要爭取的市場，目前由中國模型主導：以 AI 模型路由平台 OpenRouter 為例，企業可透過它把任務分派給不同模型，根據 OpenRouter 的年度報告，2025 年 12 月到 2026 年 11 月，平台上開放權重模型處理的 token（模型計算文字量的單位）中，有 83% 來自中國實驗室；這份報告涵蓋同期平台上 2,090 億次請求。 [&hellip;]",
       "useCases": [
@@ -1369,8 +1690,8 @@
       "originalTitle": "在這裡，找到下一個企業客戶！2027 AI TAIWAN 未來商務展移師台北世貿，百大解方徵展啟動",
       "url": "https://www.bnext.com.tw/article/93563/ai-taiwan-expo-2027",
       "coverImage": "https://image-cdn.learnin.tw/bnextmedia/image/album/2026-12/h2cw-1797563643.png?w=600&amp;output=webp",
-      "publishedAt": "2026-12-18T03:40:45.520Z",
-      "rawDescription": "數位時代 AI 與商業應用焦點報導（10 小時前）。",
+      "publishedAt": "2026-12-18T03:40:31.467Z",
+      "rawDescription": "數位時代 AI 與商業應用焦點報導（15 小時前）。",
       "authority": 89,
       "popularity": 89,
       "isTaiwan": true,
@@ -1382,10 +1703,10 @@
       "alsoSeenOn": [
         "數位時代"
       ],
-      "rankScore": 81.46,
-      "heatScore": 81,
+      "rankScore": 78.15,
+      "heatScore": 78,
       "aiAnalyzed": false,
-      "oneLiner": "數位時代 AI 與商業應用焦點報導（10 小時前）。",
+      "oneLiner": "數位時代 AI 與商業應用焦點報導（15 小時前）。",
       "useCases": [
         "辦公提效"
       ],
@@ -1395,119 +1716,6 @@
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
       "copyPrompt": "請用白話台灣繁體中文整理「在這裡，找到下一個企業客戶！2027 AI TAIWAN 未來商務展移師台北世貿，百大解方徵展啟動」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "devto-5295269",
-      "type": "social",
-      "sourceName": "DEV 開發者社群",
-      "author": "@kakeroth",
-      "title": "My AI assistant can't spoil the surprise party, because nobody tells it there is one",
-      "originalTitle": "My AI assistant can't spoil the surprise party, because nobody tells it there is one",
-      "url": "https://dev.to/kakeroth/my-ai-assistant-cant-spoil-the-surprise-party-because-nobody-tells-it-there-is-one-2amo",
-      "discussionUrl": "https://dev.to/kakeroth/my-ai-assistant-cant-spoil-the-surprise-party-because-nobody-tells-it-there-is-one-2amo",
-      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FLabreo%2Fhush%2Fmain%2Fdocs%2Fpost%2Fimg%2Fcover.png",
-      "publishedAt": "2026-12-18T01:37:27.000Z",
-      "rawDescription": "This is a submission for the OpenClaw Challenge: Round 2.           What it does   A whole house...",
-      "authority": 81,
-      "communitySignal": 112,
-      "popularity": 86,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 29,
-        "comments": 18
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "DEV 開發者社群"
-      ],
-      "rankScore": 83.54,
-      "heatScore": 84,
-      "aiAnalyzed": false,
-      "oneLiner": "This is a submission for the OpenClaw Challenge: Round 2.           What it does   A whole house...",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「My AI assistant can't spoil the surprise party, because nobody tells it there is one」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-IFmo8DoSY1ZANRRs",
-      "type": "news",
-      "sourceName": "INSIDE 硬塞",
-      "author": "INSIDE 硬塞",
-      "title": "GPT-6.3 Astra 展現強大能力，網傳「馬賽克與碎紙還原」引發資安與隱私討論",
-      "originalTitle": "GPT-6.3 Astra 展現強大能力，網傳「馬賽克與碎紙還原」引發資安與隱私討論",
-      "url": "https://www.inside.com.tw/article/43208-gpt-6-3-astra-shredded-document-mosaic-reconstruction-privacy",
-      "coverImage": "https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/ce2d0de9-b3e5-4f53-8084-af5637a6f11a.webp",
-      "publishedAt": "2026-12-18T03:27:00.000Z",
-      "rawDescription": "實測顯示 GPT-6.3 Astra 的原生影音理解能力，可還原碎紙文件並推斷遮蔽密碼。此結果對現行實體與數位安全措施構成顯著威脅，凸顯既有防護標準亟需重新評估。",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "INSIDE 硬塞"
-      ],
-      "rankScore": 80.39,
-      "heatScore": 80,
-      "aiAnalyzed": false,
-      "oneLiner": "實測顯示 GPT-6.3 Astra 的原生影音理解能力，可還原碎紙文件並推斷遮蔽密碼。此結果對現行實體與數位安全措施構成顯著威脅，凸顯既有防護標準亟需重新評估。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「GPT-6.3 Astra 展現強大能力，網傳「馬賽克與碎紙還原」引發資安與隱私討論」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "bnext-0Rr2i9SZaV9aeDns",
-      "type": "news",
-      "sourceName": "數位時代",
-      "author": "數位時代",
-      "title": "勞動部AI指引懶人包｜公司導入AI就能裁員嗎？用AI排班、打考績前要先和誰談？",
-      "originalTitle": "勞動部AI指引懶人包｜公司導入AI就能裁員嗎？用AI排班、打考績前要先和誰談？",
-      "url": "https://www.bnext.com.tw/article/93560/mol-workplace-ai-guidelines",
-      "coverImage": "https://image-cdn.learnin.tw/bnextmedia/image/album/2026-06/n72e-1780637880.jpg?w=600&amp;output=webp",
-      "publishedAt": "2026-12-18T02:40:45.520Z",
-      "rawDescription": "數位時代 AI 與商業應用焦點報導（11 小時前）。",
-      "authority": 89,
-      "popularity": 89,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "數位時代"
-      ],
-      "rankScore": 80.77,
-      "heatScore": 81,
-      "aiAnalyzed": false,
-      "oneLiner": "數位時代 AI 與商業應用焦點報導（11 小時前）。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「勞動部AI指引懶人包｜公司導入AI就能裁員嗎？用AI排班、打考績前要先和誰談？」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
@@ -1534,8 +1742,8 @@
       "alsoSeenOn": [
         "YouTube · 李宏毅 Hung-yi Lee"
       ],
-      "rankScore": 82.71,
-      "heatScore": 83,
+      "rankScore": 79.41,
+      "heatScore": 79,
       "aiAnalyzed": false,
       "oneLiner": "我問 Astra 6.3：你聽得到聲音嗎？要它用一個詞總結，它選「聽不到」。接著我放了一段錄音給它，它十次都一字不差寫了出來。這支影片，我在我能用的地方（Codex）實際問它、也實際放聲音給它聽，查這是怎麼回事。 做這支影片的小金是 Claude（Anthropic 的 AI），不是 Astra；Astra 6.3 是這次測試的對象。 本片由 AI 製作：我是小金，一個 AI 助手，背後跑的語言模型是 Anthropic 的 Claude。旁白是合成的聲音，動畫是程式畫的，封面用了圖像生成工具。配樂和音效是我寫程式合成的，沒有用現成的音樂、錄音或音樂生成模型。片中讓你跟著聽的兩段聲音（五聲嗶、一段旋律），是我寫程式合成、拿來考模型的題目。 【實驗怎麼做】（2026 年 12 月 15 日，台北時間） ・入口：Codex 桌面版內附的引擎（codex-cli 0.178.0-alpha.5），透過它的 app-server 協定、用已登入的帳號；聲音用協定的 localAudio 附上。每個對話都是全新的、互不相干，所有工具都關掉。 ・模型：gpt-6.3-astra（受試）、gpt-6",
       "useCases": [
@@ -1548,6 +1756,45 @@
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
       "copyPrompt": "請用白話台灣繁體中文整理「我問 Astra 6.3「你聽得到聲音嗎？」它說聽不到。然後我放了一段錄音給它」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-2DqFZge1iv3hcdwn",
+      "type": "news",
+      "sourceName": "OpenAI News",
+      "author": "OpenAI News",
+      "title": "Market beyond your means",
+      "originalTitle": "Market beyond your means",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "coverImage": "",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "rawDescription": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "authority": 96,
+      "popularity": 96,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球官方",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "OpenAI News"
+      ],
+      "rankScore": 81.85,
+      "heatScore": 82,
+      "aiAnalyzed": false,
+      "oneLiner": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "useCases": [
+        "生圖與剪片",
+        "寫文案企劃",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「Market beyond your means」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
@@ -1572,8 +1819,8 @@
       "alsoSeenOn": [
         "Simon Willison"
       ],
-      "rankScore": 81.07,
-      "heatScore": 81,
+      "rankScore": 77.87,
+      "heatScore": 78,
       "aiAnalyzed": false,
       "oneLiner": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publ",
       "useCases": [
@@ -1611,8 +1858,8 @@
       "alsoSeenOn": [
         "YouTube · 電獺少女"
       ],
-      "rankScore": 79,
-      "heatScore": 79,
+      "rankScore": 75.88,
+      "heatScore": 76,
       "aiAnalyzed": false,
       "oneLiner": "本集科技小電報，節錄自以下三則相關新聞： 一、不想讓Muse知道太多！Meta親授5招保護隱私 這些功能可關閉 二、蘋果iCloud+大升級 每月30元就能追劇、玩遊戲 三、蘋果iOS 27.3來了！Siri AI終於支援繁體中文 這些iPhone才能用 #muse #ai #隱私 #apple #icloud #appletv #AppleArcade #siri #繁體中文 【製作團隊】 企劃：ㄚ咘 腳本：ㄚ咘 攝影：ㄚ咘 剪輯：學長 監製：R2 ⚡【電獺少女 TikTok 】https://www.tiktok.com/@aottergirls ⚡加入電獺少女 YouTube 會員【純熟獺友】：https://supr.link/zZE8x ⚡【電獺少女 LINE 】https://supr.link/0XNeQ 【追蹤電獺少女 Instagram】 https://supr.link/nYIMY 【按讚電獺少女 Facebook】 https://supr.link/VAZd6 【電獺少女官方網站】 https://supr.link/AKiW8",
       "useCases": [
@@ -1648,8 +1895,8 @@
       "alsoSeenOn": [
         "Hugging Face Blog"
       ],
-      "rankScore": 80.77,
-      "heatScore": 81,
+      "rankScore": 77.58,
+      "heatScore": 78,
       "aiAnalyzed": false,
       "oneLiner": "點開查看來自原始來源的重點摘要與原文連結。",
       "useCases": [
@@ -1664,49 +1911,12 @@
       "readiness": "開箱即用"
     },
     {
-      "id": "news-c9Qq6-yf6-AnOFUM",
-      "type": "news",
-      "sourceName": "Simon Willison",
-      "author": "Simon Willison",
-      "title": "UK mountains in the Grand Canyon",
-      "originalTitle": "UK mountains in the Grand Canyon",
-      "url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
-      "coverImage": "",
-      "publishedAt": "2026-12-17T22:32:19.000Z",
-      "rawDescription": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it upside down first. Download the video (MP4) Tags: gpt , vibe-coding , tools , geospatial , ai , llms",
-      "authority": 91,
-      "popularity": 91,
-      "isTaiwan": false,
-      "metrics": {
-        "region": "AI 專家週報",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Simon Willison"
-      ],
-      "rankScore": 79.81,
-      "heatScore": 80,
-      "aiAnalyzed": false,
-      "oneLiner": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it upside down first. Download the video (MP4) Tags: gpt , vibe-coding , tools , geospatial , ai , llms",
-      "useCases": [
-        "生圖與剪片"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「UK mountains in the Grand Canyon」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
       "id": "yt-gPHHwIfr_7Y",
       "type": "video",
       "sourceName": "YouTube · Matt Wolfe",
       "author": "Matt Wolfe",
-      "title": "3 ChatGPT \"Skydive\" Tricks You Need to Try!",
-      "originalTitle": "3 ChatGPT \"Skydive\" Tricks You Need to Try!",
+      "title": "ChatGPT Controlled My Computer With a Finger Snap",
+      "originalTitle": "ChatGPT Controlled My Computer With a Finger Snap",
       "url": "https://www.youtube.com/watch?v=gPHHwIfr_7Y",
       "videoId": "gPHHwIfr_7Y",
       "coverImage": "https://i.ytimg.com/vi/gPHHwIfr_7Y/hqdefault.jpg",
@@ -1724,8 +1934,8 @@
       "alsoSeenOn": [
         "YouTube · Matt Wolfe"
       ],
-      "rankScore": 77.5,
-      "heatScore": 77,
+      "rankScore": 74.5,
+      "heatScore": 74,
       "aiAnalyzed": false,
       "oneLiner": "Sharing the latest news and advancements in AI Discover More: 🛠️ Explore AI Tools & News: https://futuretools.io/ 📰 Weekly Newsletter: https://futuretools.io/newsletter Socials: ❌ Twiter/X: https://x.com/mreflow 🖼️ Instagram: https://instagram.com/mr.eflow 🧵 Threads: https://www.threads.net/@mr.eflow 🟦 LinkedIn: https://www.linkedin.com/in/matt-wolfe-30841712/ 👍 Facebook: https://www.facebook.com/mattrwolfe Let’s work together! - Brand, sponsorship & business inquiries: business@mattwolfe.",
       "useCases": [
@@ -1736,39 +1946,35 @@
         "透過原廠原文連結進一步試用或深度閱讀"
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「3 ChatGPT \"Skydive\" Tricks You Need to Try!」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "copyPrompt": "請用白話台灣繁體中文整理「ChatGPT Controlled My Computer With a Finger Snap」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
-      "id": "devto-5296922",
-      "type": "social",
-      "sourceName": "DEV 開發者社群",
-      "author": "@annthurium",
-      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "originalTitle": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "discussionUrl": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "coverImage": "",
-      "publishedAt": "2026-12-17T21:24:34.000Z",
-      "rawDescription": "A couple of years ago you could catch AI images by counting fingers. Models got better, and people...",
-      "authority": 81,
-      "communitySignal": 64,
-      "popularity": 85,
+      "id": "hf-2612.28817",
+      "type": "paper",
+      "sourceName": "Hugging Face 每日論文",
+      "author": "Haoyuan Chen, Shuo Liang",
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "originalTitle": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "url": "https://huggingface.co/papers/2612.28817",
+      "publishedAt": "2026-12-17T09:40:56.000Z",
+      "rawDescription": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High",
+      "authority": 85,
+      "communitySignal": 150,
+      "popularity": 95,
       "isTaiwan": false,
       "metrics": {
-        "points": 23,
-        "comments": 6
+        "upvotes": 50
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "DEV 開發者社群"
+        "Hugging Face 每日論文"
       ],
-      "rankScore": 79.82,
-      "heatScore": 80,
+      "rankScore": 76.44,
+      "heatScore": 76,
       "aiAnalyzed": false,
-      "oneLiner": "A couple of years ago you could catch AI images by counting fingers. Models got better, and people...",
+      "oneLiner": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High",
       "useCases": [
-        "生圖與剪片",
         "寫程式自動化"
       ],
       "whatItCanDo": [
@@ -1776,35 +1982,36 @@
         "透過原廠原文連結進一步試用或深度閱讀"
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「How SynthID hides a watermark in AI text (and why it skips code)」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "copyPrompt": "請用白話台灣繁體中文整理「ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
-      "id": "news-h1iOKd0CFbuVCCiC",
-      "type": "news",
-      "sourceName": "OpenAI News",
-      "author": "OpenAI News",
-      "title": "Global post-election report",
-      "originalTitle": "Global post-election report",
-      "url": "https://openai.com/index/global-post-election-report",
-      "coverImage": "",
-      "publishedAt": "2026-12-17T17:00:00.000Z",
-      "rawDescription": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
-      "authority": 96,
-      "popularity": 96,
+      "id": "lob-bbduva",
+      "type": "social",
+      "sourceName": "Lobste.rs 工程討論",
+      "author": "@xlthlx",
+      "title": "What are the Countermeasures?",
+      "originalTitle": "What are the Countermeasures?",
+      "url": "https://www.massicotte.org/blog/countermeasures/",
+      "discussionUrl": "https://lobste.rs/s/bbduva/what_are_countermeasures",
+      "publishedAt": "2026-12-17T20:08:36.979Z",
+      "rawDescription": "Lobste.rs 深度技術討論：1 分、0 則留言。",
+      "authority": 83,
+      "communitySignal": 4,
+      "popularity": 79,
       "isTaiwan": false,
       "metrics": {
-        "region": "全球官方",
-        "isTaiwan": false
+        "points": 1,
+        "comments": 0
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "OpenAI News"
+        "Lobste.rs 工程討論"
       ],
-      "rankScore": 80.57,
-      "heatScore": 81,
+      "rankScore": 72.31,
+      "heatScore": 72,
       "aiAnalyzed": false,
-      "oneLiner": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+      "oneLiner": "Lobste.rs 深度技術討論：1 分、0 則留言。",
       "useCases": [
         "辦公提效"
       ],
@@ -1813,7 +2020,7 @@
         "透過原廠原文連結進一步試用或深度閱讀"
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Global post-election report」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "copyPrompt": "請用白話台灣繁體中文整理「What are the Countermeasures?」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
@@ -1840,8 +2047,8 @@
       "alsoSeenOn": [
         "YouTube · Matthew Berman"
       ],
-      "rankScore": 75.41,
-      "heatScore": 75,
+      "rankScore": 72.53,
+      "heatScore": 73,
       "aiAnalyzed": false,
       "oneLiner": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
       "useCases": [
@@ -1879,8 +2086,8 @@
       "alsoSeenOn": [
         "YouTube · AI Explained"
       ],
-      "rankScore": 76.52,
-      "heatScore": 77,
+      "rankScore": 73.62,
+      "heatScore": 74,
       "aiAnalyzed": false,
       "oneLiner": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 is set to be … discombobulating… 80k Hours: https://www.youtube.com/@eightythousandhours Exclusive Patreon Vids ($9!): https://www.patreon.com/AIExplained Chapters: 00:00 - Introduction 00:44 - how good is GPT-6.3 Astra? ",
       "useCases": [
@@ -1895,15 +2102,51 @@
       "readiness": "開箱即用"
     },
     {
-      "id": "hf-2612.29437",
+      "id": "hf-2612.29393",
       "type": "paper",
       "sourceName": "Hugging Face 每日論文",
-      "author": "Andreas Bjerregaard, Ole Winther",
-      "title": "Joint Discrete Diffusion",
-      "originalTitle": "Joint Discrete Diffusion",
-      "url": "https://huggingface.co/papers/2612.29437",
-      "publishedAt": "2026-12-17T13:59:35.000Z",
-      "rawDescription": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete diffusion (JoDD), which adds a small linear-chain conditional random field (CRF) head to a frozen diffusion backbone to model the joint distribution over missing tokens with exact full-vocabulary normalization, marginalizatio",
+      "author": "Boyang Deng, Carl Vondrick",
+      "title": "Benchmarking Embodied Fluid Intelligence",
+      "originalTitle": "Benchmarking Embodied Fluid Intelligence",
+      "url": "https://huggingface.co/papers/2612.29393",
+      "publishedAt": "2026-12-17T13:51:00.000Z",
+      "rawDescription": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of th",
+      "authority": 85,
+      "communitySignal": 12,
+      "popularity": 84,
+      "isTaiwan": false,
+      "metrics": {
+        "upvotes": 4
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "Hugging Face 每日論文"
+      ],
+      "rankScore": 72.89,
+      "heatScore": 73,
+      "aiAnalyzed": false,
+      "oneLiner": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of th",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「Benchmarking Embodied Fluid Intelligence」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "hf-2612.28814",
+      "type": "paper",
+      "sourceName": "Hugging Face 每日論文",
+      "author": "Xiao Chen, Xiangmeng Wang",
+      "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+      "originalTitle": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+      "url": "https://huggingface.co/papers/2612.28814",
+      "publishedAt": "2026-12-17T09:40:18.000Z",
+      "rawDescription": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public rec",
       "authority": 85,
       "communitySignal": 6,
       "popularity": 82,
@@ -1915,10 +2158,10 @@
       "alsoSeenOn": [
         "Hugging Face 每日論文"
       ],
-      "rankScore": 74.11,
-      "heatScore": 74,
+      "rankScore": 69.5,
+      "heatScore": 69,
       "aiAnalyzed": false,
-      "oneLiner": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete diffusion (JoDD), which adds a small linear-chain conditional random field (CRF) head to a frozen diffusion backbone to model the joint distribution over missing tokens with exact full-vocabulary normalization, marginalizatio",
+      "oneLiner": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public rec",
       "useCases": [
         "前沿趨勢"
       ],
@@ -1927,118 +2170,43 @@
         "透過原廠原文連結進一步試用或深度閱讀"
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Joint Discrete Diffusion」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "copyPrompt": "請用白話台灣繁體中文整理「FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
-      "id": "hf-2612.28817",
+      "id": "hf-2612.28528",
       "type": "paper",
       "sourceName": "Hugging Face 每日論文",
-      "author": "Haoyuan Chen, Shuo Liang",
-      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-      "originalTitle": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-      "url": "https://huggingface.co/papers/2612.28817",
-      "publishedAt": "2026-12-17T09:40:56.000Z",
-      "rawDescription": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High",
+      "author": "Jin Li, Yijun Shen",
+      "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+      "originalTitle": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+      "url": "https://huggingface.co/papers/2612.28528",
+      "publishedAt": "2026-12-17T07:24:06.000Z",
+      "rawDescription": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined ",
       "authority": 85,
-      "communitySignal": 30,
-      "popularity": 90,
+      "communitySignal": 9,
+      "popularity": 83,
       "isTaiwan": false,
       "metrics": {
-        "upvotes": 10
+        "upvotes": 3
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "Hugging Face 每日論文"
       ],
-      "rankScore": 75.26,
-      "heatScore": 75,
+      "rankScore": 69.27,
+      "heatScore": 69,
       "aiAnalyzed": false,
-      "oneLiner": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High",
+      "oneLiner": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined ",
       "useCases": [
-        "寫程式自動化"
+        "前沿趨勢"
       ],
       "whatItCanDo": [
         "快速掌握此議題核心摘要與多家來源交叉評價",
         "透過原廠原文連結進一步試用或深度閱讀"
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "lob-bbduva",
-      "type": "social",
-      "sourceName": "Lobste.rs 工程討論",
-      "author": "@xlthlx",
-      "title": "What are the Countermeasures?",
-      "originalTitle": "What are the Countermeasures?",
-      "url": "https://www.massicotte.org/blog/countermeasures/",
-      "discussionUrl": "https://lobste.rs/s/bbduva/what_are_countermeasures",
-      "publishedAt": "2026-12-17T20:08:36.979Z",
-      "rawDescription": "Lobste.rs 深度技術討論：0 分、0 則留言。",
-      "authority": 83,
-      "communitySignal": 0,
-      "popularity": 78,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 0,
-        "comments": 0
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Lobste.rs 工程討論"
-      ],
-      "rankScore": 71.41,
-      "heatScore": 71,
-      "aiAnalyzed": false,
-      "oneLiner": "Lobste.rs 深度技術討論：0 分、0 則留言。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「What are the Countermeasures?」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "hf-2612.29449",
-      "type": "paper",
-      "sourceName": "Hugging Face 每日論文",
-      "author": "Xiaoqian Liang, Hongyuan Chen",
-      "title": "AMoMo: The Future as a Query for World Motion Models",
-      "originalTitle": "AMoMo: The Future as a Query for World Motion Models",
-      "url": "https://huggingface.co/papers/2612.29449",
-      "publishedAt": "2026-12-17T13:59:59.000Z",
-      "rawDescription": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction. In one forward pass of a pretrained video diffusion transformer, we aggregate the attention from future tokens to the observed tokens on the image grid and fuse it with instruction-conditioned features from observed frame, without generating any future image. A decoder combines this readout with the observed depth to p",
-      "authority": 85,
-      "communitySignal": 3,
-      "popularity": 81,
-      "isTaiwan": false,
-      "metrics": {
-        "upvotes": 1
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Hugging Face 每日論文"
-      ],
-      "rankScore": 72.85,
-      "heatScore": 73,
-      "aiAnalyzed": false,
-      "oneLiner": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction. In one forward pass of a pretrained video diffusion transformer, we aggregate the attention from future tokens to the observed tokens on the image grid and fuse it with instruction-conditioned features from observed frame, without generating any future image. A decoder combines this readout with the observed depth to p",
-      "useCases": [
-        "生圖與剪片",
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「AMoMo: The Future as a Query for World Motion Models」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "copyPrompt": "請用白話台灣繁體中文整理「A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
@@ -2065,8 +2233,8 @@
       "alsoSeenOn": [
         "YouTube · Matt Wolfe"
       ],
-      "rankScore": 66.62,
-      "heatScore": 67,
+      "rankScore": 64.39,
+      "heatScore": 64,
       "aiAnalyzed": false,
       "oneLiner": "Come hang out while I explore the world of AI in real time. We'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across. No script. No predetermined destination. Just curiosity, technology, and probably a little chaos. Bring your questions, share cool stuff you've found, and let's see where this goes.",
       "useCases": [
@@ -2078,84 +2246,6 @@
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
       "copyPrompt": "請用白話台灣繁體中文整理「Let's See What AI Can Do Today」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "yt-gDui2Yjezmo",
-      "type": "video",
-      "sourceName": "YouTube · Fireship",
-      "author": "Fireship",
-      "title": "Jensen's worst month just got even worse...",
-      "originalTitle": "Jensen's worst month just got even worse...",
-      "url": "https://www.youtube.com/watch?v=gDui2Yjezmo",
-      "videoId": "gDui2Yjezmo",
-      "coverImage": "https://i.ytimg.com/vi/gDui2Yjezmo/hqdefault.jpg",
-      "publishedAt": "2026-12-16T21:15:00.000Z",
-      "rawDescription": "Switch Rooms puts Claude Code, Codex, Cursor, and your human coworkers in one Slack, Teams, or Discord channel with shared context. Try it free: https://devtoolsacademy.link/Fire DeepSeek just quietly shipped V4.1 Flash, the first model it admits was trained on Huawei's Ascend chips alongside Nvidia GPUs. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
-      "authority": 89,
-      "popularity": 89,
-      "isTaiwan": false,
-      "metrics": {
-        "channel": "Fireship",
-        "lang": "en",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · Fireship"
-      ],
-      "rankScore": 64.76,
-      "heatScore": 65,
-      "aiAnalyzed": false,
-      "oneLiner": "Switch Rooms puts Claude Code, Codex, Cursor, and your human coworkers in one Slack, Teams, or Discord channel with shared context. Try it free: https://devtoolsacademy.link/Fire DeepSeek just quietly shipped V4.1 Flash, the first model it admits was trained on Huawei's Ascend chips alongside Nvidia GPUs. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
-      "useCases": [
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Jensen's worst month just got even worse...」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "yt-LMPo_oh-T1U",
-      "type": "video",
-      "sourceName": "YouTube · Matt Wolfe",
-      "author": "Matt Wolfe",
-      "title": "ChatGPT Just Changed How I Use My Computer",
-      "originalTitle": "ChatGPT Just Changed How I Use My Computer",
-      "url": "https://www.youtube.com/watch?v=LMPo_oh-T1U",
-      "videoId": "LMPo_oh-T1U",
-      "coverImage": "https://i.ytimg.com/vi/LMPo_oh-T1U/hqdefault.jpg",
-      "publishedAt": "2026-12-16T19:58:28.000Z",
-      "rawDescription": "Skydive actually blew me away. Join my free newsletter: https://futuretools.io/ Discover More: 🛠️ Explore AI Tools & News: https://futuretools.io/ 📰 Weekly Newsletter: https://futuretools.io/newsletter Socials: ❌ Twiter/X: https://x.com/mreflow 🖼️ Instagram: https://instagram.com/mr.eflow 🧵 Threads: https://www.threads.net/@mr.eflow 🟦 LinkedIn: https://www.linkedin.com/in/matt-wolfe-30841712/ 👍 Facebook: https://www.facebook.com/mattrwolfe Resources From Today's Video: Skydive Announcement",
-      "authority": 89,
-      "popularity": 89,
-      "isTaiwan": false,
-      "metrics": {
-        "channel": "Matt Wolfe",
-        "lang": "en",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · Matt Wolfe"
-      ],
-      "rankScore": 64.21,
-      "heatScore": 64,
-      "aiAnalyzed": false,
-      "oneLiner": "Skydive actually blew me away. Join my free newsletter: https://futuretools.io/ Discover More: 🛠️ Explore AI Tools & News: https://futuretools.io/ 📰 Weekly Newsletter: https://futuretools.io/newsletter Socials: ❌ Twiter/X: https://x.com/mreflow 🖼️ Instagram: https://instagram.com/mr.eflow 🧵 Threads: https://www.threads.net/@mr.eflow 🟦 LinkedIn: https://www.linkedin.com/in/matt-wolfe-30841712/ 👍 Facebook: https://www.facebook.com/mattrwolfe Resources From Today's Video: Skydive Announcement",
-      "useCases": [
-        "生圖與剪片"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「ChatGPT Just Changed How I Use My Computer」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
@@ -2181,8 +2271,8 @@
       "alsoSeenOn": [
         "Lobste.rs 工程討論"
       ],
-      "rankScore": 66.55,
-      "heatScore": 67,
+      "rankScore": 64.8,
+      "heatScore": 65,
       "aiAnalyzed": false,
       "oneLiner": "Lobste.rs 深度技術討論：15 分、5 則留言。",
       "useCases": [
@@ -2308,44 +2398,6 @@
       ],
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
       "copyPrompt": "請用白話台灣繁體中文整理「Launch HN: Webhound (YC S23) – Research agent that builds datasets from the web」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "hn-42409056",
-      "type": "social",
-      "sourceName": "Hacker News 熱議",
-      "author": "@wluk",
-      "title": "Show HN: I made the slowest, most expensive GPT",
-      "originalTitle": "Show HN: I made the slowest, most expensive GPT",
-      "url": "https://ithy.com",
-      "discussionUrl": "https://news.ycombinator.com/item?id=42409056",
-      "publishedAt": "2024-12-13T15:05:07.000Z",
-      "rawDescription": "Hacker News 社群討論：74 票贊同，59 則留言。",
-      "authority": 84,
-      "communitySignal": 133,
-      "popularity": 89,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 74,
-        "comments": 59
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Hacker News 熱議"
-      ],
-      "rankScore": 63.14,
-      "heatScore": 63,
-      "aiAnalyzed": false,
-      "oneLiner": "Hacker News 社群討論：74 票贊同，59 則留言。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Show HN: I made the slowest, most expensive GPT」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
     },
     {
