@@ -355,7 +355,9 @@ function renderCard(item) {
   const voted = community.upvotedIds.includes(item.id);
   const saved = community.bookmarks.includes(item.id);
   const cCount = getCommentCount(item);
+  const alsoCovered = toArray(item.alsoCoveredBy);
   const alsoSeen = toArray(item.alsoSeenOn);
+  const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan);
 
   return `
     <article class="media-card" data-open-id="${escapeHtml(item.id)}">
@@ -365,7 +367,8 @@ function renderCard(item) {
       <div class="card-inner">
         <div class="meta-row">
           <span class="tag-pill ${tm.cls}">${tm.label}</span>
-          ${alsoSeen.length > 1 ? `<span class="tag-pill tag-hot">🔥 ${alsoSeen.length} 平台熱議</span>` : ""}
+          ${isTw ? `<span class="tag-pill tag-use">🇹🇼 台灣</span>` : ""}
+          ${alsoSeen.length > 1 || alsoCovered.length ? `<span class="tag-pill tag-hot">🔥 ${Math.max(alsoSeen.length, alsoCovered.length + 1)} 家報導</span>` : ""}
           ${toArray(item.useCases).slice(0, 1).map((u) => `<span class="tag-pill tag-use">${escapeHtml(u)}</span>`).join("")}
           <span>${escapeHtml(item.sourceName)}</span>
           <span>· ${formatTimeShort(item.publishedAt)}</span>
@@ -587,7 +590,7 @@ function renderPortalBody(filtered) {
         socials.length
           ? `<section>
               <div class="section-head">
-                <h2 class="section-title">${icon("social", 20)} 社群熱門貼文與討論（Reddit / Hacker News）</h2>
+                <h2 class="section-title">${icon("social", 20)} 社群熱門貼文與討論（Hacker News / Lobste.rs / DEV）</h2>
                 <button class="section-more" data-channel-jump="social">看全部討論 →</button>
               </div>
               <div class="cards-grid-2">${socials.map(renderCard).join("")}</div>
@@ -719,7 +722,14 @@ function renderReader(id) {
         ${toArray(item.whatItCanDo).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
       </ul>
       <div style="margin-top:10px; font-size:0.8rem; color:var(--ink-3);">
-        資料來源：${escapeHtml(item.sourceName)}（本文為繁體中文整理導讀，完整內容請點擊下方前往原廠原文）
+        主要出處：${escapeHtml(item.sourceName)}（本文為繁體中文整理導讀，完整內容請點擊下方前往原廠原文）
+        ${
+          toArray(item.alsoCoveredBy).length
+            ? `<div style="margin-top:6px;">同步報導與延伸出處：${toArray(item.alsoCoveredBy)
+                .map((c) => `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="margin-right:8px; text-decoration:underline; color:var(--brand);">${escapeHtml(c.name)}</a>`)
+                .join("")}</div>`
+            : ""
+        }
       </div>
     </div>
 

@@ -82,6 +82,9 @@ function renderCardHtml(item) {
   const slug = safeIdSlug(item.id);
   const typeLabel = TYPE_LABELS[item.type] || "AI 情報";
   const useCases = toArray(item.useCases);
+  const alsoCovered = toArray(item.alsoCoveredBy);
+  const alsoSeen = toArray(item.alsoSeenOn);
+  const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan);
   const helpText = item.taiwanUseCase || item.howItHelpsMe || "點開看台灣應用解析與實用 Prompt";
   const cover = item.coverImage || (item.videoId ? `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg` : "");
 
@@ -93,6 +96,8 @@ function renderCardHtml(item) {
       <div class="card-inner">
         <div class="meta-row">
           <span class="tag-pill tag-${esc(item.type || "news")}">${esc(typeLabel)}</span>
+          ${isTw ? `<span class="tag-pill tag-use">🇹🇼 台灣</span>` : ""}
+          ${alsoSeen.length > 1 || alsoCovered.length ? `<span class="tag-pill tag-hot">🔥 ${Math.max(alsoSeen.length, alsoCovered.length + 1)} 家報導</span>` : ""}
           ${useCases[0] ? `<span class="tag-pill tag-use">${esc(useCases[0])}</span>` : ""}
           <span>${esc(item.sourceName)}</span>
         </div>
@@ -178,8 +183,9 @@ function buildHomepageHtml(feed) {
 
   const top5 = byPop.slice(0, 5);
   const videos = items.filter((i) => i.type === "video").slice(0, 3);
+  const socials = items.filter((i) => i.type === "social").slice(0, 4);
   const news = items.filter((i) => i.type === "news").slice(0, 6);
-  const tools = items.filter((i) => i.type === "tool" || i.type === "social" || i.type === "paper").slice(0, 6);
+  const tools = items.filter((i) => i.type === "tool" || i.type === "paper").slice(0, 6);
 
   const bodyHtml = `
     <section>
@@ -200,9 +206,10 @@ function buildHomepageHtml(feed) {
           .join("")}
       </div>
     </section>
-    ${videos.length ? `<section><div class="section-head"><h2 class="section-title">精選 AI 實測影片</h2></div><div class="cards-grid-3">${videos.map(renderCardHtml).join("")}</div></section>` : ""}
-    ${news.length ? `<section><div class="section-head"><h2 class="section-title">全球與台灣 AI 新聞</h2></div><div class="cards-grid-3">${news.map(renderCardHtml).join("")}</div></section>` : ""}
-    ${tools.length ? `<section><div class="section-head"><h2 class="section-title">實用 AI 工具、社群熱議與論文</h2></div><div class="cards-grid-3">${tools.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${videos.length ? `<section><div class="section-head"><h2 class="section-title">精選 AI 實測與教學影片</h2></div><div class="cards-grid-3">${videos.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${socials.length ? `<section><div class="section-head"><h2 class="section-title">社群熱門討論（Hacker News / Lobste.rs / DEV）</h2></div><div class="cards-grid-2">${socials.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${news.length ? `<section><div class="section-head"><h2 class="section-title">全球官方與台灣 AI 新聞</h2></div><div class="cards-grid-3">${news.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${tools.length ? `<section><div class="section-head"><h2 class="section-title">開源 AI 工具與每日論文</h2></div><div class="cards-grid-3">${tools.map(renderCardHtml).join("")}</div></section>` : ""}
   `;
 
   const ldJson = {
@@ -339,7 +346,14 @@ function buildArticlePages(feed) {
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:12px; border-top:1px solid var(--border);">
         <div style="font-size:0.82rem; color:var(--ink-3);">
-          原出處：<strong>${esc(item.sourceName)}</strong>（${esc(item.originalTitle || item.title)}）
+          主要出處：<strong>${esc(item.sourceName)}</strong>（${esc(item.originalTitle || item.title)}）
+          ${
+            toArray(item.alsoCoveredBy).length
+              ? `<div style="margin-top:6px;">同步報導與延伸出處：${toArray(item.alsoCoveredBy)
+                  .map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="margin-right:8px; text-decoration:underline;">${esc(c.name)}</a>`)
+                  .join("")}</div>`
+              : ""
+          }
         </div>
         <a class="btn btn-dark" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">前往原廠原文 ↗</a>
       </div>
