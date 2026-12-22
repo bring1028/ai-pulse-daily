@@ -588,7 +588,7 @@ function renderPortalBody(filtered) {
 
     const pickDistinct = (pred, limit) => {
       const fresh = filtered.filter((i) => pred(i) && !shownIds.has(i.id));
-      const chosen = fresh.length >= limit ? fresh.slice(0, limit) : filtered.filter(pred).slice(0, limit);
+      const chosen = fresh.length ? fresh.slice(0, limit) : filtered.filter(pred).slice(0, limit);
       for (const x of chosen) shownIds.add(x.id);
       return chosen;
     };
