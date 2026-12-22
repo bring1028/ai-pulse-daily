@@ -14,6 +14,7 @@
   <meta property="og:url" content="https://bring1028.github.io/ai-pulse-daily/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- SSG_STRUCTURED_DATA -->
+  <!-- SSG_ANALYTICS_HEAD -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -107,6 +108,13 @@
         </p>
       </div>
       <form id="newsletterForm" class="newsletter-form">
+        <select id="newsletterTopic" aria-label="最感興趣的 AI 主題">
+          <option value="全部精選">主題：全部精選</option>
+          <option value="辦公提效">主題：辦公提效</option>
+          <option value="寫文案企劃">主題：文案創作</option>
+          <option value="生圖與剪片">主題：生圖剪片</option>
+          <option value="寫程式自動化">主題：程式自動化</option>
+        </select>
         <input id="newsletterEmail" type="email" placeholder="輸入你的 Email..." required />
         <button class="btn btn-brand" type="submit">免費加入</button>
       </form>

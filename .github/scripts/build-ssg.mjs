@@ -49,6 +49,67 @@ function safeIdSlug(id = "") {
   return String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
 }
 
+const OFFICIAL_SOURCES = new Set([
+  "OpenAI News",
+  "Anthropic News",
+  "Google AI Blog",
+  "Google DeepMind",
+  "Mistral AI News",
+  "Microsoft Copilot",
+  "Microsoft Blog",
+  "NVIDIA Blog",
+  "NVIDIA Dev Blog",
+  "Meta AI Research",
+  "Meta ML Engineering",
+  "Hugging Face Blog",
+  "數發部 MODA",
+  "國科會 NSTC"
+]);
+
+function getCredibilityMeta(item) {
+  if (item?.credibility?.status && item?.credibility?.label) {
+    const clsMap = {
+      official: "tag-cred-official",
+      corroborated: "tag-cred-corroborated",
+      single: "tag-cred-single",
+      unverified: "tag-cred-unverified"
+    };
+    return { ...item.credibility, cls: clsMap[item.credibility.status] || "tag-cred-single" };
+  }
+  const alsoCount = toArray(item.alsoCoveredBy).length;
+  const seenCount = toArray(item.alsoSeenOn).length;
+  if (OFFICIAL_SOURCES.has(item.sourceName)) {
+    return { status: "official", label: "官方確認", cls: "tag-cred-official", note: "來自原廠官方或政府公告，來源直接可追溯" };
+  }
+  if (alsoCount >= 1 || seenCount >= 2) {
+    return { status: "corroborated", label: "多方報導", cls: "tag-cred-corroborated", note: "多家可信科技媒體或社群同步報導" };
+  }
+  if ((item.authority || item.popularity || 84) >= 84) {
+    return { status: "single", label: "單一來源", cls: "tag-cred-single", note: "單一專業科技媒體、開源專案或影片來源" };
+  }
+  return { status: "unverified", label: "尚待確認", cls: "tag-cred-unverified", note: "社群早期討論，建議搭配原廠來源交叉確認" };
+}
+
+function getAnalyticsSnippet() {
+  let gaId = process.env.GA_MEASUREMENT_ID || "";
+  let gscCode = process.env.GOOGLE_SITE_VERIFICATION || "";
+  try {
+    const cfgRaw = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
+    if (!gaId) gaId = (cfgRaw.match(/gaMeasurementId:\s*["']([^"']+)["']/) || [])[1] || "";
+    if (!gscCode) gscCode = (cfgRaw.match(/googleSiteVerification:\s*["']([^"']+)["']/) || [])[1] || "";
+  } catch {}
+
+  const parts = [];
+  if (gscCode) {
+    parts.push(`<meta name="google-site-verification" content="${esc(gscCode)}" />`);
+  }
+  if (gaId) {
+    parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gaId)}"></script>`);
+    parts.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(gaId)}');</script>`);
+  }
+  return parts.join("\n  ");
+}
+
 function copyStaticAssets() {
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -84,6 +145,7 @@ function renderCardHtml(item) {
   const useCases = toArray(item.useCases);
   const alsoCovered = toArray(item.alsoCoveredBy);
   const alsoSeen = toArray(item.alsoSeenOn);
+  const cred = getCredibilityMeta(item);
   const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan);
   const helpText = item.taiwanUseCase || item.howItHelpsMe || "點開看台灣應用解析與實用 Prompt";
   const cover = item.coverImage || (item.videoId ? `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg` : "");
@@ -96,10 +158,12 @@ function renderCardHtml(item) {
       <div class="card-inner">
         <div class="meta-row">
           <span class="tag-pill tag-${esc(item.type || "news")}">${esc(typeLabel)}</span>
+          <span class="tag-pill ${esc(cred.cls)}" title="${esc(cred.note || cred.label)}">${esc(cred.label)}</span>
           ${isTw ? `<span class="tag-pill tag-use">🇹🇼 台灣</span>` : ""}
           ${alsoSeen.length > 1 || alsoCovered.length ? `<span class="tag-pill tag-hot">🔥 ${Math.max(alsoSeen.length, alsoCovered.length + 1)} 家報導</span>` : ""}
           ${useCases[0] ? `<span class="tag-pill tag-use">${esc(useCases[0])}</span>` : ""}
-          <span>${esc(item.sourceName)}</span>
+          <span>來源：${esc(item.sourceName)}</span>
+          <span>· ${esc(formatDateTw(item.publishedAt))}</span>
         </div>
         <h3 class="card-title"><a href="./p/${esc(slug)}/" style="color:inherit;">${esc(item.title)}</a></h3>
         <p class="card-oneliner">${esc(item.oneLiner || item.rawDescription || "")}</p>
@@ -116,6 +180,8 @@ function buildHomepageHtml(feed) {
   const lead = byPop[0];
   const sub1 = byPop[1];
   const sub2 = byPop[2];
+  const heroIds = new Set([lead, sub1, sub2].filter(Boolean).map((x) => x.id));
+  const leadCred = lead ? getCredibilityMeta(lead) : null;
 
   const digest = (feed.digest60s || []).length
     ? feed.digest60s
@@ -132,7 +198,9 @@ function buildHomepageHtml(feed) {
             <div>
               <div class="meta-row" style="margin-bottom:8px;">
                 <span class="tag-pill tag-${esc(lead.type || "news")}">今日頭條</span>
-                <span>${esc(lead.sourceName)}</span>
+                ${leadCred ? `<span class="tag-pill ${esc(leadCred.cls)}">${esc(leadCred.label)}</span>` : ""}
+                <span>來源：${esc(lead.sourceName)}</span>
+                <span>· ${esc(formatDateTw(lead.publishedAt))}</span>
               </div>
               <h1 class="headline-title"><a href="./p/${esc(safeIdSlug(lead.id))}/" style="color:inherit;">${esc(lead.title)}</a></h1>
               <p class="headline-summary" style="margin-top:8px;">${esc(lead.oneLiner || lead.rawDescription || "")}</p>
@@ -151,7 +219,9 @@ function buildHomepageHtml(feed) {
             <article class="subhero-card" data-open-id="${esc(s.id)}">
               <div class="meta-row">
                 <span class="tag-pill tag-${esc(s.type || "news")}">${esc(TYPE_LABELS[s.type] || "AI")}</span>
+                <span class="tag-pill ${esc(getCredibilityMeta(s).cls)}">${esc(getCredibilityMeta(s).label)}</span>
                 <span>${esc(s.sourceName)}</span>
+                <span>· ${esc(formatDateTw(s.publishedAt))}</span>
               </div>
               <h2 class="subhero-title"><a href="./p/${esc(safeIdSlug(s.id))}/" style="color:inherit;">${esc(s.title)}</a></h2>
               <p class="card-oneliner">${esc(s.oneLiner || "")}</p>
@@ -181,11 +251,21 @@ function buildHomepageHtml(feed) {
     `
     : "";
 
-  const top5 = byPop.slice(0, 5);
-  const videos = items.filter((i) => i.type === "video").slice(0, 3);
-  const socials = items.filter((i) => i.type === "social").slice(0, 4);
-  const news = items.filter((i) => i.type === "news").slice(0, 6);
-  const tools = items.filter((i) => i.type === "tool" || i.type === "paper").slice(0, 6);
+  // Cross-section homepage deduplication: Top 5 excludes Hero, sections exclude Hero + Top 5
+  const top5 = byPop.filter((i) => !heroIds.has(i.id)).slice(0, 5);
+  const shownIds = new Set([...heroIds, ...top5.map((i) => i.id)]);
+
+  const pickDistinct = (pred, limit) => {
+    const fresh = items.filter((i) => pred(i) && !shownIds.has(i.id));
+    const chosen = fresh.length >= limit ? fresh.slice(0, limit) : items.filter(pred).slice(0, limit);
+    for (const x of chosen) shownIds.add(x.id);
+    return chosen;
+  };
+
+  const videos = pickDistinct((i) => i.type === "video", 3);
+  const socials = pickDistinct((i) => i.type === "social", 4);
+  const news = pickDistinct((i) => i.type === "news", 6);
+  const tools = pickDistinct((i) => i.type === "tool" || i.type === "paper", 6);
 
   const bodyHtml = `
     <section>
@@ -197,6 +277,11 @@ function buildHomepageHtml(feed) {
           <div class="rank-row" data-open-id="${esc(it.id)}">
             <div class="rank-num">0${idx + 1}</div>
             <div class="rank-main">
+              <div class="meta-row" style="margin-bottom:3px;">
+                <span class="tag-pill ${esc(getCredibilityMeta(it).cls)}">${esc(getCredibilityMeta(it).label)}</span>
+                <span>${esc(it.sourceName)}</span>
+                <span>· ${esc(formatDateTw(it.publishedAt))}</span>
+              </div>
               <div class="rank-title"><a href="./p/${esc(safeIdSlug(it.id))}/" style="color:inherit;">${esc(it.title)}</a></div>
               <div class="rank-desc">${esc(it.taiwanUseCase || it.howItHelpsMe || it.oneLiner || "")}</div>
             </div>
@@ -223,6 +308,7 @@ function buildHomepageHtml(feed) {
 
   let html = template
     .replace("<!-- SSG_STRUCTURED_DATA -->", `<script type="application/ld+json">${JSON.stringify(ldJson)}</script>`)
+    .replace("<!-- SSG_ANALYTICS_HEAD -->", getAnalyticsSnippet())
     .replace("<!-- SSG_UPDATED_LABEL -->", `整點更新 ${esc(formatDateTw(feed.updatedAt))}`)
     .replace("<!-- SSG_TICKER -->", lead ? `<a href="./p/${esc(safeIdSlug(lead.id))}/" style="color:inherit;">【快訊】${esc(lead.title)}</a>` : "AI 脈動日報")
     .replace(/<!-- SSG_HERO_START -->[\s\S]*?<!-- SSG_HERO_END -->/, `<!-- SSG_HERO_START -->\n${heroHtml}\n<!-- SSG_HERO_END -->`)
@@ -270,6 +356,7 @@ function buildArticlePages(feed) {
   ${cover ? `<meta property="og:image" content="${esc(cover)}" />` : ""}
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  ${getAnalyticsSnippet()}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -297,6 +384,7 @@ function buildArticlePages(feed) {
       <div class="meta-row">
         <a href="../../">首頁</a> <span>/</span>
         <span class="tag-pill tag-${esc(item.type || "news")}">${esc(typeLabel)}</span>
+        <span class="tag-pill ${esc(getCredibilityMeta(item).cls)}" title="${esc(getCredibilityMeta(item).note || "")}">${esc(getCredibilityMeta(item).label)}</span>
         <span>來源：${esc(item.sourceName)}</span>
         <span>· ${esc(formatDateTw(item.publishedAt))}</span>
       </div>

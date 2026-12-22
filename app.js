@@ -31,6 +31,55 @@ const TYPE_META = {
   paper: { label: "前沿論文", cls: "tag-paper" }
 };
 
+const OFFICIAL_SOURCES = new Set([
+  "OpenAI News",
+  "Anthropic News",
+  "Google AI Blog",
+  "Google DeepMind",
+  "Mistral AI News",
+  "Microsoft Copilot",
+  "Microsoft Blog",
+  "NVIDIA Blog",
+  "NVIDIA Dev Blog",
+  "Meta AI Research",
+  "Meta ML Engineering",
+  "Hugging Face Blog",
+  "數發部 MODA",
+  "國科會 NSTC"
+]);
+
+function getCredibilityMeta(item) {
+  if (item?.credibility?.status && item?.credibility?.label) {
+    const clsMap = {
+      official: "tag-cred-official",
+      corroborated: "tag-cred-corroborated",
+      single: "tag-cred-single",
+      unverified: "tag-cred-unverified"
+    };
+    return { ...item.credibility, cls: clsMap[item.credibility.status] || "tag-cred-single" };
+  }
+  const alsoCount = toArray(item?.alsoCoveredBy).length;
+  const seenCount = toArray(item?.alsoSeenOn).length;
+  if (OFFICIAL_SOURCES.has(item?.sourceName)) {
+    return { status: "official", label: "官方確認", cls: "tag-cred-official", note: "來自原廠官方或政府公告，來源直接可追溯" };
+  }
+  if (alsoCount >= 1 || seenCount >= 2) {
+    return { status: "corroborated", label: "多方報導", cls: "tag-cred-corroborated", note: "多家可信科技媒體或社群同步報導" };
+  }
+  if ((item?.authority || item?.popularity || 84) >= 84) {
+    return { status: "single", label: "單一來源", cls: "tag-cred-single", note: "單一專業科技媒體、開源專案或影片來源" };
+  }
+  return { status: "unverified", label: "尚待確認", cls: "tag-cred-unverified", note: "社群早期討論，建議搭配原廠來源交叉確認" };
+}
+
+function trackEvent(eventName, params = {}) {
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params);
+    }
+  } catch {}
+}
+
 let feedData = { updatedAt: null, digest60s: [], items: [] };
 let community = {
   nickname: "AI 探索者",
@@ -357,6 +406,7 @@ function renderCard(item) {
   const cCount = getCommentCount(item);
   const alsoCovered = toArray(item.alsoCoveredBy);
   const alsoSeen = toArray(item.alsoSeenOn);
+  const cred = getCredibilityMeta(item);
   const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan);
 
   return `
@@ -367,10 +417,11 @@ function renderCard(item) {
       <div class="card-inner">
         <div class="meta-row">
           <span class="tag-pill ${tm.cls}">${tm.label}</span>
+          <span class="tag-pill ${cred.cls}" title="${escapeHtml(cred.note || cred.label)}">${escapeHtml(cred.label)}</span>
           ${isTw ? `<span class="tag-pill tag-use">🇹🇼 台灣</span>` : ""}
           ${alsoSeen.length > 1 || alsoCovered.length ? `<span class="tag-pill tag-hot">🔥 ${Math.max(alsoSeen.length, alsoCovered.length + 1)} 家報導</span>` : ""}
           ${toArray(item.useCases).slice(0, 1).map((u) => `<span class="tag-pill tag-use">${escapeHtml(u)}</span>`).join("")}
-          <span>${escapeHtml(item.sourceName)}</span>
+          <span>來源：${escapeHtml(item.sourceName)}</span>
           <span>· ${formatTimeShort(item.publishedAt)}</span>
         </div>
         <h3 class="card-title">${escapeHtml(item.title)}</h3>
@@ -435,7 +486,8 @@ function renderHero(items) {
           <div>
             <div class="meta-row" style="margin-bottom:8px;">
               <span class="tag-pill ${(TYPE_META[lead.type] || TYPE_META.news).cls}">今日頭條</span>
-              <span>${escapeHtml(lead.sourceName)}</span>
+              <span class="tag-pill ${getCredibilityMeta(lead).cls}">${escapeHtml(getCredibilityMeta(lead).label)}</span>
+              <span>來源：${escapeHtml(lead.sourceName)}</span>
               <span>· ${formatDateFull(lead.publishedAt)}</span>
             </div>
             <h1 class="headline-title">${escapeHtml(lead.title)}</h1>
@@ -527,13 +579,24 @@ function renderPortalBody(filtered) {
   }
   empty.classList.add("hidden");
 
-  // Overview Mode: Structured multi-media sections (Leaderboard + Videos + Social + News + Tools + Papers)
+  // Overview Mode: Structured multi-media sections (deduplicated against Hero & Top 5 so items don't repeat down the page)
   if (ui.activeChannel === "all" && ui.activeUseCase === "全部用途" && !ui.searchQuery.trim() && !ui.showFullFeed) {
-    const top5 = [...filtered].sort((a, b) => getUpvotes(b) - getUpvotes(a)).slice(0, 5);
-    const videos = filtered.filter((i) => i.type === "video").slice(0, 3);
-    const socials = filtered.filter((i) => i.type === "social").slice(0, 4);
-    const news = filtered.filter((i) => i.type === "news").slice(0, 3);
-    const toolsAndPapers = filtered.filter((i) => i.type === "tool" || i.type === "paper").slice(0, 6);
+    const byPop = [...filtered].sort((a, b) => getUpvotes(b) - getUpvotes(a));
+    const heroIds = new Set(byPop.slice(0, 3).map((i) => i.id));
+    const top5 = byPop.filter((i) => !heroIds.has(i.id)).slice(0, 5);
+    const shownIds = new Set([...heroIds, ...top5.map((i) => i.id)]);
+
+    const pickDistinct = (pred, limit) => {
+      const fresh = filtered.filter((i) => pred(i) && !shownIds.has(i.id));
+      const chosen = fresh.length >= limit ? fresh.slice(0, limit) : filtered.filter(pred).slice(0, limit);
+      for (const x of chosen) shownIds.add(x.id);
+      return chosen;
+    };
+
+    const videos = pickDistinct((i) => i.type === "video", 3);
+    const socials = pickDistinct((i) => i.type === "social", 4);
+    const news = pickDistinct((i) => i.type === "news", 6);
+    const toolsAndPapers = pickDistinct((i) => i.type === "tool" || i.type === "paper", 6);
 
     container.innerHTML = `
       <!-- 1. Product Hunt Style Leaderboard -->
@@ -553,7 +616,9 @@ function renderPortalBody(filtered) {
                   <div class="rank-main">
                     <div class="meta-row" style="margin-bottom:3px;">
                       <span class="tag-pill ${tm.cls}">${tm.label}</span>
+                      <span class="tag-pill ${getCredibilityMeta(item).cls}">${escapeHtml(getCredibilityMeta(item).label)}</span>
                       <span>${escapeHtml(item.sourceName)}</span>
+                      <span>· ${formatTimeShort(item.publishedAt)}</span>
                       ${toArray(item.useCases).slice(0, 2).map((u) => `<span class="tag-pill tag-use">${escapeHtml(u)}</span>`).join("")}
                     </div>
                     <div class="rank-title">${escapeHtml(item.title)}</div>
@@ -676,9 +741,13 @@ function renderReader(id) {
   const voted = community.upvotedIds.includes(id);
   const comments = community.comments?.[id] || [];
 
+  const cred = getCredibilityMeta(item);
+  trackEvent("open_article", { item_id: item.id, source: item.sourceName, type: item.type });
+
   $("#readerHeadBadges").innerHTML = `
     <span class="tag-pill ${tm.cls}">${tm.label}</span>
-    <span>${escapeHtml(item.sourceName)}</span>
+    <span class="tag-pill ${cred.cls}" title="${escapeHtml(cred.note || cred.label)}">${escapeHtml(cred.label)}</span>
+    <span>來源：${escapeHtml(item.sourceName)}</span>
     <span>· ${formatDateFull(item.publishedAt)}</span>
   `;
 
@@ -1152,15 +1221,30 @@ function bindEvents() {
   });
 
   if ($("#newsletterForm")) {
-    $("#newsletterForm").addEventListener("submit", (e) => {
+    $("#newsletterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = $("#newsletterEmail")?.value.trim();
+      const topic = $("#newsletterTopic")?.value || "全部精選";
       if (!email) return;
+
+      trackEvent("newsletter_signup", { topic });
+
       if (PORTAL_CONFIG.newsletterActionUrl) {
-        window.open(`${PORTAL_CONFIG.newsletterActionUrl}?email=${encodeURIComponent(email)}`, "_blank", "noopener");
+        const sep = PORTAL_CONFIG.newsletterActionUrl.includes("?") ? "&" : "?";
+        window.open(`${PORTAL_CONFIG.newsletterActionUrl}${sep}email=${encodeURIComponent(email)}&topic=${encodeURIComponent(topic)}`, "_blank", "noopener");
+        showToast("已為你開啟電子報訂閱確認頁面！");
+      } else if (ui.supabase) {
+        const { error } = await ui.supabase
+          .from("newsletter_subscribers")
+          .insert({ email, topic_preference: topic, source_page: window.location.pathname });
+        if (error) {
+          showToast(error.code === "23505" ? `你已訂閱過囉（${email}）！` : `訂閱暫時無法寫入：${error.message}`);
+        } else {
+          showToast(`訂閱成功！已紀錄你偏好的「${topic}」主題（${email}）`);
+        }
       } else {
-        localStorage.setItem("ai_pulse_newsletter_email", email);
-        showToast(`已登記訂閱通知（${email}）！`);
+        localStorage.setItem("ai_pulse_newsletter_email", JSON.stringify({ email, topic, savedAt: new Date().toISOString() }));
+        showToast(`已暫存於此裝置（${email} · ${topic}）；站長接上電子報服務後即可正式寄發！`);
       }
       if ($("#newsletterEmail")) $("#newsletterEmail").value = "";
     });

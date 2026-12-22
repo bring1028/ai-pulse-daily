@@ -683,6 +683,13 @@ foreach ($item in $ordered) {
     }
 }
 
+$officialSources = @(
+    "OpenAI News", "Anthropic News", "Google AI Blog", "Google DeepMind",
+    "Mistral AI News", "Microsoft Copilot", "Microsoft Blog", "NVIDIA Blog",
+    "NVIDIA Dev Blog", "Meta AI Research", "Meta ML Engineering", "Hugging Face Blog",
+    "數發部 MODA", "國科會 NSTC"
+)
+
 foreach ($item in $deduped) {
     $ageHours = 0.0
     try { $ageHours = [Math]::Max(0.0, ((Get-Date) - [DateTimeOffset]::Parse($item.publishedAt).LocalDateTime).TotalHours) } catch {}
@@ -693,6 +700,16 @@ foreach ($item in $deduped) {
     $rawScore = $auth * $timeDecay + $commBonus + $covBonus
     $item.rankScore = [Math]::Round($rawScore, 2)
     $item.heatScore = [Math]::Max(55, [Math]::Min(99, [int][Math]::Round($rawScore)))
+    if ($officialSources -contains $item.sourceName) {
+        $item.credibility = @{ status = "official"; label = "官方確認"; note = "來自原廠官方或政府公告，來源直接可追溯" }
+    } elseif ($item.alsoCoveredBy.Count -ge 1 -or $item.alsoSeenOn.Count -ge 2) {
+        $n = [Math]::Max($item.alsoSeenOn.Count, $item.alsoCoveredBy.Count + 1)
+        $item.credibility = @{ status = "corroborated"; label = "多方報導"; note = "共 $n 個可信來源交叉報導" }
+    } elseif ([int]$item.authority -ge 84) {
+        $item.credibility = @{ status = "single"; label = "單一來源"; note = "單一專業科技媒體、開源專案或影片來源" }
+    } else {
+        $item.credibility = @{ status = "unverified"; label = "尚待確認"; note = "社群早期討論或單一分享，建議搭配原文查證" }
+    }
 }
 
 # 8. Fixed Category Quotas + Taiwan/zh-TW Floors + Per-Source Cap (BEFORE Gemini / Merge)

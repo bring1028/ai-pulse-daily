@@ -624,6 +624,38 @@ async function fetchHuggingFacePapers() {
   return out;
 }
 
+const OFFICIAL_SOURCES = new Set([
+  "OpenAI News",
+  "Anthropic News",
+  "Google AI Blog",
+  "Google DeepMind",
+  "Mistral AI News",
+  "Microsoft Copilot",
+  "Microsoft Blog",
+  "NVIDIA Blog",
+  "NVIDIA Dev Blog",
+  "Meta AI Research",
+  "Meta ML Engineering",
+  "Hugging Face Blog",
+  "數發部 MODA",
+  "國科會 NSTC"
+]);
+
+function computeCredibility(item) {
+  const alsoCount = (item.alsoCoveredBy?.length || 0);
+  const seenCount = (item.alsoSeenOn?.length || 1);
+  if (OFFICIAL_SOURCES.has(item.sourceName)) {
+    return { status: "official", label: "官方確認", note: "來自原廠官方或政府公告，來源直接可追溯" };
+  }
+  if (alsoCount >= 1 || seenCount >= 2) {
+    return { status: "corroborated", label: "多方報導", note: `共 ${Math.max(seenCount, alsoCount + 1)} 個可信來源交叉報導` };
+  }
+  if ((item.authority || 0) >= 84) {
+    return { status: "single", label: "單一來源", note: "單一專業科技媒體、開源專案或影片來源" };
+  }
+  return { status: "unverified", label: "尚待確認", note: "社群早期討論或單一分享，建議搭配原文查證" };
+}
+
 // Stage 1 & 2: Authority-first Deduplication (alsoCoveredBy) + Composite Scoring (authority * timeDecay + communityBonus + multiCoverageBonus)
 function deduplicateAndScore(items) {
   // Sort by highest authority first, then newest date so official first-hand labs always win primary placement
@@ -693,6 +725,7 @@ function deduplicateAndScore(items) {
     const rawScore = auth * timeDecay + communityBonus + multiCoverageBonus;
     item.rankScore = Number(rawScore.toFixed(2));
     item.heatScore = Math.max(55, Math.min(99, Math.round(rawScore)));
+    item.credibility = computeCredibility(item);
   }
 
   return { deduped, mergedDuplicates };
@@ -877,6 +910,7 @@ async function main() {
         alsoSeenOn: item.alsoSeenOn,
         rankScore: item.rankScore,
         heatScore: item.heatScore,
+        credibility: item.credibility,
         isTaiwan: item.isTaiwan,
         metrics: { ...(old.metrics || {}), ...(item.metrics || {}) }
       };
