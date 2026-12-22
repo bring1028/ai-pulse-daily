@@ -1,76 +1,22 @@
 import { PORTAL_CONFIG } from "./config.js";
 import { buildEditorialCover, icon } from "./icons.js";
+import {
+  CHANNELS,
+  TYPE_META,
+  USE_CASES,
+  escapeHtml,
+  formatDateTw,
+  formatTimeShortTw,
+  getCredibilityMeta,
+  isValidGitHubSlug,
+  isValidYouTubeId,
+  safeIdSlug,
+  safeUrl,
+  toArray
+} from "./shared.js";
 
 const STORAGE_LOCAL_COMMUNITY = "ai_pulse_community_v1";
-const STORAGE_SETTINGS = "ai_pulse_settings_v1";
-
-const CHANNELS = [
-  { id: "all", label: "今日頭條", icon: "flame" },
-  { id: "news", label: "AI 新聞", icon: "news" },
-  { id: "video", label: "精選影片", icon: "video" },
-  { id: "social", label: "社群貼文", icon: "social" },
-  { id: "tool", label: "工具與開源", icon: "tool" },
-  { id: "paper", label: "前沿論文", icon: "paper" }
-];
-
-const USE_CASES = [
-  "全部用途",
-  "寫文案企劃",
-  "生圖與剪片",
-  "寫程式自動化",
-  "辦公提效",
-  "副業與變現",
-  "前沿趨勢"
-];
-
-const TYPE_META = {
-  news: { label: "AI 新聞", cls: "tag-news" },
-  video: { label: "影片精選", cls: "tag-video" },
-  social: { label: "社群熱議", cls: "tag-social" },
-  tool: { label: "工具開源", cls: "tag-tool" },
-  paper: { label: "前沿論文", cls: "tag-paper" }
-};
-
-const OFFICIAL_SOURCES = new Set([
-  "OpenAI News",
-  "Anthropic News",
-  "Google AI Blog",
-  "Google DeepMind",
-  "Mistral AI News",
-  "Microsoft Copilot",
-  "Microsoft Blog",
-  "NVIDIA Blog",
-  "NVIDIA Dev Blog",
-  "Meta AI Research",
-  "Meta ML Engineering",
-  "Hugging Face Blog",
-  "數發部 MODA",
-  "國科會 NSTC"
-]);
-
-function getCredibilityMeta(item) {
-  if (item?.credibility?.status && item?.credibility?.label) {
-    const clsMap = {
-      official: "tag-cred-official",
-      corroborated: "tag-cred-corroborated",
-      single: "tag-cred-single",
-      unverified: "tag-cred-unverified"
-    };
-    return { ...item.credibility, cls: clsMap[item.credibility.status] || "tag-cred-single" };
-  }
-  const alsoCount = toArray(item?.alsoCoveredBy).length;
-  const seenCount = toArray(item?.alsoSeenOn).length;
-  if (OFFICIAL_SOURCES.has(item?.sourceName)) {
-    return { status: "official", label: "官方確認", cls: "tag-cred-official", note: "來自原廠官方或政府公告，來源直接可追溯" };
-  }
-  if (alsoCount >= 1 || seenCount >= 2) {
-    return { status: "corroborated", label: "多方報導", cls: "tag-cred-corroborated", note: "多家可信科技媒體或社群同步報導" };
-  }
-  if ((item?.authority || item?.popularity || 84) >= 84) {
-    return { status: "single", label: "單一來源", cls: "tag-cred-single", note: "單一專業科技媒體、開源專案或影片來源" };
-  }
-  return { status: "unverified", label: "尚待確認", cls: "tag-cred-unverified", note: "社群早期討論，建議搭配原廠來源交叉確認" };
-}
+const STORAGE_NEWSLETTER_LIST = "ai_pulse_newsletter_subscriptions_v1";
 
 function trackEvent(eventName, params = {}) {
   try {
@@ -88,12 +34,8 @@ let community = {
   bookmarks: [],
   comments: {}
 };
-let settings = {
-  geminiApiKey: "",
-  geminiModel: "gemini-3.5-flash-lite"
-};
 
-let ui = {
+const ui = {
   serverOnline: false,
   supabase: null,
   supaUser: null,
@@ -103,65 +45,52 @@ let ui = {
   searchQuery: "",
   showFullFeed: false,
   openItemId: null,
-  tickerIndex: 0
+  tickerIndex: 0,
+  isComposing: false,
+  lastFocusedEl: null
 };
+
+const pendingActions = new Set();
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-function toArray(val) {
-  if (Array.isArray(val)) return val;
-  if (val === null || val === undefined || val === "") return [];
-  return [val];
-}
-
-function safeIdSlug(id = "") {
-  return String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
-}
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function safeUrl(url) {
-  try {
-    const u = new URL(url);
-    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "#";
-  } catch {
-    return "#";
-  }
-}
-
 function showToast(msg, ms = 3200) {
   const el = $("#toast");
+  if (!el) return;
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => el.classList.add("hidden"), ms);
 }
 
-function formatTimeShort(iso) {
-  if (!iso) return "剛剛";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
-}
-
-function formatDateFull(iso) {
-  if (!iso) return "今日";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("zh-TW", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+async function copyTextSafe(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
 }
 
 function isFreshHourly(iso) {
   if (!iso) return false;
-  return Date.now() - new Date(iso).getTime() < 2 * 3600 * 1000;
+  const diff = Date.now() - new Date(iso).getTime();
+  return diff >= 0 && diff < 2 * 3600 * 1000;
 }
 
 function hydrateIcons() {
@@ -179,7 +108,8 @@ function startCountdown() {
     const diffSec = Math.max(0, Math.floor((nextHour.getTime() - now.getTime()) / 1000));
     const mm = String(Math.floor(diffSec / 60)).padStart(2, "0");
     const ss = String(diffSec % 60).padStart(2, "0");
-    $("#countdownText").textContent = `${mm}:${ss}`;
+    const el = $("#countdownText");
+    if (el) el.textContent = `${mm}:${ss}`;
   }
   tick();
   setInterval(tick, 1000);
@@ -187,19 +117,6 @@ function startCountdown() {
 
 // ---------- Data & Community Persistence ----------
 async function initBackendConnections() {
-  try {
-    const savedSet = localStorage.getItem(STORAGE_SETTINGS);
-    if (savedSet) settings = { ...settings, ...JSON.parse(savedSet) };
-    // Migrate old API key if present from v1/v2
-    if (!settings.geminiApiKey) {
-      const oldRaw = localStorage.getItem("ai_daily_radar_state_v2") || localStorage.getItem("ai_daily_radar_state_v1");
-      if (oldRaw) {
-        const parsed = JSON.parse(oldRaw);
-        if (parsed?.settings?.geminiApiKey) settings.geminiApiKey = parsed.settings.geminiApiKey;
-      }
-    }
-  } catch {}
-
   try {
     const savedCom = localStorage.getItem(STORAGE_LOCAL_COMMUNITY);
     if (savedCom) community = { ...community, ...JSON.parse(savedCom) };
@@ -224,10 +141,9 @@ async function initBackendConnections() {
     }
   }
 
-  // Optional Supabase multi-user community integration
   if (PORTAL_CONFIG.supabaseUrl && PORTAL_CONFIG.supabaseAnonKey) {
     try {
-      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
       ui.supabase = createClient(PORTAL_CONFIG.supabaseUrl, PORTAL_CONFIG.supabaseAnonKey);
       const { data } = await ui.supabase.auth.getUser();
       ui.supaUser = data?.user || null;
@@ -240,35 +156,62 @@ async function initBackendConnections() {
 
 async function syncSupabaseCommunity() {
   if (!ui.supabase) return;
-  const [{ data: ups }, { data: coms }] = await Promise.all([
-    ui.supabase.from("item_upvotes").select("item_id, user_id"),
-    ui.supabase.from("item_comments").select("id, item_id, author_name, body, created_at").order("created_at", { ascending: false }).limit(200)
-  ]);
 
+  // Prefer privacy-preserving aggregate RPC if available; fall back to table query for legacy schemas
   const counts = {};
-  const myUps = [];
-  for (const row of ups || []) {
-    counts[row.item_id] = (counts[row.item_id] || 0) + 1;
-    if (ui.supaUser && row.user_id === ui.supaUser.id) myUps.push(row.item_id);
+  const rpcRes = await ui.supabase.rpc("get_upvote_counts");
+  if (!rpcRes.error && Array.isArray(rpcRes.data)) {
+    for (const row of rpcRes.data) {
+      counts[row.item_id] = Number(row.vote_count || 0);
+    }
+  } else {
+    const { data: ups, error: upErr } = await ui.supabase
+      .from("item_upvotes")
+      .select("item_id, user_id")
+      .limit(1000);
+    if (!upErr) {
+      for (const row of ups || []) {
+        counts[row.item_id] = (counts[row.item_id] || 0) + 1;
+      }
+    }
   }
   community.upvoteCounts = counts;
+
   if (ui.supaUser) {
-    community.upvotedIds = myUps;
-    const { data: bms } = await ui.supabase.from("user_bookmarks").select("item_id").eq("user_id", ui.supaUser.id);
-    if (bms) community.bookmarks = bms.map((b) => b.item_id);
+    const [{ data: myUps }, { data: bms }] = await Promise.all([
+      ui.supabase.from("item_upvotes").select("item_id").eq("user_id", ui.supaUser.id),
+      ui.supabase.from("user_bookmarks").select("item_id").eq("user_id", ui.supaUser.id)
+    ]);
+    if (myUps) community.upvotedIds = myUps.map((u) => u.item_id);
+    if (bms) {
+      const remoteSet = new Set(bms.map((b) => b.item_id));
+      const merged = new Set([...remoteSet, ...(community.bookmarks || [])]);
+      community.bookmarks = Array.from(merged);
+    }
+  } else {
+    community.upvotedIds = [];
   }
 
-  const grouped = {};
-  for (const c of coms || []) {
-    if (!grouped[c.item_id]) grouped[c.item_id] = [];
-    grouped[c.item_id].push({
-      id: c.id,
-      author: c.author_name,
-      body: c.body,
-      createdAt: c.created_at
-    });
+  const { data: coms, error: comErr } = await ui.supabase
+    .from("item_comments")
+    .select("id, item_id, user_id, author_name, body, created_at")
+    .order("created_at", { ascending: false })
+    .limit(200);
+
+  if (!comErr) {
+    const grouped = {};
+    for (const c of coms || []) {
+      if (!grouped[c.item_id]) grouped[c.item_id] = [];
+      grouped[c.item_id].push({
+        id: c.id,
+        userId: c.user_id,
+        author: c.author_name,
+        body: c.body,
+        createdAt: c.created_at
+      });
+    }
+    community.comments = grouped;
   }
-  community.comments = grouped;
 }
 
 async function saveCommunityLocal() {
@@ -287,9 +230,9 @@ async function saveCommunityLocal() {
 }
 
 async function loadFeed() {
-  const url = ui.serverOnline ? "/api/feed" : "./data/feed.json";
-  const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
-  if (!res.ok) throw new Error("無法讀取 feed.json");
+  const url = ui.serverOnline ? `/api/feed?t=${Date.now()}` : "./data/feed.json";
+  const res = await fetch(url, ui.serverOnline ? { cache: "no-store" } : undefined);
+  if (!res.ok) throw new Error(`無法讀取情報資料（HTTP ${res.status}）`);
   feedData = await res.json();
 }
 
@@ -306,18 +249,17 @@ function getCommentCount(item) {
 
 function renderMedia(item, includePlay = false) {
   let src = item.coverImage;
-  if (!src && item.type === "video" && item.videoId) {
+  if (!src && item.type === "video" && isValidYouTubeId(item.videoId)) {
     src = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
-  } else if (!src && item.type === "tool" && item.author?.includes("/")) {
+  } else if (!src && item.type === "tool" && isValidGitHubSlug(item.author)) {
     src = `https://opengraph.githubassets.com/1/${item.author}`;
   }
-  const fallback = buildEditorialCover(item);
-  if (!src) {
-    return `${fallback}${includePlay ? `<div class="play-overlay"><div class="play-circle">${icon("play", 18)}</div></div>` : ""}`;
+  const safeSrc = safeUrl(src);
+  if (safeSrc === "#") {
+    return `${buildEditorialCover(item)}${includePlay ? `<div class="play-overlay"><div class="play-circle">${icon("play", 18)}</div></div>` : ""}`;
   }
   return `
-    <img src="${safeUrl(src)}" alt="${escapeHtml(item.title)}" loading="lazy"
-      onerror="this.parentElement.innerHTML = decodeURIComponent('${encodeURIComponent(fallback)}')" />
+    <img class="js-media-img" src="${safeSrc}" data-fallback-id="${escapeHtml(item.id)}" alt="${escapeHtml(item.title)}" loading="lazy" />
     ${includePlay ? `<div class="play-overlay"><div class="play-circle">${icon("play", 18)}</div></div>` : ""}
   `;
 }
@@ -340,8 +282,13 @@ function getFilteredItems() {
         item.title,
         item.originalTitle,
         item.sourceName,
+        item.author,
         item.oneLiner,
+        item.editorTake,
+        item.taiwanUseCase,
         item.howItHelpsMe,
+        item.rawDescription,
+        item.copyPrompt,
         ...toArray(item.useCases),
         ...toArray(item.whatItCanDo)
       ]
@@ -365,38 +312,52 @@ function renderHeader() {
     ? ` · 掃描 ${st.sourceCount} 源${st.mergedDuplicates ? ` / 合併重複 ${st.mergedDuplicates} 則` : ""}`
     : "";
   $("#lastUpdatedBadge").textContent = feedData.updatedAt
-    ? `· 整點更新 ${formatDateFull(feedData.updatedAt)}${statsSuffix}`
+    ? `· 整點更新 ${formatDateTw(feedData.updatedAt)}${statsSuffix}`
     : "· 即時資料";
 
   const items = feedData.items || [];
   if (items.length) {
     const tickerItem = items[ui.tickerIndex % Math.min(5, items.length)];
-    $("#breakingTicker").textContent = `【快訊】${tickerItem.title}`;
-    $("#breakingTicker").dataset.openId = tickerItem.id;
+    const tickerEl = $("#breakingTicker");
+    tickerEl.textContent = `【快訊】${tickerItem.title}`;
+    tickerEl.href = `./p/${safeIdSlug(tickerItem.id)}/`;
+    tickerEl.dataset.openId = tickerItem.id;
   }
 
   $("#channelNav").innerHTML = CHANNELS.map(
     (c) => `
-    <button class="channel-tab ${ui.activeChannel === c.id ? "active" : ""}" data-channel="${c.id}">
+    <button class="channel-tab ${ui.activeChannel === c.id ? "active" : ""}" type="button" data-channel="${c.id}" aria-current="${ui.activeChannel === c.id ? "page" : "false"}">
       ${icon(c.icon, 14)}
       <span>${c.label}</span>
     </button>
   `
   ).join("");
 
-  $("#savedCountBadge").textContent = String(community.bookmarks.length);
+  const validIds = new Set(items.map((i) => i.id));
+  const savedCount = items.length
+    ? community.bookmarks.filter((id) => validIds.has(id)).length
+    : community.bookmarks.length;
+  $("#savedCountBadge").textContent = String(savedCount);
   $("#savedTabBtn").classList.toggle("btn-dark", ui.activeChannel === "saved");
   $("#savedTabBtn").classList.toggle("btn-outline", ui.activeChannel !== "saved");
+  $("#savedTabBtn").setAttribute("aria-pressed", ui.activeChannel === "saved" ? "true" : "false");
+
+  const authLabel = $("#authBtnLabel");
+  if (authLabel) {
+    authLabel.textContent = ui.supabase
+      ? (ui.supaUser ? ui.supaUser.email?.split("@")[0] || "會員" : "登入")
+      : (community.nickname || "暱稱");
+  }
 
   $("#intentPills").innerHTML =
     `<span class="intent-label">你今天想用 AI 做什麼：</span>` +
     USE_CASES.map(
-      (u) => `<button class="intent-pill ${ui.activeUseCase === u ? "active" : ""}" data-usecase="${u}">${u}</button>`
+      (u) => `<button class="intent-pill ${ui.activeUseCase === u ? "active" : ""}" type="button" data-usecase="${u}" aria-pressed="${ui.activeUseCase === u ? "true" : "false"}">${u}</button>`
     ).join("");
 
   $("#envModeLabel").textContent = ui.serverOnline
     ? "本機預覽伺服器模式（/admin/ 可管理來源）"
-    : "靜態預渲染 SEO 版（每日自動更新）";
+    : "靜態預渲染 SEO 版（每小時整點更新）";
 }
 
 function renderCard(item) {
@@ -408,6 +369,7 @@ function renderCard(item) {
   const alsoSeen = toArray(item.alsoSeenOn);
   const cred = getCredibilityMeta(item);
   const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan);
+  const slug = safeIdSlug(item.id);
 
   return `
     <article class="media-card" data-open-id="${escapeHtml(item.id)}">
@@ -422,25 +384,26 @@ function renderCard(item) {
           ${alsoSeen.length > 1 || alsoCovered.length ? `<span class="tag-pill tag-hot">🔥 ${Math.max(alsoSeen.length, alsoCovered.length + 1)} 家報導</span>` : ""}
           ${toArray(item.useCases).slice(0, 1).map((u) => `<span class="tag-pill tag-use">${escapeHtml(u)}</span>`).join("")}
           <span>來源：${escapeHtml(item.sourceName)}</span>
-          <span>· ${formatTimeShort(item.publishedAt)}</span>
+          <span>· ${escapeHtml(formatTimeShortTw(item.publishedAt))}</span>
         </div>
-        <h3 class="card-title">${escapeHtml(item.title)}</h3>
+        <h3 class="card-title"><a href="./p/${escapeHtml(slug)}/" style="color:inherit;">${escapeHtml(item.title)}</a></h3>
         <p class="card-oneliner">${escapeHtml(item.oneLiner || item.rawDescription || "")}</p>
         <div class="card-help-chip">
           <strong>台灣應用：</strong>${escapeHtml(item.taiwanUseCase || item.howItHelpsMe || "點開看詳細應用與實戰 Prompt")}
         </div>
         <div class="card-foot">
           <div style="display:flex; gap:6px; align-items:center;">
-            <button class="upvote-inline ${voted ? "voted" : ""}" data-upvote="${escapeHtml(item.id)}">
+            <button class="upvote-inline ${voted ? "voted" : ""}" type="button" data-upvote="${escapeHtml(item.id)}" aria-pressed="${voted ? "true" : "false"}">
               ${icon("arrowUp", 13)}
               <span>${getUpvotes(item)}</span>
             </button>
-            <a class="btn btn-ghost btn-sm" href="./p/${escapeHtml(safeIdSlug(item.id))}/" onclick="event.stopPropagation()" title="開啟獨立永久頁面">
+            ${cCount > 0 ? `<span style="font-size:0.75rem; color:var(--ink-3);">💬 ${cCount}</span>` : ""}
+            <a class="btn btn-ghost btn-sm" href="./p/${escapeHtml(slug)}/" data-direct-link="1" title="開啟獨立永久頁面">
               獨立頁 ↗
             </a>
           </div>
           <div style="display:flex; gap:4px; align-items:center;">
-            <button class="btn btn-ghost btn-icon" data-bookmark="${escapeHtml(item.id)}" title="收藏">
+            <button class="btn btn-ghost btn-icon" type="button" data-bookmark="${escapeHtml(item.id)}" aria-label="${saved ? "取消收藏" : "加入收藏"}" aria-pressed="${saved ? "true" : "false"}" title="${saved ? "取消收藏" : "收藏"}">
               ${icon(saved ? "bookmarkFill" : "bookmark", 15)}
             </button>
           </div>
@@ -470,11 +433,19 @@ function renderHero(items) {
   const sub1 = byPop[1];
   const sub2 = byPop[2];
 
-  const digest = (feedData.digest60s || []).length
-    ? feedData.digest60s
+  const itemIds = new Set((feedData.items || []).map((i) => i.id));
+  const validDigest = (feedData.digest60s || []).filter((d) => d.itemId && itemIds.has(d.itemId));
+  const digest = validDigest.length
+    ? validDigest
     : items.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
 
-  const timeline = [...items].slice(0, 5);
+  // Timeline always sorted chronologically by publishedAt regardless of ui.sortBy
+  const timeline = [...(feedData.items || [])]
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+    .slice(0, 5);
+
+  const leadSlug = safeIdSlug(lead.id);
+  const leadVoted = community.upvotedIds.includes(lead.id);
 
   hero.innerHTML = `
     <div class="hero-left">
@@ -488,19 +459,19 @@ function renderHero(items) {
               <span class="tag-pill ${(TYPE_META[lead.type] || TYPE_META.news).cls}">今日頭條</span>
               <span class="tag-pill ${getCredibilityMeta(lead).cls}">${escapeHtml(getCredibilityMeta(lead).label)}</span>
               <span>來源：${escapeHtml(lead.sourceName)}</span>
-              <span>· ${formatDateFull(lead.publishedAt)}</span>
+              <span>· ${escapeHtml(formatDateTw(lead.publishedAt))}</span>
             </div>
-            <h1 class="headline-title">${escapeHtml(lead.title)}</h1>
+            <h1 class="headline-title"><a href="./p/${escapeHtml(leadSlug)}/" style="color:inherit;">${escapeHtml(lead.title)}</a></h1>
             <p class="headline-summary" style="margin-top:8px;">${escapeHtml(lead.oneLiner || lead.rawDescription)}</p>
           </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <div style="display:flex; gap:8px; align-items:center;">
-              <button class="upvote-inline ${community.upvotedIds.includes(lead.id) ? "voted" : ""}" data-upvote="${escapeHtml(lead.id)}">
+              <button class="upvote-inline ${leadVoted ? "voted" : ""}" type="button" data-upvote="${escapeHtml(lead.id)}" aria-pressed="${leadVoted ? "true" : "false"}">
                 ${icon("arrowUp", 14)} <span>推 ${getUpvotes(lead)}</span>
               </button>
               <span class="tag-pill tag-use">${escapeHtml(toArray(lead.useCases)[0] || "焦點")}</span>
             </div>
-            <button class="btn btn-brand btn-sm" data-open-id="${escapeHtml(lead.id)}">30 秒看懂 →</button>
+            <button class="btn btn-brand btn-sm" type="button" data-open-id="${escapeHtml(lead.id)}">30 秒看懂 →</button>
           </div>
         </div>
       </article>
@@ -512,9 +483,11 @@ function renderHero(items) {
           <article class="subhero-card" data-open-id="${escapeHtml(s.id)}">
             <div class="meta-row">
               <span class="tag-pill ${(TYPE_META[s.type] || TYPE_META.news).cls}">${(TYPE_META[s.type] || TYPE_META.news).label}</span>
+              <span class="tag-pill ${getCredibilityMeta(s).cls}">${escapeHtml(getCredibilityMeta(s).label)}</span>
               <span>${escapeHtml(s.sourceName)}</span>
+              <span>· ${escapeHtml(formatTimeShortTw(s.publishedAt))}</span>
             </div>
-            <h2 class="subhero-title">${escapeHtml(s.title)}</h2>
+            <h2 class="subhero-title"><a href="./p/${escapeHtml(safeIdSlug(s.id))}/" style="color:inherit;">${escapeHtml(s.title)}</a></h2>
             <p class="card-oneliner">${escapeHtml(s.oneLiner || "")}</p>
           </article>
         `
@@ -533,12 +506,12 @@ function renderHero(items) {
           ${digest
             .map(
               (d, idx) => `
-            <div class="digest-item" data-open-id="${escapeHtml(d.itemId || "")}">
+            <a class="digest-item" href="./p/${escapeHtml(safeIdSlug(d.itemId || lead.id))}/" data-open-id="${escapeHtml(d.itemId || "")}">
               <span class="digest-num">0${idx + 1}</span>
               <div class="digest-text">
                 <strong style="color:#fff;">[${escapeHtml(d.tag)}]</strong> ${escapeHtml(d.text)}
               </div>
-            </div>
+            </a>
           `
             )
             .join("")}
@@ -554,11 +527,11 @@ function renderHero(items) {
           ${timeline
             .map(
               (t) => `
-            <div class="timeline-item" data-open-id="${escapeHtml(t.id)}">
-              <span class="tl-time">${formatTimeShort(t.publishedAt)}</span>
+            <a class="timeline-item" href="./p/${escapeHtml(safeIdSlug(t.id))}/" data-open-id="${escapeHtml(t.id)}">
+              <span class="tl-time">${escapeHtml(formatTimeShortTw(t.publishedAt))}</span>
               ${isFreshHourly(t.publishedAt) ? `<span class="badge-new">NEW</span>` : ""}
               <span class="tl-title" style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(t.title)}</span>
-            </div>
+            </a>
           `
             )
             .join("")}
@@ -579,7 +552,6 @@ function renderPortalBody(filtered) {
   }
   empty.classList.add("hidden");
 
-  // Overview Mode: Structured multi-media sections (deduplicated against Hero & Top 5 so items don't repeat down the page)
   if (ui.activeChannel === "all" && ui.activeUseCase === "全部用途" && !ui.searchQuery.trim() && !ui.showFullFeed) {
     const byPop = [...filtered].sort((a, b) => getUpvotes(b) - getUpvotes(a));
     const heroIds = new Set(byPop.slice(0, 3).map((i) => i.id));
@@ -587,8 +559,7 @@ function renderPortalBody(filtered) {
     const shownIds = new Set([...heroIds, ...top5.map((i) => i.id)]);
 
     const pickDistinct = (pred, limit) => {
-      const fresh = filtered.filter((i) => pred(i) && !shownIds.has(i.id));
-      const chosen = fresh.length ? fresh.slice(0, limit) : filtered.filter(pred).slice(0, limit);
+      const chosen = filtered.filter((i) => pred(i) && !shownIds.has(i.id)).slice(0, limit);
       for (const x of chosen) shownIds.add(x.id);
       return chosen;
     };
@@ -599,11 +570,10 @@ function renderPortalBody(filtered) {
     const toolsAndPapers = pickDistinct((i) => i.type === "tool" || i.type === "paper", 6);
 
     container.innerHTML = `
-      <!-- 1. Product Hunt Style Leaderboard -->
       <section>
         <div class="section-head">
           <h2 class="section-title">${icon("flame", 20)} 今日熱門排行 Top 5（大家都在推）</h2>
-          <button class="section-more" data-sort-popular="1">看完整熱度排行 →</button>
+          <button class="section-more" type="button" data-sort-popular="1">看完整熱度排行 →</button>
         </div>
         <div class="rank-list">
           ${top5
@@ -618,14 +588,14 @@ function renderPortalBody(filtered) {
                       <span class="tag-pill ${tm.cls}">${tm.label}</span>
                       <span class="tag-pill ${getCredibilityMeta(item).cls}">${escapeHtml(getCredibilityMeta(item).label)}</span>
                       <span>${escapeHtml(item.sourceName)}</span>
-                      <span>· ${formatTimeShort(item.publishedAt)}</span>
+                      <span>· ${escapeHtml(formatTimeShortTw(item.publishedAt))}</span>
                       ${toArray(item.useCases).slice(0, 2).map((u) => `<span class="tag-pill tag-use">${escapeHtml(u)}</span>`).join("")}
                     </div>
-                    <div class="rank-title">${escapeHtml(item.title)}</div>
-                    <div class="rank-desc">${escapeHtml(item.howItHelpsMe || item.oneLiner)}</div>
+                    <div class="rank-title"><a href="./p/${escapeHtml(safeIdSlug(item.id))}/" style="color:inherit;">${escapeHtml(item.title)}</a></div>
+                    <div class="rank-desc">${escapeHtml(item.taiwanUseCase || item.howItHelpsMe || item.oneLiner)}</div>
                   </div>
                   <div class="rank-actions">
-                    <button class="upvote-btn ${voted ? "voted" : ""}" data-upvote="${escapeHtml(item.id)}">
+                    <button class="upvote-btn ${voted ? "voted" : ""}" type="button" data-upvote="${escapeHtml(item.id)}" aria-pressed="${voted ? "true" : "false"}">
                       ${icon("arrowUp", 14)}
                       <span>${getUpvotes(item)}</span>
                     </button>
@@ -637,52 +607,48 @@ function renderPortalBody(filtered) {
         </div>
       </section>
 
-      <!-- 2. Video Showcase -->
       ${
         videos.length
           ? `<section>
               <div class="section-head">
                 <h2 class="section-title">${icon("video", 20)} 精選 AI 影片（站內直接看＋重點摘要）</h2>
-                <button class="section-more" data-channel-jump="video">看全部影片 →</button>
+                <button class="section-more" type="button" data-channel-jump="video">看全部影片 →</button>
               </div>
               <div class="cards-grid-3">${videos.map(renderCard).join("")}</div>
             </section>`
           : ""
       }
 
-      <!-- 3. Social Discussions -->
       ${
         socials.length
           ? `<section>
               <div class="section-head">
                 <h2 class="section-title">${icon("social", 20)} 社群熱門貼文與討論（Hacker News / Lobste.rs / DEV）</h2>
-                <button class="section-more" data-channel-jump="social">看全部討論 →</button>
+                <button class="section-more" type="button" data-channel-jump="social">看全部討論 →</button>
               </div>
               <div class="cards-grid-2">${socials.map(renderCard).join("")}</div>
             </section>`
           : ""
       }
 
-      <!-- 4. Global & Taiwan AI News -->
       ${
         news.length
           ? `<section>
               <div class="section-head">
                 <h2 class="section-title">${icon("news", 20)} 全球與台灣 AI 科技新聞</h2>
-                <button class="section-more" data-channel-jump="news">看全部新聞 →</button>
+                <button class="section-more" type="button" data-channel-jump="news">看全部新聞 →</button>
               </div>
               <div class="cards-grid-3">${news.map(renderCard).join("")}</div>
             </section>`
           : ""
       }
 
-      <!-- 5. Tools & Papers -->
       ${
         toolsAndPapers.length
           ? `<section>
               <div class="section-head">
                 <h2 class="section-title">${icon("tool", 20)} 實用 AI 工具、開源專案與前沿論文</h2>
-                <button class="section-more" data-channel-jump="tool">看全部工具 →</button>
+                <button class="section-more" type="button" data-channel-jump="tool">看全部工具 →</button>
               </div>
               <div class="cards-grid-3">${toolsAndPapers.map(renderCard).join("")}</div>
             </section>`
@@ -692,7 +658,6 @@ function renderPortalBody(filtered) {
     return;
   }
 
-  // Channel / Filtered Grid View
   const titleLabel =
     ui.activeChannel === "saved"
       ? "我的收藏待試用清單"
@@ -701,35 +666,132 @@ function renderPortalBody(filtered) {
   container.innerHTML = `
     <section>
       <div class="section-head">
-        <h2 class="section-title">${escapeHtml(titleLabel)}（共 ${filtered.length} 則）</h2>
+        <h1 class="section-title">${escapeHtml(titleLabel)}（共 ${filtered.length} 則）</h1>
       </div>
       <div class="cards-grid-3">${filtered.map(renderCard).join("")}</div>
     </section>
   `;
 }
 
-function renderAll() {
+function renderAll({ updateOpenReader = false } = {}) {
   const filtered = getFilteredItems();
   renderHeader();
   renderHero(filtered);
   renderPortalBody(filtered);
-  if (ui.openItemId) renderReader(ui.openItemId);
+  if (ui.openItemId) {
+    if (updateOpenReader) {
+      renderReader(ui.openItemId);
+    } else {
+      updateReaderActionStates(ui.openItemId);
+    }
+  }
 }
 
 // ---------- Reader Modal & Community Interactions ----------
-function openReader(id) {
+function openReader(id, { syncHash = true } = {}) {
   const item = (feedData.items || []).find((i) => i.id === id);
   if (!item) return;
+  ui.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   ui.openItemId = id;
+  trackEvent("open_article", { item_id: item.id, source: item.sourceName, type: item.type });
   renderReader(id);
-  $("#readerOverlay").classList.remove("hidden");
-  $("#readerOverlay").setAttribute("aria-hidden", "false");
+  const overlay = $("#readerOverlay");
+  overlay.classList.remove("hidden");
+  overlay.setAttribute("aria-hidden", "false");
+  if (syncHash) {
+    const targetHash = `#item=${safeIdSlug(id)}`;
+    if (window.location.hash !== targetHash) {
+      history.pushState({ openItemId: id }, "", targetHash);
+    }
+  }
+  $("#readerCloseBtn")?.focus();
 }
 
-function closeReader() {
+function closeReader({ syncHash = true } = {}) {
+  if (!ui.openItemId && $("#readerOverlay")?.classList.contains("hidden")) return;
   ui.openItemId = null;
-  $("#readerOverlay").classList.add("hidden");
-  $("#readerOverlay").setAttribute("aria-hidden", "true");
+  const overlay = $("#readerOverlay");
+  overlay.classList.add("hidden");
+  overlay.setAttribute("aria-hidden", "true");
+  // Clear readerBody to stop any playing YouTube iframe audio immediately
+  const body = $("#readerBody");
+  if (body) body.innerHTML = "";
+  if (syncHash && window.location.hash.startsWith("#item=")) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  ui.lastFocusedEl?.focus?.();
+  ui.lastFocusedEl = null;
+}
+
+function renderReaderCommentsHtml(id) {
+  const comments = community.comments?.[id] || [];
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <strong style="font-size:0.94rem;">💬 讀者心得與討論（${comments.length}）</strong>
+      <span style="font-size:0.78rem; color:var(--ink-3);">目前身分：${escapeHtml(
+        ui.supabase ? (ui.supaUser?.email?.split("@")[0] || "未登入（點右方登入）") : (community.nickname || "AI 探索者")
+      )}</span>
+    </div>
+    <form id="commentForm" class="comment-form">
+      <input id="commentInput" type="text" maxlength="800" placeholder="分享你的試用心得、替代工具或實戰 Prompt..." required />
+      <button class="btn btn-brand btn-sm" type="submit">${icon("send", 13)} 送出</button>
+    </form>
+    <div id="commentList" style="display:flex; flex-direction:column; gap:8px;">
+      ${
+        comments.length
+          ? comments
+              .map((c) => {
+                const canDel = !ui.supabase || (ui.supaUser && c.userId === ui.supaUser.id);
+                return `
+                  <div class="comment-item">
+                    <div class="comment-meta" style="display:flex; justify-content:space-between; gap:8px;">
+                      <span>${escapeHtml(c.author)} · ${escapeHtml(formatDateTw(c.createdAt))}</span>
+                      ${canDel ? `<button class="btn btn-ghost btn-sm" type="button" data-delete-comment="${escapeHtml(String(c.id))}" style="padding:0 6px; font-size:0.72rem;">刪除</button>` : ""}
+                    </div>
+                    <div>${escapeHtml(c.body)}</div>
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div style="font-size:0.84rem; color:var(--ink-3);">目前還沒有討論，歡迎成為第一位分享實戰心得的讀者！</div>`
+      }
+    </div>
+  `;
+}
+
+function updateReaderActionStates(id) {
+  const item = (feedData.items || []).find((i) => i.id === id);
+  if (!item) return;
+  const saved = community.bookmarks.includes(id);
+  const voted = community.upvotedIds.includes(id);
+  const bmBtn = $("#readerBookmarkBtn");
+  if (bmBtn) {
+    bmBtn.innerHTML = `${icon(saved ? "bookmarkFill" : "bookmark", 14)} <span>${saved ? "已收藏" : "收藏"}</span>`;
+    bmBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+  }
+  const upBtn = $("#readerUpvoteBtn");
+  if (upBtn) {
+    upBtn.classList.toggle("voted", voted);
+    upBtn.setAttribute("aria-pressed", voted ? "true" : "false");
+    upBtn.innerHTML = `${icon("arrowUp", 14)} <span>推 ${getUpvotes(item)}</span>`;
+  }
+  const comBox = $("#readerCommunityBox");
+  if (comBox) {
+    comBox.innerHTML = renderReaderCommentsHtml(id);
+    bindCommentForm(id);
+  }
+}
+
+function bindCommentForm(id) {
+  const form = $("#commentForm");
+  if (!form) return;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = $("#commentInput");
+    const text = input?.value.trim();
+    if (!text) return;
+    await addComment(id, text);
+  });
 }
 
 function renderReader(id) {
@@ -739,23 +801,21 @@ function renderReader(id) {
   const tm = TYPE_META[item.type] || TYPE_META.news;
   const saved = community.bookmarks.includes(id);
   const voted = community.upvotedIds.includes(id);
-  const comments = community.comments?.[id] || [];
-
   const cred = getCredibilityMeta(item);
-  trackEvent("open_article", { item_id: item.id, source: item.sourceName, type: item.type });
 
   $("#readerHeadBadges").innerHTML = `
     <span class="tag-pill ${tm.cls}">${tm.label}</span>
     <span class="tag-pill ${cred.cls}" title="${escapeHtml(cred.note || cred.label)}">${escapeHtml(cred.label)}</span>
     <span>來源：${escapeHtml(item.sourceName)}</span>
-    <span>· ${formatDateFull(item.publishedAt)}</span>
+    <span>· ${escapeHtml(formatDateTw(item.publishedAt))}</span>
   `;
 
   $("#readerBookmarkBtn").innerHTML = `${icon(saved ? "bookmarkFill" : "bookmark", 14)} <span>${saved ? "已收藏" : "收藏"}</span>`;
+  $("#readerBookmarkBtn").setAttribute("aria-pressed", saved ? "true" : "false");
 
   const mediaBlock =
-    item.type === "video" && item.videoId
-      ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${escapeHtml(item.videoId)}" title="${escapeHtml(item.title)}" allowfullscreen></iframe></div>`
+    item.type === "video" && isValidYouTubeId(item.videoId)
+      ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${escapeHtml(item.videoId)}" title="${escapeHtml(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe></div>`
       : `<div class="reader-cover">${renderMedia(item)}</div>`;
 
   $("#readerBody").innerHTML = `
@@ -777,7 +837,7 @@ function renderReader(id) {
 
     ${
       item.editorTake || item.taiwanUseCase
-        ? `<div style="background:#fff0ed; border-left:4px solid var(--brand); padding:12px 16px; border-radius:0 10px 10px 0; font-size:0.9rem;">
+        ? `<div class="editorial-take-box">
             ${item.editorTake ? `<div><strong>編輯觀點：</strong>${escapeHtml(item.editorTake)}</div>` : ""}
             ${item.taiwanUseCase ? `<div style="margin-top:4px;"><strong>台灣職場／創作應用：</strong>${escapeHtml(item.taiwanUseCase)}</div>` : ""}
           </div>`
@@ -795,7 +855,7 @@ function renderReader(id) {
         ${
           toArray(item.alsoCoveredBy).length
             ? `<div style="margin-top:6px;">同步報導與延伸出處：${toArray(item.alsoCoveredBy)
-                .map((c) => `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="margin-right:8px; text-decoration:underline; color:var(--brand);">${escapeHtml(c.name)}</a>`)
+                .map((c) => `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" style="margin-right:8px; text-decoration:underline; color:var(--brand);">${escapeHtml(c.name)}</a>`)
                 .join("")}</div>`
             : ""
         }
@@ -807,7 +867,7 @@ function renderReader(id) {
         ? `<div class="prompt-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="font-size:0.86rem;">📋 馬上試用 Prompt / 指令（一鍵複製）</strong>
-              <button class="btn btn-outline btn-sm" id="copyPromptBtn">${icon("copy", 13)} 複製內容</button>
+              <button class="btn btn-outline btn-sm" id="copyPromptBtn" type="button">${icon("copy", 13)} 複製內容</button>
             </div>
             <div class="prompt-code" id="promptCodeText">${escapeHtml(item.copyPrompt)}</div>
           </div>`
@@ -815,10 +875,13 @@ function renderReader(id) {
     }
 
     <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button class="btn btn-outline btn-sm" id="readerPrevBtn">← 上一則</button>
-        <button class="btn btn-outline btn-sm" id="readerNextBtn">下一則 →</button>
-        <a class="btn btn-outline btn-sm" href="./p/${escapeHtml(safeIdSlug(item.id))}/">獨立頁面 ↗</a>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button id="readerUpvoteBtn" class="upvote-inline ${voted ? "voted" : ""}" type="button" data-upvote="${escapeHtml(item.id)}" aria-pressed="${voted ? "true" : "false"}">
+          ${icon("arrowUp", 14)} <span>推 ${getUpvotes(item)}</span>
+        </button>
+        <button class="btn btn-outline btn-sm" id="readerPrevBtn" type="button">← 上一則</button>
+        <button class="btn btn-outline btn-sm" id="readerNextBtn" type="button">下一則 →</button>
+        <a class="btn btn-outline btn-sm" href="./p/${escapeHtml(safeIdSlug(item.id))}/" data-direct-link="1">獨立頁面 ↗</a>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         ${
@@ -831,17 +894,22 @@ function renderReader(id) {
         </a>
       </div>
     </div>
+
+    <div id="readerCommunityBox" class="community-box">
+      ${renderReaderCommentsHtml(id)}
+    </div>
   `;
 
   if ($("#copyPromptBtn")) {
     $("#copyPromptBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(item.copyPrompt);
-      showToast("已複製實用 Prompt！可直接貼到 AI 試用");
+      const ok = await copyTextSafe(item.copyPrompt);
+      showToast(ok ? "已複製實用 Prompt！可直接貼到 AI 試用" : "瀏覽器限制剪貼簿權限，請手動選取複製");
     });
   }
 
   $("#readerPrevBtn").addEventListener("click", () => stepReader(-1));
   $("#readerNextBtn").addEventListener("click", () => stepReader(1));
+  bindCommentForm(id);
 }
 
 function stepReader(delta) {
@@ -853,204 +921,165 @@ function stepReader(delta) {
 }
 
 async function toggleUpvote(id) {
-  if (ui.supabase) {
-    if (!ui.supaUser) {
-      showToast("請先登入會員即可參與雲端投票！");
-      openAuthModal();
-      return;
-    }
-    const already = community.upvotedIds.includes(id);
-    if (already) {
-      await ui.supabase.from("item_upvotes").delete().eq("item_id", id).eq("user_id", ui.supaUser.id);
+  const lockKey = `up:${id}`;
+  if (pendingActions.has(lockKey)) return;
+  pendingActions.add(lockKey);
+  try {
+    if (ui.supabase) {
+      if (!ui.supaUser) {
+        showToast("請先登入會員即可參與雲端投票！");
+        openAuthModal();
+        return;
+      }
+      const already = community.upvotedIds.includes(id);
+      const { error } = already
+        ? await ui.supabase.from("item_upvotes").delete().eq("item_id", id).eq("user_id", ui.supaUser.id)
+        : await ui.supabase.from("item_upvotes").insert({ item_id: id, user_id: ui.supaUser.id });
+      if (error) {
+        showToast(`投票失敗：${error.message}`);
+        return;
+      }
+      await syncSupabaseCommunity();
     } else {
-      await ui.supabase.from("item_upvotes").insert({ item_id: id, user_id: ui.supaUser.id });
+      const idx = community.upvotedIds.indexOf(id);
+      if (idx >= 0) {
+        community.upvotedIds.splice(idx, 1);
+        community.upvoteCounts[id] = Math.max(0, (community.upvoteCounts[id] || 1) - 1);
+      } else {
+        community.upvotedIds.push(id);
+        community.upvoteCounts[id] = (community.upvoteCounts[id] || 0) + 1;
+      }
+      await saveCommunityLocal();
     }
-    await syncSupabaseCommunity();
-  } else {
-    const idx = community.upvotedIds.indexOf(id);
-    if (idx >= 0) {
-      community.upvotedIds.splice(idx, 1);
-      community.upvoteCounts[id] = Math.max(0, (community.upvoteCounts[id] || 1) - 1);
-    } else {
-      community.upvotedIds.push(id);
-      community.upvoteCounts[id] = (community.upvoteCounts[id] || 0) + 1;
-    }
-    await saveCommunityLocal();
+    renderAll();
+  } finally {
+    pendingActions.delete(lockKey);
   }
-  renderAll();
 }
 
 async function toggleBookmark(id) {
-  if (ui.supabase && ui.supaUser) {
-    const already = community.bookmarks.includes(id);
-    if (already) {
-      await ui.supabase.from("user_bookmarks").delete().eq("item_id", id).eq("user_id", ui.supaUser.id);
+  const lockKey = `bm:${id}`;
+  if (pendingActions.has(lockKey)) return;
+  pendingActions.add(lockKey);
+  try {
+    if (ui.supabase && ui.supaUser) {
+      const already = community.bookmarks.includes(id);
+      const { error } = already
+        ? await ui.supabase.from("user_bookmarks").delete().eq("item_id", id).eq("user_id", ui.supaUser.id)
+        : await ui.supabase.from("user_bookmarks").insert({ item_id: id, user_id: ui.supaUser.id });
+      if (error) {
+        showToast(`收藏更新失敗：${error.message}`);
+        return;
+      }
+      if (already) {
+        community.bookmarks = community.bookmarks.filter((b) => b !== id);
+        showToast("已移除收藏");
+      } else {
+        community.bookmarks.push(id);
+        showToast("★ 已加入收藏清單");
+      }
+      await saveCommunityLocal();
     } else {
-      await ui.supabase.from("user_bookmarks").insert({ item_id: id, user_id: ui.supaUser.id });
+      const idx = community.bookmarks.indexOf(id);
+      if (idx >= 0) {
+        community.bookmarks.splice(idx, 1);
+        showToast("已移除收藏");
+      } else {
+        community.bookmarks.push(id);
+        showToast("★ 已加入收藏清單");
+      }
+      await saveCommunityLocal();
     }
-    await syncSupabaseCommunity();
-  } else {
-    const idx = community.bookmarks.indexOf(id);
-    if (idx >= 0) {
-      community.bookmarks.splice(idx, 1);
-      showToast("已移除收藏");
-    } else {
-      community.bookmarks.push(id);
-      showToast("★ 已加入收藏清單");
-    }
-    await saveCommunityLocal();
+    renderAll();
+  } finally {
+    pendingActions.delete(lockKey);
   }
-  renderAll();
 }
 
 async function addComment(id, text) {
+  const lockKey = `cmt:${id}`;
+  if (pendingActions.has(lockKey)) return;
+  pendingActions.add(lockKey);
+  try {
+    if (ui.supabase) {
+      if (!ui.supaUser) {
+        showToast("請先登入會員即可發表公開留言！");
+        openAuthModal();
+        return;
+      }
+      const authorName = (community.nickname && community.nickname !== "AI 探索者"
+        ? community.nickname
+        : ui.supaUser.email?.split("@")[0] || "會員"
+      ).slice(0, 40);
+      const { error } = await ui.supabase.from("item_comments").insert({
+        item_id: id,
+        user_id: ui.supaUser.id,
+        author_name: authorName,
+        body: text
+      });
+      if (error) {
+        showToast(`留言送出失敗：${error.message}`);
+        return;
+      }
+      await syncSupabaseCommunity();
+    } else {
+      if (!community.comments[id]) community.comments[id] = [];
+      community.comments[id].unshift({
+        id: `c-${Date.now()}`,
+        author: community.nickname || "AI 探索者",
+        body: text,
+        createdAt: new Date().toISOString()
+      });
+      await saveCommunityLocal();
+    }
+    showToast("留言已送出！");
+    renderAll();
+  } finally {
+    pendingActions.delete(lockKey);
+  }
+}
+
+async function deleteComment(itemId, commentId) {
   if (ui.supabase) {
-    if (!ui.supaUser) {
-      showToast("請先登入會員即可發表公開留言！");
-      openAuthModal();
+    if (!ui.supaUser) return;
+    const { error } = await ui.supabase
+      .from("item_comments")
+      .delete()
+      .eq("id", commentId)
+      .eq("user_id", ui.supaUser.id);
+    if (error) {
+      showToast(`刪除失敗：${error.message}`);
       return;
     }
-    const authorName = ui.supaUser.email?.split("@")[0] || "會員";
-    await ui.supabase.from("item_comments").insert({
-      item_id: id,
-      user_id: ui.supaUser.id,
-      author_name: authorName,
-      body: text
-    });
     await syncSupabaseCommunity();
   } else {
-    if (!community.comments[id]) community.comments[id] = [];
-    community.comments[id].unshift({
-      id: `c-${Date.now()}`,
-      author: community.nickname || "AI 探索者",
-      body: text,
-      createdAt: new Date().toISOString()
-    });
+    community.comments[itemId] = (community.comments[itemId] || []).filter(
+      (c) => String(c.id) !== String(commentId)
+    );
     await saveCommunityLocal();
   }
-  showToast("留言已送出！");
+  showToast("已刪除留言");
   renderAll();
 }
 
-// ---------- Live Refresh & Gemini Enrichment ----------
-async function refreshFeedAction() {
-  const btn = $("#refreshBtn");
-  btn.disabled = true;
-  $("#refreshBtnText").textContent = "抓取中...";
-  try {
-    if (ui.serverOnline) {
-      showToast("正在同步抓取全球／台灣 AI 新聞、YouTube、Reddit、HN、GitHub 與論文...", 4000);
-      const res = await fetch("/api/refresh-all", { method: "POST" });
-      if (!res.ok) throw new Error("更新失敗");
-      feedData = await res.json();
-      showToast(`更新完成！目前共整合 ${(feedData.items || []).length} 則最新情報`);
-    } else {
-      await loadFeed();
-      showToast("已載入最新雲端整點快取！");
-    }
-    renderAll();
-  } catch (err) {
-    showToast(`更新失敗：${err.message}`, 4000);
-  } finally {
-    btn.disabled = false;
-    $("#refreshBtnText").textContent = "立即抓取更新";
-  }
-}
-
-const MODEL_CHAIN = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-4-neon"];
-
-async function enrichItemWithGemini(id) {
-  const item = (feedData.items || []).find((i) => i.id === id);
-  if (!item) return;
-  const apiKey = settings.geminiApiKey?.trim();
-  if (!apiKey) {
-    showToast("請先點擊右上角齒輪填入免費 Gemini API Key");
-    openSettingsModal();
-    return;
-  }
-
-  const schema = {
-    type: "object",
-    properties: {
-      zhTitle: { type: "string" },
-      oneLiner: { type: "string" },
-      useCases: { type: "array", items: { type: "string", enum: USE_CASES.slice(1) } },
-      whatItCanDo: { type: "array", items: { type: "string" } },
-      howItHelpsMe: { type: "string" },
-      copyPrompt: { type: "string" },
-      readiness: { type: "string", enum: ["開箱即用", "需簡單設定", "進階開發"] }
-    },
-    required: ["zhTitle", "oneLiner", "useCases", "whatItCanDo", "howItHelpsMe", "copyPrompt", "readiness"]
-  };
-
-  showToast("正在請 Gemini 翻譯並撰寫白話導讀...");
-  const primary = settings.geminiModel || "gemini-3.5-flash-lite";
-  const candidates = [primary, ...MODEL_CHAIN.filter((m) => m !== primary)];
-
-  for (const model of candidates) {
-    const payload = {
-      model,
-      system_instruction: "你是台灣科技媒體總編輯，擅長將英文與專業 AI 資訊翻譯成一般大眾都想點擊、秒懂用途的繁體中文導讀。",
-      input: `類型：${item.type}\n來源：${item.sourceName}\n標題：${item.originalTitle || item.title}\n內容：${item.rawDescription || ""}`,
-      response_format: { type: "text", mime_type: "application/json", schema }
-    };
-    try {
-      const res = ui.serverOnline
-        ? await fetch("/api/gemini", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ apiKey, payload })
-          })
-        : await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-            body: JSON.stringify(payload)
-          });
-
-      if (!res.ok) continue;
-      const data = await res.json();
-      const text =
-        data.output_text ||
-        (data.steps || [])
-          .flatMap((s) => s.content || [])
-          .filter((c) => c.type === "text")
-          .map((c) => c.text)
-          .join("\n");
-      if (!text) continue;
-      const parsed = JSON.parse(text);
-
-      item.title = parsed.zhTitle || item.title;
-      item.oneLiner = parsed.oneLiner;
-      item.useCases = parsed.useCases?.length ? parsed.useCases : item.useCases;
-      item.whatItCanDo = parsed.whatItCanDo || item.whatItCanDo;
-      item.howItHelpsMe = parsed.howItHelpsMe || item.howItHelpsMe;
-      item.copyPrompt = parsed.copyPrompt || item.copyPrompt;
-      item.readiness = parsed.readiness || item.readiness;
-      item.aiAnalyzed = true;
-
-      if (ui.serverOnline) {
-        await fetch("/api/feed", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(feedData)
-        });
-      }
-      renderAll();
-      showToast("✨ AI 白話導讀已完成！");
-      return;
-    } catch {}
-  }
-  showToast("目前模型忙碌或金鑰有誤，請稍後再試。", 4000);
-}
-
-// ---------- Auth & Settings Modals ----------
+// ---------- Auth / Nickname Modal ----------
 function openAuthModal() {
   const body = $("#authModalBody");
+  const overlay = $("#authOverlay");
+  if (!body || !overlay) return;
+
   if (ui.supabase) {
     if (ui.supaUser) {
       body.innerHTML = `
-        <p>目前登入帳號：<strong>${escapeHtml(ui.supaUser.email)}</strong></p>
-        <button id="supaLogoutBtn" class="btn btn-outline">登出帳號</button>
+        <p style="margin:0;">目前登入帳號：<strong>${escapeHtml(ui.supaUser.email)}</strong></p>
+        <div class="form-group">
+          <label for="nickInput">留言顯示暱稱</label>
+          <input id="nickInput" class="form-input" type="text" value="${escapeHtml(community.nickname)}" maxlength="24" />
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button id="supaLogoutBtn" class="btn btn-outline" type="button">登出帳號</button>
+          <button id="saveNickBtn" class="btn btn-brand" type="button">儲存暱稱</button>
+        </div>
       `;
       $("#supaLogoutBtn").addEventListener("click", async () => {
         await ui.supabase.auth.signOut();
@@ -1060,19 +1089,26 @@ function openAuthModal() {
         renderAll();
         showToast("已登出");
       });
+      $("#saveNickBtn").addEventListener("click", async () => {
+        community.nickname = $("#nickInput").value.trim() || "AI 探索者";
+        await saveCommunityLocal();
+        closeAuthModal();
+        renderAll();
+        showToast(`已切換暱稱為：${community.nickname}`);
+      });
     } else {
       body.innerHTML = `
         <div class="form-group">
-          <label>Email</label>
+          <label for="supaEmail">Email</label>
           <input id="supaEmail" class="form-input" type="email" placeholder="you@example.com" />
         </div>
         <div class="form-group">
-          <label>密碼（至少 6 碼）</label>
+          <label for="supaPass">密碼（至少 6 碼）</label>
           <input id="supaPass" class="form-input" type="password" />
         </div>
         <div style="display:flex; gap:10px;">
-          <button id="supaLoginBtn" class="btn btn-brand">登入</button>
-          <button id="supaSignupBtn" class="btn btn-outline">註冊新帳號</button>
+          <button id="supaLoginBtn" class="btn btn-brand" type="button">登入</button>
+          <button id="supaSignupBtn" class="btn btn-outline" type="button">註冊新帳號</button>
         </div>
       `;
       $("#supaLoginBtn").addEventListener("click", async () => {
@@ -1099,14 +1135,14 @@ function openAuthModal() {
   } else {
     body.innerHTML = `
       <p style="margin:0; font-size:0.88rem; color:var(--ink-2);">
-        目前為即時互動體驗模式，設定你的顯示暱稱後即可立即按讚投票、收藏與留言討論。（若需跨裝置多人同步，請參考 <code>DEPLOY_GUIDE.md</code> 免費連接 Supabase）
+        目前為即時互動體驗模式，設定顯示暱稱後即可在本機按讚投票、收藏與留言討論。（若需跨裝置多人同步，請參考 <code>DEPLOY_GUIDE.md</code> 免費連接 Supabase）
       </p>
       <div class="form-group">
         <label for="nickInput">我的討論暱稱</label>
         <input id="nickInput" class="form-input" type="text" value="${escapeHtml(community.nickname)}" maxlength="24" />
       </div>
       <div style="display:flex; justify-content:flex-end;">
-        <button id="saveNickBtn" class="btn btn-brand">儲存暱稱</button>
+        <button id="saveNickBtn" class="btn btn-brand" type="button">儲存暱稱</button>
       </div>
     `;
     $("#saveNickBtn").addEventListener("click", async () => {
@@ -1118,162 +1154,219 @@ function openAuthModal() {
     });
   }
 
-  $("#authOverlay").classList.remove("hidden");
-  $("#authOverlay").setAttribute("aria-hidden", "false");
+  overlay.classList.remove("hidden");
+  overlay.setAttribute("aria-hidden", "false");
+  $("#authCloseBtn")?.focus();
 }
 
 function closeAuthModal() {
-  $("#authOverlay").classList.add("hidden");
-  $("#authOverlay").setAttribute("aria-hidden", "true");
+  const overlay = $("#authOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+  overlay.setAttribute("aria-hidden", "true");
 }
 
-function openSettingsModal() {
-  const st = feedData.stats || {};
-  const items = feedData.items || [];
-  const countsBySource = {};
-  for (const it of items) {
-    countsBySource[it.sourceName] = (countsBySource[it.sourceName] || 0) + 1;
+function resetAllFilters() {
+  ui.activeChannel = "all";
+  ui.activeUseCase = "全部用途";
+  ui.searchQuery = "";
+  ui.showFullFeed = false;
+  if ($("#searchInput")) $("#searchInput").value = "";
+  renderAll();
+}
+
+function setNewsletterStatus(msg, kind = "") {
+  const el = $("#newsletterStatus");
+  if (!el) return;
+  if (!msg) {
+    el.textContent = "";
+    el.className = "newsletter-status hidden";
+    return;
   }
-
-  $("#adminKpiGrid").innerHTML = `
-    <div class="admin-kpi-card">
-      <div class="admin-kpi-num">${st.sourceCount || Object.keys(countsBySource).length} 源</div>
-      <div class="admin-kpi-lbl">活躍 RSS / API 來源</div>
-    </div>
-    <div class="admin-kpi-card">
-      <div class="admin-kpi-num">${items.length} 則</div>
-      <div class="admin-kpi-lbl">目前收錄最新情報</div>
-    </div>
-    <div class="admin-kpi-card">
-      <div class="admin-kpi-num">${st.mergedDuplicates || 0} 則</div>
-      <div class="admin-kpi-lbl">跨平台自動去重合併</div>
-    </div>
-    <div class="admin-kpi-card">
-      <div class="admin-kpi-num">${$("#countdownText").textContent}</div>
-      <div class="admin-kpi-lbl">距離下次 :00 自動更新</div>
-    </div>
-  `;
-
-  $("#adminSourceBreakdown").innerHTML = Object.entries(countsBySource)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8)
-    .map(
-      ([name, cnt]) => `
-      <div class="admin-source-row">
-        <strong>${escapeHtml(name)}</strong>
-        <span class="tag-pill tag-use">${cnt} 則</span>
-      </div>
-    `
-    )
-    .join("");
-
-  $("#geminiApiKeyInput").value = settings.geminiApiKey || "";
-  $("#geminiModelSelect").value = settings.geminiModel || "gemini-3.5-flash-lite";
-  $("#settingsOverlay").classList.remove("hidden");
-  $("#settingsOverlay").setAttribute("aria-hidden", "false");
-}
-
-function closeSettingsModal() {
-  $("#settingsOverlay").classList.add("hidden");
-  $("#settingsOverlay").setAttribute("aria-hidden", "true");
+  el.textContent = msg;
+  el.className = `newsletter-status ${kind ? `is-${kind}` : ""}`.trim();
 }
 
 // ---------- Event Binding ----------
 function bindEvents() {
-  $("#brandHomeBtn").addEventListener("click", (e) => {
+  $("#brandHomeBtn")?.addEventListener("click", (e) => {
     e.preventDefault();
-    ui.activeChannel = "all";
-    ui.activeUseCase = "全部用途";
-    ui.searchQuery = "";
-    ui.showFullFeed = false;
-    $("#searchInput").value = "";
-    renderAll();
+    resetAllFilters();
   });
 
-  $("#channelNav").addEventListener("click", (e) => {
+  $("#clearFiltersBtn")?.addEventListener("click", resetAllFilters);
+
+  $("#channelNav")?.addEventListener("click", (e) => {
     const btn = e.target.closest(".channel-tab[data-channel]");
     if (!btn) return;
     ui.activeChannel = btn.dataset.channel;
     ui.showFullFeed = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
     renderAll();
   });
 
-  $("#savedTabBtn").addEventListener("click", () => {
+  $("#savedTabBtn")?.addEventListener("click", () => {
     ui.activeChannel = ui.activeChannel === "saved" ? "all" : "saved";
+    ui.showFullFeed = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
     renderAll();
   });
 
-  $("#intentPills").addEventListener("click", (e) => {
+  $("#authModalBtn")?.addEventListener("click", openAuthModal);
+  $("#authCloseBtn")?.addEventListener("click", closeAuthModal);
+  $("#authOverlay")?.addEventListener("click", (e) => {
+    if (e.target === $("#authOverlay")) closeAuthModal();
+  });
+
+  $("#intentPills")?.addEventListener("click", (e) => {
     const btn = e.target.closest(".intent-pill[data-usecase]");
     if (!btn) return;
     ui.activeUseCase = btn.dataset.usecase;
+    ui.showFullFeed = false;
     renderAll();
   });
 
-  $("#sortSelect").addEventListener("change", (e) => {
+  $("#sortSelect")?.addEventListener("change", (e) => {
     ui.sortBy = e.target.value;
     renderAll();
   });
 
-  $("#searchInput").addEventListener("input", (e) => {
-    ui.searchQuery = e.target.value;
-    renderAll();
-  });
+  let searchTimer;
+  const searchInput = $("#searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("compositionstart", () => {
+      ui.isComposing = true;
+    });
+    searchInput.addEventListener("compositionend", (e) => {
+      ui.isComposing = false;
+      ui.searchQuery = e.target.value;
+      clearTimeout(searchTimer);
+      renderAll();
+    });
+    searchInput.addEventListener("input", (e) => {
+      if (ui.isComposing) return;
+      clearTimeout(searchTimer);
+      const val = e.target.value;
+      searchTimer = setTimeout(() => {
+        ui.searchQuery = val;
+        renderAll();
+      }, 150);
+    });
+  }
 
   if ($("#newsletterForm")) {
     $("#newsletterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = $("#newsletterEmail")?.value.trim();
+      const emailInput = $("#newsletterEmail");
+      const submitBtn = $("#newsletterSubmitBtn");
+      const rawEmail = emailInput?.value.trim().toLowerCase() || "";
       const topic = $("#newsletterTopic")?.value || "全部精選";
-      if (!email) return;
 
-      trackEvent("newsletter_signup", { topic });
-
-      if (PORTAL_CONFIG.newsletterActionUrl) {
-        const sep = PORTAL_CONFIG.newsletterActionUrl.includes("?") ? "&" : "?";
-        window.open(`${PORTAL_CONFIG.newsletterActionUrl}${sep}email=${encodeURIComponent(email)}&topic=${encodeURIComponent(topic)}`, "_blank", "noopener");
-        showToast("已為你開啟電子報訂閱確認頁面！");
-      } else if (ui.supabase) {
-        const { error } = await ui.supabase
-          .from("newsletter_subscribers")
-          .insert({ email, topic_preference: topic, source_page: window.location.pathname });
-        if (error) {
-          showToast(error.code === "23505" ? `你已訂閱過囉（${email}）！` : `訂閱暫時無法寫入：${error.message}`);
-        } else {
-          showToast(`訂閱成功！已紀錄你偏好的「${topic}」主題（${email}）`);
-        }
-      } else {
-        localStorage.setItem("ai_pulse_newsletter_email", JSON.stringify({ email, topic, savedAt: new Date().toISOString() }));
-        showToast(`已暫存於此裝置（${email} · ${topic}）；站長接上電子報服務後即可正式寄發！`);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail)) {
+        setNewsletterStatus("請輸入有效的 Email 格式（例如 name@example.com）", "error");
+        emailInput?.focus();
+        return;
       }
-      if ($("#newsletterEmail")) $("#newsletterEmail").value = "";
+
+      if (submitBtn) submitBtn.disabled = true;
+      setNewsletterStatus("處理中...");
+
+      try {
+        const actionUrl = safeUrl(PORTAL_CONFIG.newsletterActionUrl);
+        if (PORTAL_CONFIG.newsletterActionUrl && actionUrl !== "#") {
+          const form = document.createElement("form");
+          form.method = "POST";
+          form.action = actionUrl;
+          form.target = "_blank";
+          form.style.display = "none";
+          const emailField = document.createElement("input");
+          emailField.type = "hidden";
+          emailField.name = "email";
+          emailField.value = rawEmail;
+          const topicField = document.createElement("input");
+          topicField.type = "hidden";
+          topicField.name = "topic";
+          topicField.value = topic;
+          form.append(emailField, topicField);
+          document.body.appendChild(form);
+          form.submit();
+          document.body.removeChild(form);
+
+          trackEvent("newsletter_signup", { topic, mode: "external" });
+          setNewsletterStatus("已開啟電子報訂閱頁面，請完成確認！", "success");
+          showToast("已為你開啟電子報訂閱確認頁面！");
+          if (emailInput) emailInput.value = "";
+        } else if (ui.supabase) {
+          const { error } = await ui.supabase
+            .from("newsletter_subscribers")
+            .insert({ email: rawEmail, topic_preference: topic, source_page: window.location.pathname });
+          if (error && error.code !== "23505") {
+            setNewsletterStatus(`訂閱暫時無法送出：${error.message}`, "error");
+            showToast(`訂閱暫時無法寫入：${error.message}`);
+            return;
+          }
+          // Generic confirmation prevents leaking whether an email was previously subscribed
+          trackEvent("newsletter_signup", { topic, mode: "supabase" });
+          setNewsletterStatus(`已收到訂閱設定（主題：${topic}），感謝加入！`, "success");
+          showToast(`訂閱設定已送出（${topic}）`);
+          if (emailInput) emailInput.value = "";
+        } else {
+          try {
+            const list = JSON.parse(localStorage.getItem(STORAGE_NEWSLETTER_LIST) || "[]");
+            const arr = Array.isArray(list) ? list : [];
+            const filtered = arr.filter((x) => x.email !== rawEmail);
+            filtered.push({ email: rawEmail, topic, savedAt: new Date().toISOString() });
+            localStorage.setItem(STORAGE_NEWSLETTER_LIST, JSON.stringify(filtered));
+          } catch {}
+          setNewsletterStatus(`已於本機暫存（${rawEmail} · ${topic}）；尚未接上正式寄信服務。`);
+          showToast(`已暫存於此裝置（${rawEmail} · ${topic}）`);
+          if (emailInput) emailInput.value = "";
+        }
+      } catch (err) {
+        setNewsletterStatus(`送出失敗：${err.message || "請稍後再試"}`, "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 
-  if ($("#footerRssLink")) {
-    $("#footerRssLink").addEventListener("click", async (e) => {
-      e.preventDefault();
-      const rssUrl = new URL("./rss.xml", window.location.href).href;
-      await navigator.clipboard.writeText(rssUrl);
-      showToast("已複製 RSS 訂閱網址！可貼至 Feedly 或 Folo 等閱讀器");
-    });
-  }
+  $("#footerRssLink")?.addEventListener("click", async (e) => {
+    e.preventDefault();
+    const rssUrl = new URL("./rss.xml", window.location.href).href;
+    const ok = await copyTextSafe(rssUrl);
+    showToast(ok ? "已複製 RSS 訂閱網址！可貼至 Feedly 或 Folo 等閱讀器" : `RSS 網址：${rssUrl}`);
+  });
 
-  $("#readerCloseBtn").addEventListener("click", closeReader);
-  $("#readerOverlay").addEventListener("click", (e) => {
+  $("#readerCloseBtn")?.addEventListener("click", () => closeReader());
+  $("#readerOverlay")?.addEventListener("click", (e) => {
     if (e.target === $("#readerOverlay")) closeReader();
   });
 
-  $("#readerBookmarkBtn").addEventListener("click", () => {
+  $("#readerBookmarkBtn")?.addEventListener("click", () => {
     if (ui.openItemId) toggleBookmark(ui.openItemId);
   });
 
-  $("#readerShareBtn").addEventListener("click", async () => {
+  $("#readerShareBtn")?.addEventListener("click", async () => {
     const item = (feedData.items || []).find((i) => i.id === ui.openItemId);
     if (!item) return;
-    await navigator.clipboard.writeText(`${item.title}\n${item.url}`);
-    showToast("已複製文章標題與連結，快分享給朋友！");
+    const permaUrl = new URL(`./p/${safeIdSlug(item.id)}/`, window.location.href).href;
+    const ok = await copyTextSafe(`${item.title}\n${permaUrl}`);
+    showToast(ok ? "已複製文章標題與站內連結，快分享給朋友！" : "複製失敗，請手動複製網址");
   });
+
+  // Safe image fallback listener without inline HTML onerror handlers
+  document.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement) || !img.classList.contains("js-media-img")) return;
+      const item = (feedData.items || []).find((i) => i.id === img.dataset.fallbackId);
+      if (item) {
+        img.outerHTML = buildEditorialCover(item);
+      }
+    },
+    true
+  );
 
   document.addEventListener("click", async (e) => {
     const up = e.target.closest("[data-upvote]");
@@ -1290,9 +1383,17 @@ function bindEvents() {
       return;
     }
 
+    const delCmt = e.target.closest("[data-delete-comment]");
+    if (delCmt && ui.openItemId) {
+      e.stopPropagation();
+      await deleteComment(ui.openItemId, delCmt.dataset.deleteComment);
+      return;
+    }
+
     const chJump = e.target.closest("[data-channel-jump]");
     if (chJump) {
       ui.activeChannel = chJump.dataset.channelJump;
+      ui.showFullFeed = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
       renderAll();
       return;
@@ -1301,7 +1402,7 @@ function bindEvents() {
     const sortPop = e.target.closest("[data-sort-popular]");
     if (sortPop) {
       ui.sortBy = "popular";
-      $("#sortSelect").value = "popular";
+      if ($("#sortSelect")) $("#sortSelect").value = "popular";
       ui.activeChannel = "all";
       ui.activeUseCase = "全部用途";
       ui.showFullFeed = true;
@@ -1310,16 +1411,39 @@ function bindEvents() {
       return;
     }
 
+    if (e.target.closest("[data-direct-link]")) return;
+
     const openEl = e.target.closest("[data-open-id]");
-    if (openEl && !e.target.closest("a")) {
-      openReader(openEl.dataset.openId);
+    if (openEl) {
+      const anchor = e.target.closest("a");
+      if (anchor) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+      }
+      if (openEl.dataset.openId) openReader(openEl.dataset.openId);
     }
+  });
+
+  window.addEventListener("popstate", () => {
+    if (window.location.hash.startsWith("#item=")) {
+      const slug = window.location.hash.slice(6);
+      const match = (feedData.items || []).find((i) => safeIdSlug(i.id) === slug);
+      if (match) {
+        openReader(match.id, { syncHash: false });
+        return;
+      }
+    }
+    closeReader({ syncHash: false });
   });
 
   window.addEventListener("keydown", (e) => {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (e.key === "Escape") {
-      closeReader();
+      if (!$("#authOverlay")?.classList.contains("hidden")) {
+        closeAuthModal();
+      } else {
+        closeReader();
+      }
     } else if (ui.openItemId) {
       if (e.key.toLowerCase() === "j") stepReader(1);
       if (e.key.toLowerCase() === "k") stepReader(-1);
@@ -1331,9 +1455,25 @@ async function init() {
   hydrateIcons();
   bindEvents();
   startCountdown();
-  await initBackendConnections();
-  await loadFeed();
+  renderHeader();
+
+  const [, feedRes] = await Promise.allSettled([initBackendConnections(), loadFeed()]);
+  if (feedRes.status === "rejected") {
+    const body = $("#portalBody");
+    if (body) {
+      body.innerHTML = `<div class="empty-state-box"><h2 style="margin:0 0 8px;">暫時無法載入情報資料</h2><p style="margin:0; color:var(--ink-3);">${escapeHtml(feedRes.reason?.message || "請重新整理頁面再試一次")}</p></div>`;
+    }
+    showToast("無法載入情報資料，請稍後重試");
+    return;
+  }
+
   renderAll();
+
+  if (window.location.hash.startsWith("#item=")) {
+    const slug = window.location.hash.slice(6);
+    const match = (feedData.items || []).find((i) => safeIdSlug(i.id) === slug);
+    if (match) openReader(match.id, { syncHash: false });
+  }
 }
 
 init();

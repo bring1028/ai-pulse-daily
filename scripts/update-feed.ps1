@@ -6,14 +6,33 @@ $ErrorActionPreference = "Continue"
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}
 
 function Get-ShortHash {
-    param([string]$Text)
+    param([string]$Text, [int]$Len = 16)
     $sha = [System.Security.Cryptography.SHA256]::Create()
     try {
-        $bytes = [System.Text.Encoding]::UTF8.GetBytes($Text)
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes([string]$Text)
         $hashBytes = $sha.ComputeHash($bytes)
-        return ([Convert]::ToBase64String($hashBytes) -replace "[^a-zA-Z0-9]", "").Substring(0, 16)
+        $b64url = [Convert]::ToBase64String($hashBytes).TrimEnd("=").Replace("+", "-").Replace("/", "_")
+        return $b64url.Substring(0, [Math]::Min($Len, $b64url.Length))
     } finally {
         $sha.Dispose()
+    }
+}
+
+function Normalize-IsoDate {
+    param($Raw)
+    if ($null -eq $Raw -or [string]::IsNullOrWhiteSpace([string]$Raw)) {
+        return (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    }
+    if ($Raw -is [DateTime]) {
+        return $Raw.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    }
+    if ($Raw -is [DateTimeOffset]) {
+        return $Raw.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    }
+    try {
+        return ([DateTimeOffset]::Parse([string]$Raw)).UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    } catch {
+        return (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     }
 }
 
@@ -27,16 +46,23 @@ if (-not (Test-Path $DataDir)) {
 }
 
 function Invoke-FetchUtf8 {
-    param([string]$Url)
-    $wc = New-Object System.Net.WebClient
-    $wc.Encoding = [System.Text.Encoding]::UTF8
-    $wc.Headers.Add("User-Agent", "Mozilla/5.0 (compatible; AI-Pulse-Daily-Local/3.0; +https://bring1028.github.io/ai-pulse-daily/)")
+    param([string]$Url, [int]$TimeoutMs = 14000)
     try {
-        return $wc.DownloadString($Url)
+        $req = [System.Net.HttpWebRequest]::Create($Url)
+        $req.Method = "GET"
+        $req.Timeout = $TimeoutMs
+        $req.ReadWriteTimeout = $TimeoutMs
+        $req.UserAgent = "Mozilla/5.0 (compatible; AI-Pulse-Daily-Local/3.0; +https://bring1028.github.io/ai-pulse-daily/)"
+        $resp = $req.GetResponse()
+        try {
+            $stream = $resp.GetResponseStream()
+            $sr = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
+            try { return $sr.ReadToEnd() } finally { $sr.Close() }
+        } finally {
+            $resp.Close()
+        }
     } catch {
         return $null
-    } finally {
-        $wc.Dispose()
     }
 }
 
@@ -54,8 +80,15 @@ function Canonicalize-Url {
     if (-not $Url) { return "" }
     try {
         $u = [System.Uri]$Url
-        $q = ($u.Query -replace "([?&])(utm_[^&]+|ref=[^&]+|source=[^&]+|fbclid=[^&]+|gclid=[^&]+|l=[^&]+)", "") -replace "^\?&", "?"
-        if ($q -eq "?") { $q = "" }
+        $kept = @()
+        if ($u.Query.Length -gt 1) {
+            foreach ($pair in ($u.Query.TrimStart("?") -split "&")) {
+                if ($pair -and -not ($pair -match "^(utm_|ref=|source=|fbclid=|gclid=|l=)")) {
+                    $kept += $pair
+                }
+            }
+        }
+        $q = if ($kept.Count -gt 0) { "?" + ($kept -join "&") } else { "" }
         $base = ($u.Scheme + "://" + $u.Host + $u.AbsolutePath).TrimEnd("/").ToLowerInvariant() + $q.ToLowerInvariant()
         return $base
     } catch {
@@ -65,15 +98,21 @@ function Canonicalize-Url {
 
 function Parse-RelativeTwDate {
     param([string]$Text)
-    if (-not $Text) { return (Get-Date).ToString("o") }
+    if (-not $Text) { return (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ") }
     $t = $Text.Trim()
-    if ($t -match "(\d+)\s*小時前") { return (Get-Date).AddHours(-[int]$matches[1]).ToString("o") }
-    if ($t -match "(\d+)\s*分鐘前") { return (Get-Date).AddMinutes(-[int]$matches[1]).ToString("o") }
-    if ($t -match "(\d+)\s*天前") { return (Get-Date).AddDays(-[int]$matches[1]).ToString("o") }
+    if ($t -match "(\d+)\s*小時前") { return (Get-Date).AddHours(-[int]$matches[1]).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ") }
+    if ($t -match "(\d+)\s*分鐘前") { return (Get-Date).AddMinutes(-[int]$matches[1]).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ") }
+    if ($t -match "(\d+)\s*天前") { return (Get-Date).AddDays(-[int]$matches[1]).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ") }
     if ($t -match "(\d{4})[/-](\d{1,2})[/-](\d{1,2})") {
-        return ("{0}-{1:D2}-{2:D2}T08:00:00+08:00" -f $matches[1], [int]$matches[2], [int]$matches[3])
+        return Normalize-IsoDate ("{0}-{1:D2}-{2:D2}T08:00:00+08:00" -f $matches[1], [int]$matches[2], [int]$matches[3])
     }
-    try { return ([DateTimeOffset]::Parse($t)).UtcDateTime.ToString("o") } catch { return (Get-Date).ToString("o") }
+    if ($t -match "(\d{2,3})[/-](\d{1,2})[/-](\d{1,2})") {
+        $rocY = 1911 + [int]$matches[1]
+        if ($rocY -ge 2000 -and $rocY -le 2100) {
+            return Normalize-IsoDate ("{0}-{1:D2}-{2:D2}T08:00:00+08:00" -f $rocY, [int]$matches[2], [int]$matches[3])
+        }
+    }
+    return Normalize-IsoDate $t
 }
 
 function Get-TitleFeatures {
@@ -421,7 +460,7 @@ if ($hnRaw) {
                 url = $link
                 discussionUrl = "https://news.ycombinator.com/item?id=$($hit.objectID)"
                 coverImage = ""
-                publishedAt = $hit.created_at
+                publishedAt = (Normalize-IsoDate $hit.created_at)
                 rawDescription = "Hacker News 社群熱議貼文：$pts 票贊同、$cmts 則留言討論。"
                 oneLiner = "全球開發者與創業者社群正在熱議（$pts 贊同 / $cmts 則留言）。"
                 useCases = (Guess-UseCases -Text $hit.title -Type "social")
@@ -459,7 +498,7 @@ foreach ($lTag in @("ai", "ml")) {
                     url = $s.url
                     discussionUrl = $s.comments_url
                     coverImage = ""
-                    publishedAt = $s.created_at
+                    publishedAt = (Normalize-IsoDate $s.created_at)
                     rawDescription = "Lobste.rs 深度技術討論：$sc 分、$cc 則留言。"
                     oneLiner = "高品質技術社群 Lobste.rs 討論（$sc 贊同 / $cc 則留言）。"
                     useCases = (Guess-UseCases -Text $s.title -Type "social")
@@ -497,7 +536,7 @@ if ($devRaw) {
                 url = $a.url
                 discussionUrl = $a.url
                 coverImage = $(if ($a.cover_image) { $a.cover_image } else { "" })
-                publishedAt = $a.published_at
+                publishedAt = (Normalize-IsoDate $a.published_at)
                 rawDescription = $(if ($a.description) { $a.description } else { "DEV.to 社群實戰教學分享（$reacts 回應）。" })
                 oneLiner = $(if ($a.description) { $a.description } else { "DEV.to 開發者社群 AI 實作文章（$reacts 回應）。" })
                 useCases = (Guess-UseCases -Text "$($a.title) $($a.description)" -Type "social")
@@ -575,7 +614,7 @@ if ($ghRaw) {
                 originalTitle = $repo.full_name
                 url = $repo.html_url
                 coverImage = "https://opengraph.githubassets.com/1/$($repo.full_name)"
-                publishedAt = $(if ($repo.pushed_at) { $repo.pushed_at } else { (Get-Date).ToString("o") })
+                publishedAt = (Normalize-IsoDate $repo.pushed_at)
                 rawDescription = $desc
                 oneLiner = $desc
                 useCases = (Guess-UseCases -Text "$($repo.full_name) $desc" -Type "tool")
@@ -614,7 +653,7 @@ if ($hfRaw) {
                 originalTitle = $p.title
                 url = "https://huggingface.co/papers/$($p.id)"
                 coverImage = ""
-                publishedAt = $(if ($entry.publishedAt) { $entry.publishedAt } else { (Get-Date).ToString("o") })
+                publishedAt = (Normalize-IsoDate $entry.publishedAt)
                 rawDescription = $summary
                 oneLiner = $(if ($summary) { $summary } else { "Hugging Face 每日精選前沿 AI 研究論文。" })
                 useCases = [System.Collections.ArrayList]@("前沿趨勢")
@@ -798,12 +837,30 @@ $digest = @($sorted | Select-Object -First 4 | ForEach-Object {
     }
 })
 
+if ($collected.Count -eq 0) {
+    Write-Error "No items fetched from any source; preserving existing feed.json."
+    exit 1
+}
+
+foreach ($it in $collected) {
+    if ($it.id -like "gh-trend-*" -and $prevMap.ContainsKey($it.id) -and $prevMap[$it.id].publishedAt) {
+        $it.publishedAt = Normalize-IsoDate $prevMap[$it.id].publishedAt
+    } else {
+        $it.publishedAt = Normalize-IsoDate $it.publishedAt
+    }
+}
+
 $distinctSources = @($collected | ForEach-Object { $_.sourceName } | Select-Object -Unique).Count
 $twTotal = @($sorted | Where-Object { $_.isTaiwan }).Count
 $zhVidTotal = @($sorted | Where-Object { $_.type -eq "video" -and $_.metrics.lang -eq "zh-TW" }).Count
+$byType = @{}
+foreach ($it in $sorted) {
+    $t = [string]$it.type
+    $byType[$t] = if ($byType.ContainsKey($t)) { $byType[$t] + 1 } else { 1 }
+}
 
 $outObj = @{
-    updatedAt = (Get-Date).ToString("o")
+    updatedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     nextUpdateHint = "每小時整點 (:00) 自動更新"
     stats = @{
         rawFetched = $collected.Count
@@ -812,11 +869,13 @@ $outObj = @{
         sourceCount = $distinctSources
         taiwanCount = $twTotal
         zhVideoCount = $zhVidTotal
+        byType = $byType
     }
     digest60s = $digest
     items = $sorted
 }
 
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $jsonOut = $outObj | ConvertTo-Json -Depth 12
-[System.IO.File]::WriteAllText($FeedPath, $jsonOut, [System.Text.Encoding]::UTF8)
+[System.IO.File]::WriteAllText($FeedPath, $jsonOut, $utf8NoBom)
 Write-Output ("UPDATED_ITEMS:" + $sorted.Count + " RAW:" + $collected.Count + " MERGED_DUPES:" + $mergedDupes + " SOURCES:" + $distinctSources + " TW:" + $twTotal + " ZH_VID:" + $zhVidTotal)

@@ -115,6 +115,14 @@ function extractAttr(block, tag, attr) {
   return m ? decodeXml(m[1]) : "";
 }
 
+function extractAtomLink(block) {
+  const alt1 = block.match(/<link[^>]*\brel=["']alternate["'][^>]*\bhref=["']([^"']+)["']/i);
+  if (alt1) return decodeXml(alt1[1]);
+  const alt2 = block.match(/<link[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']alternate["']/i);
+  if (alt2) return decodeXml(alt2[1]);
+  return extractAttr(block, "link", "href") || extractTag(block, "id");
+}
+
 function parseRelativeTwDate(str = "") {
   const clean = str.trim();
   const now = Date.now();
@@ -128,6 +136,13 @@ function parseRelativeTwDate(str = "") {
   if (isoMatch) {
     const [, y, m, d] = isoMatch;
     return new Date(`${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}T08:00:00+08:00`).toISOString();
+  }
+  const rocMatch = clean.match(/(\d{2,3})[/-](\d{1,2})[/-](\d{1,2})/);
+  if (rocMatch) {
+    const year = 1911 + Number(rocMatch[1]);
+    if (year >= 2000 && year <= 2100) {
+      return new Date(`${year}-${rocMatch[2].padStart(2, "0")}-${rocMatch[3].padStart(2, "0")}T08:00:00+08:00`).toISOString();
+    }
   }
   const parsed = new Date(clean);
   return Number.isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
@@ -183,11 +198,21 @@ function titleSimilarity(a, b) {
   if (sa.size < 3 || sb.size < 3) return 0;
   let inter = 0;
   for (const w of sa) if (sb.has(w)) inter++;
+  if (inter < 3 && Math.min(sa.size, sb.size) > 3) return 0;
   if (inter < 2) return 0;
   return inter / Math.min(sa.size, sb.size);
 }
 
 let httpCache = {};
+function pruneHttpCache(cacheObj) {
+  const cutoff = Date.now() - 48 * 3600 * 1000;
+  const entries = Object.entries(cacheObj || {})
+    .filter(([, v]) => v && typeof v.body === "string" && (v.cachedAt || 0) >= cutoff)
+    .sort((a, b) => (b[1].cachedAt || 0) - (a[1].cachedAt || 0))
+    .slice(0, 80);
+  return Object.fromEntries(entries);
+}
+
 async function fetchWithCache(url, timeoutMs = 14000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -202,6 +227,7 @@ async function fetchWithCache(url, timeoutMs = 14000) {
   try {
     const res = await fetch(url, { signal: ctrl.signal, headers });
     if (res.status === 304 && httpCache[url]?.body) {
+      httpCache[url].cachedAt = Date.now();
       return httpCache[url].body;
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -209,6 +235,7 @@ async function fetchWithCache(url, timeoutMs = 14000) {
     httpCache[url] = {
       etag: res.headers.get("etag") || "",
       lastModified: res.headers.get("last-modified") || "",
+      cachedAt: Date.now(),
       body
     };
     return body;
@@ -228,7 +255,7 @@ async function fetchRssNews() {
         for (const block of blocks.slice(0, 8)) {
           const title = extractTag(block, "title");
           const link = isAtom
-            ? extractAttr(block, "link", "href") || extractTag(block, "id")
+            ? extractAtomLink(block)
             : extractTag(block, "link");
           const desc = extractTag(block, "description") || extractTag(block, "summary") || extractTag(block, "content");
           const pub = extractTag(block, "pubDate") || extractTag(block, "published") || extractTag(block, "updated");
@@ -821,32 +848,54 @@ const ANALYSIS_SCHEMA = {
   required: ["zhTitle", "oneLiner", "editorTake", "taiwanUseCase", "useCases", "whatItCanDo", "howItHelpsMe", "copyPrompt", "readiness"]
 };
 
-async function callGemini(prompt, schema) {
+async function callGemini(prompt, schema, timeoutMs = 22000) {
   if (!GEMINI_API_KEY) return null;
   for (const model of MODEL_CHAIN) {
-    try {
-      const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
-        body: JSON.stringify({
-          model,
-          system_instruction:
-            "你是台灣科技媒體總編輯，擅長將英文與專業 AI 資訊精煉成「繁體中文摘要導讀 + 原文連結」模式（不逐字全文翻譯），讓一般台灣上班族與創作者 30 秒看懂重點與實用價值。",
-          input: prompt,
-          response_format: { type: "text", mime_type: "application/json", schema }
-        })
-      });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const text =
-        data.output_text ||
-        (data.steps || [])
-          .flatMap((s) => s.content || [])
-          .filter((c) => c.type === "text")
-          .map((c) => c.text)
-          .join("\n");
-      if (text) return JSON.parse(text);
-    } catch {}
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
+          body: JSON.stringify({
+            model,
+            system_instruction:
+              "你是台灣科技媒體總編輯，擅長將英文與專業 AI 資訊精煉成「繁體中文摘要導讀 + 原文連結」模式（不逐字全文翻譯），讓一般台灣上班族與創作者 30 秒看懂重點與實用價值。",
+            input: prompt,
+            response_format: { type: "text", mime_type: "application/json", schema }
+          })
+        });
+        if (res.status === 429 || res.status >= 500) {
+          console.warn(`Gemini ${model} HTTP ${res.status} (attempt ${attempt + 1})`);
+          if (attempt === 0) {
+            await new Promise((r) => setTimeout(r, 1200));
+            continue;
+          }
+          break;
+        }
+        if (!res.ok) {
+          console.warn(`Gemini ${model} failed: HTTP ${res.status}`);
+          break;
+        }
+        const data = await res.json();
+        const text =
+          data.output_text ||
+          (data.steps || [])
+            .flatMap((s) => s.content || [])
+            .filter((c) => c.type === "text")
+            .map((c) => c.text)
+            .join("\n");
+        if (text) return JSON.parse(text);
+        break;
+      } catch (err) {
+        console.warn(`Gemini ${model} error (attempt ${attempt + 1}): ${err.message}`);
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 800));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
   }
   return null;
 }
@@ -874,16 +923,18 @@ async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   if (fs.existsSync(CACHE_PATH)) {
     try {
-      httpCache = JSON.parse(fs.readFileSync(CACHE_PATH, "utf8"));
+      httpCache = pruneHttpCache(JSON.parse(fs.readFileSync(CACHE_PATH, "utf8").replace(/^\uFEFF/, "")));
     } catch {}
   }
 
   let existing = { items: [], digest60s: [], updatedAt: null };
   if (fs.existsSync(FEED_PATH)) {
     try {
-      existing = JSON.parse(fs.readFileSync(FEED_PATH, "utf8"));
+      existing = JSON.parse(fs.readFileSync(FEED_PATH, "utf8").replace(/^\uFEFF/, ""));
     } catch {}
   }
+
+  const prevMap = new Map((existing.items || []).map((i) => [i.id, i]));
 
   const [rssNews, customHtml, videos, social, tools, papers] = await Promise.all([
     fetchRssNews(),
@@ -895,11 +946,25 @@ async function main() {
   ]);
 
   const rawFetched = [...rssNews, ...customHtml, ...videos, ...social, ...tools, ...papers];
+  if (rawFetched.length === 0) {
+    throw new Error("All upstream sources returned 0 items; aborting update to preserve existing feed.json.");
+  }
+
+  // Carry over first-seen publishedAt for synthetic-timestamp items (e.g. GitHub Trending) BEFORE scoring
+  for (const item of rawFetched) {
+    if (item.id.startsWith("gh-trend-")) {
+      const old = prevMap.get(item.id);
+      if (old?.publishedAt) item.publishedAt = old.publishedAt;
+    }
+  }
+
   const { deduped, mergedDuplicates } = deduplicateAndScore(rawFetched);
   const quotaSelected = selectWithQuotas(deduped);
+  if (quotaSelected.length < 5) {
+    throw new Error(`Too few curated items (${quotaSelected.length}); aborting update to preserve existing feed.json.`);
+  }
 
   // Preserve previous AI analysis ONLY for selected curated items
-  const prevMap = new Map((existing.items || []).map((i) => [i.id, i]));
   const finalItems = quotaSelected.map((item) => {
     const old = prevMap.get(item.id);
     if (old && old.aiAnalyzed) {
@@ -949,7 +1014,8 @@ async function main() {
     }
   }
 
-  let digest60s = existing.digest60s || [];
+  const validItemIds = new Set(finalItems.map((i) => i.id));
+  let digest60s = (existing.digest60s || []).filter((d) => d.itemId && validItemIds.has(d.itemId));
   if (GEMINI_API_KEY && finalItems.length >= 4) {
     const topSample = finalItems.slice(0, 10).map((i) => ({
       id: i.id,
@@ -975,10 +1041,11 @@ async function main() {
         required: ["bullets"]
       }
     );
-    if (digestRes?.bullets?.length) digest60s = digestRes.bullets.slice(0, 4);
+    const aiBullets = (digestRes?.bullets || []).filter((d) => d.itemId && validItemIds.has(d.itemId));
+    if (aiBullets.length >= 2) digest60s = aiBullets.slice(0, 4);
   }
 
-  if (!digest60s.length) {
+  if (digest60s.length < 2) {
     digest60s = finalItems.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
   }
 
@@ -1002,7 +1069,7 @@ async function main() {
     items: finalItems
   };
 
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(httpCache), "utf8");
+  fs.writeFileSync(CACHE_PATH, JSON.stringify(pruneHttpCache(httpCache)), "utf8");
   fs.writeFileSync(FEED_PATH, JSON.stringify(output, null, 2), "utf8");
   console.log(
     `Updated ${output.items.length} curated items (raw=${rawFetched.length}, merged=${mergedDuplicates}, tw=${taiwanCount}, types=${JSON.stringify(byType)})`

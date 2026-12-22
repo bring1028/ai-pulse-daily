@@ -1,3 +1,5 @@
+import { escapeHtml, safeIdSlug } from "./shared.js";
+
 // Crisp Lucide-style SVG icons + editorial cover artwork
 
 const PATHS = {
@@ -38,26 +40,28 @@ const COVER_THEMES = {
   paper: ["#172554", "#1E3A8A", "#38BDF8", "RESEARCH PAPER"]
 };
 
+let coverSeq = 0;
+
 export function buildEditorialCover(item) {
   const [c1, c2, accent, tag] = COVER_THEMES[item.type] || COVER_THEMES.news;
-  const safeId = String(item.id || "x").replace(/[^a-zA-Z0-9_-]/g, "");
+  const gradId = `cg-${safeIdSlug(item.id || "x")}-${++coverSeq}`;
   return `
     <div class="cover-art">
       <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
-          <linearGradient id="cg-${safeId}" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${c1}" />
             <stop offset="100%" stop-color="${c2}" />
           </linearGradient>
         </defs>
-        <rect width="640" height="320" fill="url(#cg-${safeId})" />
+        <rect width="640" height="320" fill="url(#${gradId})" />
         <circle cx="540" cy="70" r="130" fill="${accent}" fill-opacity="0.18" />
         <circle cx="110" cy="270" r="95" fill="${accent}" fill-opacity="0.12" />
         <path d="M0 245 Q 180 175 340 235 T 640 190" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2.5" />
       </svg>
       <div class="cover-art-label">
-        <span class="cover-pill" style="background:${accent};">${tag}</span>
-        <span class="cover-source">${String(item.sourceName || "")}</span>
+        <span class="cover-pill" style="background:${accent};">${escapeHtml(tag)}</span>
+        <span class="cover-source">${escapeHtml(item.sourceName || "")}</span>
       </div>
     </div>
   `;

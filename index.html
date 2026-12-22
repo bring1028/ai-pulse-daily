@@ -12,6 +12,7 @@
   <meta property="og:title" content="AI 脈動日報｜給台灣上班族與創作者的每日 AI 實用指南" />
   <meta property="og:description" content="每天彙整 AI 新聞、影片、社群熱議與免費開源工具，直接翻譯成台灣情境能馬上試用的白話指南與 Prompt。" />
   <meta property="og:url" content="https://bring1028.github.io/ai-pulse-daily/" />
+  <!-- SSG_OG_IMAGE -->
   <meta name="twitter:card" content="summary_large_image" />
   <!-- SSG_STRUCTURED_DATA -->
   <!-- SSG_ANALYTICS_HEAD -->
@@ -26,12 +27,10 @@
     <div class="container pulse-bar-inner">
       <div class="pulse-live">
         <span class="live-dot"></span>
-        <span>LIVE 每日自動更新</span>
+        <span>LIVE 每小時整點更新</span>
         <span id="lastUpdatedBadge" style="font-weight:400; color:#a1a1aa;">· <!-- SSG_UPDATED_LABEL --></span>
       </div>
-      <div id="breakingTicker" class="pulse-ticker" title="點擊閱讀最新頭條">
-        <!-- SSG_TICKER -->
-      </div>
+      <a id="breakingTicker" class="pulse-ticker" href="./" title="點擊閱讀最新頭條"><!-- SSG_TICKER --></a>
       <div class="pulse-countdown">
         <span class="ic-slot" data-ic="clock"></span>
         <span>下次整點更新：<strong id="countdownText">--:--</strong></span>
@@ -55,11 +54,15 @@
       <div class="header-actions">
         <div class="search-wrap">
           <span class="s-ic ic-slot" data-ic="search"></span>
-          <input id="searchInput" type="search" placeholder="搜尋新聞、工具或想解決的問題..." />
+          <input id="searchInput" type="search" aria-label="搜尋新聞、工具或想解決的問題" placeholder="搜尋新聞、工具或關鍵字..." />
         </div>
-        <button id="savedTabBtn" class="btn btn-outline btn-sm">
+        <button id="savedTabBtn" class="btn btn-outline btn-sm" type="button">
           <span class="ic-slot" data-ic="bookmark"></span>
           <span>收藏 (<span id="savedCountBadge">0</span>)</span>
+        </button>
+        <button id="authModalBtn" class="btn btn-outline btn-sm" type="button">
+          <span class="ic-slot" data-ic="user"></span>
+          <span id="authBtnLabel">暱稱</span>
         </button>
         <a class="btn btn-brand btn-sm" href="#newsletter">免費電子報</a>
       </div>
@@ -93,31 +96,35 @@
       <!-- SSG_BODY_END -->
     </div>
 
-    <div id="emptyState" class="hidden" style="text-align:center; padding:56px 20px; background:var(--surface); border:1px dashed var(--border-strong); border-radius:16px;">
-      <h3 style="margin:0 0 6px;">找不到符合篩選條件的內容</h3>
-      <p style="margin:0; color:var(--ink-3);">請試著切換上方的頻道分類或清除搜尋關鍵字。</p>
+    <div id="emptyState" class="hidden empty-state-box">
+      <h2 style="margin:0 0 6px; font-size:1.15rem;">找不到符合篩選條件的內容</h2>
+      <p style="margin:0 0 14px; color:var(--ink-3);">請試著切換上方的頻道分類或清除搜尋關鍵字。</p>
+      <button id="clearFiltersBtn" class="btn btn-outline btn-sm" type="button">清除全部篩選</button>
     </div>
 
     <!-- 5. Newsletter & Return-Visit Retention CTA -->
     <section id="newsletter" class="newsletter-box" aria-label="訂閱 AI 脈動電子報">
       <div>
-        <div style="font-size:0.75rem; font-weight:800; color:var(--brand); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">WEEKLY DIGEST · 免費訂閱</div>
+        <div style="font-size:0.75rem; font-weight:800; color:#ff6b4a; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">WEEKLY DIGEST · 免費訂閱</div>
         <h2 style="margin:0 0 6px; font-size:1.3rem; font-weight:900;">每週一次，把最實用的 5 個 AI 工具與提示詞送到你信箱</h2>
         <p style="margin:0; font-size:0.88rem; color:#d4d4d8;">
           不寄垃圾推銷，只整理給台灣上班族、自由工作者與內容創作者真正省時能用的 AI 實戰技巧。
         </p>
       </div>
-      <form id="newsletterForm" class="newsletter-form">
-        <select id="newsletterTopic" aria-label="最感興趣的 AI 主題">
-          <option value="全部精選">主題：全部精選</option>
-          <option value="辦公提效">主題：辦公提效</option>
-          <option value="寫文案企劃">主題：文案創作</option>
-          <option value="生圖與剪片">主題：生圖剪片</option>
-          <option value="寫程式自動化">主題：程式自動化</option>
-        </select>
-        <input id="newsletterEmail" type="email" placeholder="輸入你的 Email..." required />
-        <button class="btn btn-brand" type="submit">免費加入</button>
-      </form>
+      <div class="newsletter-form-wrap">
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <select id="newsletterTopic" aria-label="最感興趣的 AI 主題">
+            <option value="全部精選">主題：全部精選</option>
+            <option value="辦公提效">主題：辦公提效</option>
+            <option value="寫文案企劃">主題：文案創作</option>
+            <option value="生圖與剪片">主題：生圖剪片</option>
+            <option value="寫程式自動化">主題：程式自動化</option>
+          </select>
+          <input id="newsletterEmail" type="email" autocomplete="email" aria-label="電子報 Email" placeholder="輸入你的 Email..." required />
+          <button id="newsletterSubmitBtn" class="btn btn-brand" type="submit">免費加入</button>
+        </form>
+        <div id="newsletterStatus" class="newsletter-status hidden" role="status" aria-live="polite"></div>
+      </div>
     </section>
   </main>
 
@@ -151,6 +158,19 @@
         </div>
       </div>
       <div id="readerBody" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Auth / Nickname Modal -->
+  <div id="authOverlay" class="overlay hidden" aria-hidden="true">
+    <div class="reader-modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h2 id="authModalTitle" style="margin:0; font-size:1.05rem; font-weight:800;">會員登入與討論暱稱</h2>
+        <button id="authCloseBtn" class="btn btn-ghost btn-icon" type="button" aria-label="關閉">
+          <span class="ic-slot" data-ic="x"></span>
+        </button>
+      </div>
+      <div id="authModalBody" class="modal-scroll"></div>
     </div>
   </div>
 

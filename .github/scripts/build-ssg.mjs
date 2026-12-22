@@ -3,10 +3,22 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { PORTAL_CONFIG } from "../../config.js";
+import {
+  escapeHtml as esc,
+  formatDateTw,
+  getCredibilityMeta,
+  isValidGitHubSlug,
+  isValidYouTubeId,
+  safeIdSlug,
+  safeJsonLd,
+  safeUrl,
+  toArray
+} from "../../shared.js";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.resolve(ROOT, "_site");
-const BASE_URL = "https://bring1028.github.io/ai-pulse-daily";
+const BASE_URL = (PORTAL_CONFIG.siteBaseUrl || "https://bring1028.github.io/ai-pulse-daily").replace(/\/+$/, "");
 const FEED_PATH = path.join(ROOT, "data", "feed.json");
 
 const TYPE_LABELS = {
@@ -17,87 +29,28 @@ const TYPE_LABELS = {
   paper: "前沿論文"
 };
 
-function esc(str = "") {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+function safeIsoOrFallback(raw, fallbackIso) {
+  const d = new Date(raw || fallbackIso);
+  return Number.isNaN(d.getTime()) ? fallbackIso : d.toISOString();
 }
 
-function toArray(v) {
-  if (Array.isArray(v)) return v;
-  return v ? [v] : [];
-}
-
-function formatDateTw(iso) {
-  if (!iso) return "今日";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("zh-TW", {
-    timeZone: "Asia/Taipei",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
-  });
-}
-
-function safeIdSlug(id = "") {
-  return String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
-}
-
-const OFFICIAL_SOURCES = new Set([
-  "OpenAI News",
-  "Anthropic News",
-  "Google AI Blog",
-  "Google DeepMind",
-  "Mistral AI News",
-  "Microsoft Copilot",
-  "Microsoft Blog",
-  "NVIDIA Blog",
-  "NVIDIA Dev Blog",
-  "Meta AI Research",
-  "Meta ML Engineering",
-  "Hugging Face Blog",
-  "數發部 MODA",
-  "國科會 NSTC"
-]);
-
-function getCredibilityMeta(item) {
-  if (item?.credibility?.status && item?.credibility?.label) {
-    const clsMap = {
-      official: "tag-cred-official",
-      corroborated: "tag-cred-corroborated",
-      single: "tag-cred-single",
-      unverified: "tag-cred-unverified"
-    };
-    return { ...item.credibility, cls: clsMap[item.credibility.status] || "tag-cred-single" };
+function resolveCoverUrl(item) {
+  if (item.coverImage) {
+    const s = safeUrl(item.coverImage);
+    if (s !== "#") return s;
   }
-  const alsoCount = toArray(item.alsoCoveredBy).length;
-  const seenCount = toArray(item.alsoSeenOn).length;
-  if (OFFICIAL_SOURCES.has(item.sourceName)) {
-    return { status: "official", label: "官方確認", cls: "tag-cred-official", note: "來自原廠官方或政府公告，來源直接可追溯" };
+  if (item.type === "video" && isValidYouTubeId(item.videoId)) {
+    return `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
   }
-  if (alsoCount >= 1 || seenCount >= 2) {
-    return { status: "corroborated", label: "多方報導", cls: "tag-cred-corroborated", note: "多家可信科技媒體或社群同步報導" };
+  if (item.type === "tool" && isValidGitHubSlug(item.author)) {
+    return `https://opengraph.githubassets.com/1/${item.author}`;
   }
-  if ((item.authority || item.popularity || 84) >= 84) {
-    return { status: "single", label: "單一來源", cls: "tag-cred-single", note: "單一專業科技媒體、開源專案或影片來源" };
-  }
-  return { status: "unverified", label: "尚待確認", cls: "tag-cred-unverified", note: "社群早期討論，建議搭配原廠來源交叉確認" };
+  return "";
 }
 
 function getAnalyticsSnippet() {
-  let gaId = process.env.GA_MEASUREMENT_ID || "";
-  let gscCode = process.env.GOOGLE_SITE_VERIFICATION || "";
-  try {
-    const cfgRaw = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
-    if (!gaId) gaId = (cfgRaw.match(/gaMeasurementId:\s*["']([^"']+)["']/) || [])[1] || "";
-    if (!gscCode) gscCode = (cfgRaw.match(/googleSiteVerification:\s*["']([^"']+)["']/) || [])[1] || "";
-  } catch {}
+  const gaId = process.env.GA_MEASUREMENT_ID || PORTAL_CONFIG.gaMeasurementId || "";
+  const gscCode = process.env.GOOGLE_SITE_VERIFICATION || PORTAL_CONFIG.googleSiteVerification || "";
 
   const parts = [];
   if (gscCode) {
@@ -105,7 +58,7 @@ function getAnalyticsSnippet() {
   }
   if (gaId) {
     parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gaId)}"></script>`);
-    parts.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(gaId)}');</script>`);
+    parts.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${safeJsonLd(gaId)});</script>`);
   }
   return parts.join("\n  ");
 }
@@ -114,14 +67,15 @@ function copyStaticAssets() {
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
+  // Note: admin/ is intentionally excluded from public _site/ output (local preview only)
   const copyList = [
     "styles.css",
     "app.js",
     "config.js",
     "icons.js",
+    "shared.js",
     "robots.txt",
     ".nojekyll",
-    "admin",
     "data/feed.json"
   ];
 
@@ -148,7 +102,7 @@ function renderCardHtml(item) {
   const cred = getCredibilityMeta(item);
   const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan);
   const helpText = item.taiwanUseCase || item.howItHelpsMe || "點開看台灣應用解析與實用 Prompt";
-  const cover = item.coverImage || (item.videoId ? `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg` : "");
+  const cover = resolveCoverUrl(item);
 
   return `
     <article class="media-card" data-open-id="${esc(item.id)}">
@@ -182,17 +136,24 @@ function buildHomepageHtml(feed) {
   const sub2 = byPop[2];
   const heroIds = new Set([lead, sub1, sub2].filter(Boolean).map((x) => x.id));
   const leadCred = lead ? getCredibilityMeta(lead) : null;
+  const leadCover = lead ? resolveCoverUrl(lead) : "";
 
-  const digest = (feed.digest60s || []).length
-    ? feed.digest60s
+  const itemIds = new Set(items.map((i) => i.id));
+  const validDigest = (feed.digest60s || []).filter((d) => d.itemId && itemIds.has(d.itemId));
+  const digest = validDigest.length
+    ? validDigest
     : items.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
+
+  const timeline = [...items]
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+    .slice(0, 5);
 
   const heroHtml = lead
     ? `
       <div class="hero-left">
         <article class="headline-card" data-open-id="${esc(lead.id)}">
           <div class="headline-media">
-            ${lead.coverImage ? `<img src="${esc(lead.coverImage)}" alt="${esc(lead.title)}" />` : `<div style="padding:24px; color:#fff; font-weight:900; font-size:1.3rem;">${esc(lead.sourceName)}</div>`}
+            ${leadCover ? `<img src="${esc(leadCover)}" alt="${esc(lead.title)}" />` : `<div style="padding:24px; color:#fff; font-weight:900; font-size:1.3rem;">${esc(lead.sourceName)}</div>`}
           </div>
           <div class="headline-body">
             <div>
@@ -247,17 +208,33 @@ function buildHomepageHtml(feed) {
               .join("")}
           </div>
         </div>
+        <div class="timeline-box">
+          <div class="timeline-head">
+            <span>🕒 整點更新即時時間軸</span>
+            <span style="font-size:0.74rem; color:var(--ink-3);">每小時 :00 刷新</span>
+          </div>
+          <div>
+            ${timeline
+              .map(
+                (t) => `
+              <a class="timeline-item" href="./p/${esc(safeIdSlug(t.id))}/">
+                <span class="tl-time">${esc(formatDateTw(t.publishedAt))}</span>
+                <span class="tl-title" style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(t.title)}</span>
+              </a>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
       </div>
     `
     : "";
 
-  // Cross-section homepage deduplication: Top 5 excludes Hero, sections exclude Hero + Top 5
   const top5 = byPop.filter((i) => !heroIds.has(i.id)).slice(0, 5);
   const shownIds = new Set([...heroIds, ...top5.map((i) => i.id)]);
 
   const pickDistinct = (pred, limit) => {
-    const fresh = items.filter((i) => pred(i) && !shownIds.has(i.id));
-    const chosen = fresh.length ? fresh.slice(0, limit) : items.filter(pred).slice(0, limit);
+    const chosen = items.filter((i) => pred(i) && !shownIds.has(i.id)).slice(0, limit);
     for (const x of chosen) shownIds.add(x.id);
     return chosen;
   };
@@ -278,6 +255,7 @@ function buildHomepageHtml(feed) {
             <div class="rank-num">0${idx + 1}</div>
             <div class="rank-main">
               <div class="meta-row" style="margin-bottom:3px;">
+                <span class="tag-pill tag-${esc(it.type || "news")}">${esc(TYPE_LABELS[it.type] || "AI")}</span>
                 <span class="tag-pill ${esc(getCredibilityMeta(it).cls)}">${esc(getCredibilityMeta(it).label)}</span>
                 <span>${esc(it.sourceName)}</span>
                 <span>· ${esc(formatDateTw(it.publishedAt))}</span>
@@ -300,19 +278,27 @@ function buildHomepageHtml(feed) {
   const ldJson = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "AI 脈動日報",
+    name: PORTAL_CONFIG.siteName || "AI 脈動日報",
     url: `${BASE_URL}/`,
     inLanguage: "zh-Hant-TW",
-    description: "給台灣上班族與創作者的每日 AI 實用指南"
+    description: PORTAL_CONFIG.siteTagline || "給台灣上班族與創作者的每日 AI 實用指南"
   };
 
   let html = template
-    .replace("<!-- SSG_STRUCTURED_DATA -->", `<script type="application/ld+json">${JSON.stringify(ldJson)}</script>`)
+    .replace("<!-- SSG_STRUCTURED_DATA -->", `<script type="application/ld+json">${safeJsonLd(ldJson)}</script>`)
     .replace("<!-- SSG_ANALYTICS_HEAD -->", getAnalyticsSnippet())
+    .replace("<!-- SSG_OG_IMAGE -->", leadCover ? `<meta property="og:image" content="${esc(leadCover)}" />` : "")
     .replace("<!-- SSG_UPDATED_LABEL -->", `整點更新 ${esc(formatDateTw(feed.updatedAt))}`)
-    .replace("<!-- SSG_TICKER -->", lead ? `<a href="./p/${esc(safeIdSlug(lead.id))}/" style="color:inherit;">【快訊】${esc(lead.title)}</a>` : "AI 脈動日報")
+    .replace("<!-- SSG_TICKER -->", lead ? `【快訊】${esc(lead.title)}` : "AI 脈動日報")
     .replace(/<!-- SSG_HERO_START -->[\s\S]*?<!-- SSG_HERO_END -->/, `<!-- SSG_HERO_START -->\n${heroHtml}\n<!-- SSG_HERO_END -->`)
     .replace(/<!-- SSG_BODY_START -->[\s\S]*?<!-- SSG_BODY_END -->/, `<!-- SSG_BODY_START -->\n${bodyHtml}\n<!-- SSG_BODY_END -->`);
+
+  if (lead) {
+    html = html.replace(
+      '<a id="breakingTicker" class="pulse-ticker" href="./" title="點擊閱讀最新頭條">',
+      `<a id="breakingTicker" class="pulse-ticker" href="./p/${esc(safeIdSlug(lead.id))}/" title="點擊閱讀最新頭條">`
+    );
+  }
 
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), html, "utf8");
 }
@@ -323,9 +309,11 @@ function buildArticlePages(feed) {
     const slug = safeIdSlug(item.id);
     const pageUrl = `${BASE_URL}/p/${slug}/`;
     const typeLabel = TYPE_LABELS[item.type] || "AI 情報";
-    const cover = item.coverImage || (item.videoId ? `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg` : "");
+    const cover = resolveCoverUrl(item);
     const desc = (item.oneLiner || item.howItHelpsMe || item.rawDescription || item.title).slice(0, 155);
     const related = items.filter((x) => x.id !== item.id && x.type === item.type).slice(0, 3);
+    const safeItemUrl = safeUrl(item.url);
+    const safeDiscussUrl = item.discussionUrl ? safeUrl(item.discussionUrl) : "#";
 
     const ld = {
       "@context": "https://schema.org",
@@ -334,9 +322,9 @@ function buildArticlePages(feed) {
       description: desc,
       datePublished: item.publishedAt,
       author: { "@type": "Organization", name: item.sourceName || item.author },
-      publisher: { "@type": "Organization", name: "AI 脈動日報" },
+      publisher: { "@type": "Organization", name: PORTAL_CONFIG.siteName || "AI 脈動日報" },
       mainEntityOfPage: pageUrl,
-      isBasedOn: item.url,
+      isBasedOn: safeItemUrl,
       ...(cover ? { image: [cover] } : {})
     };
 
@@ -355,7 +343,7 @@ function buildArticlePages(feed) {
   <meta property="og:url" content="${esc(pageUrl)}" />
   ${cover ? `<meta property="og:image" content="${esc(cover)}" />` : ""}
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  <script type="application/ld+json">${safeJsonLd(ld)}</script>
   ${getAnalyticsSnippet()}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -392,8 +380,8 @@ function buildArticlePages(feed) {
       <h1 style="margin:0; font-size:clamp(1.45rem, 3vw, 2rem); font-weight:900; line-height:1.3;">${esc(item.title)}</h1>
 
       ${
-        item.videoId
-          ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${esc(item.videoId)}" title="${esc(item.title)}" allowfullscreen></iframe></div>`
+        item.type === "video" && isValidYouTubeId(item.videoId)
+          ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${esc(item.videoId)}" title="${esc(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe></div>`
           : cover
           ? `<div class="reader-cover"><img src="${esc(cover)}" alt="${esc(item.title)}" /></div>`
           : ""
@@ -405,7 +393,7 @@ function buildArticlePages(feed) {
 
       ${
         item.editorTake || item.taiwanUseCase
-          ? `<div style="background:var(--brand-soft); border-left:4px solid var(--brand); padding:14px 16px; border-radius:0 12px 12px 0;">
+          ? `<div class="editorial-take-box">
               ${item.editorTake ? `<div><strong>編輯觀點：</strong>${esc(item.editorTake)}</div>` : ""}
               ${item.taiwanUseCase ? `<div style="margin-top:6px;"><strong>台灣職場／創作應用：</strong>${esc(item.taiwanUseCase)}</div>` : ""}
             </div>`
@@ -438,12 +426,19 @@ function buildArticlePages(feed) {
           ${
             toArray(item.alsoCoveredBy).length
               ? `<div style="margin-top:6px;">同步報導與延伸出處：${toArray(item.alsoCoveredBy)
-                  .map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="margin-right:8px; text-decoration:underline;">${esc(c.name)}</a>`)
+                  .map((c) => `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer" style="margin-right:8px; text-decoration:underline;">${esc(c.name)}</a>`)
                   .join("")}</div>`
               : ""
           }
         </div>
-        <a class="btn btn-dark" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">前往原廠原文 ↗</a>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${
+            safeDiscussUrl !== "#"
+              ? `<a class="btn btn-outline" href="${esc(safeDiscussUrl)}" target="_blank" rel="noopener noreferrer">原社群討論 ↗</a>`
+              : ""
+          }
+          <a class="btn btn-dark" href="${esc(safeItemUrl)}" target="_blank" rel="noopener noreferrer">前往原廠原文 ↗</a>
+        </div>
       </div>
 
       ${
@@ -464,9 +459,13 @@ function buildArticlePages(feed) {
     const txt = document.getElementById("promptTxt");
     if (btn && txt) {
       btn.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(txt.textContent || "");
-        btn.textContent = "已複製！";
-        setTimeout(() => (btn.textContent = "複製指令"), 2000);
+        try {
+          await navigator.clipboard.writeText(txt.textContent || "");
+          btn.textContent = "已複製！";
+          setTimeout(() => (btn.textContent = "複製指令"), 2000);
+        } catch {
+          btn.textContent = "請手動複製";
+        }
       });
     }
   </script>
@@ -481,13 +480,13 @@ function buildArticlePages(feed) {
 
 function buildSitemapAndRss(feed) {
   const items = feed.items || [];
-  const nowIso = new Date(feed.updatedAt || Date.now()).toISOString();
+  const nowIso = safeIsoOrFallback(feed.updatedAt, new Date().toISOString());
 
   const urls = [
-    `  <url><loc>${BASE_URL}/</loc><lastmod>${nowIso}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
+    `  <url><loc>${esc(BASE_URL)}/</loc><lastmod>${nowIso}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
     ...items.map((it) => {
-      const lm = new Date(it.publishedAt || nowIso).toISOString();
-      return `  <url><loc>${BASE_URL}/p/${esc(safeIdSlug(it.id))}/</loc><lastmod>${lm}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`;
+      const lm = safeIsoOrFallback(it.publishedAt, nowIso);
+      return `  <url><loc>${esc(BASE_URL)}/p/${esc(safeIdSlug(it.id))}/</loc><lastmod>${lm}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`;
     })
   ];
 
@@ -496,16 +495,17 @@ function buildSitemapAndRss(feed) {
 
   const rssItems = items.slice(0, 30).map((it) => {
     const link = `${BASE_URL}/p/${safeIdSlug(it.id)}/`;
-    const pub = new Date(it.publishedAt || nowIso).toUTCString();
+    const pub = new Date(safeIsoOrFallback(it.publishedAt, nowIso)).toUTCString();
     return `    <item>\n      <title>${esc(it.title)}</title>\n      <link>${esc(link)}</link>\n      <guid>${esc(link)}</guid>\n      <pubDate>${esc(pub)}</pubDate>\n      <description>${esc(it.oneLiner || it.rawDescription || "")}</description>\n    </item>`;
   });
 
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>AI 脈動日報｜給台灣上班族與創作者的每日 AI 實用指南</title>\n    <link>${BASE_URL}/</link>\n    <description>每日自動彙整 AI 新聞、YouTube 影片、社群熱議與開源工具，轉譯成台灣職場與創作能馬上使用的白話指南。</description>\n    <language>zh-Hant-TW</language>\n    <lastBuildDate>${esc(new Date().toUTCString())}</lastBuildDate>\n${rssItems.join("\n")}\n  </channel>\n</rss>\n`;
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>AI 脈動日報｜給台灣上班族與創作者的每日 AI 實用指南</title>\n    <link>${esc(BASE_URL)}/</link>\n    <description>每日自動彙整 AI 新聞、YouTube 影片、社群熱議與開源工具，轉譯成台灣職場與創作能馬上使用的白話指南。</description>\n    <language>zh-Hant-TW</language>\n    <lastBuildDate>${esc(new Date().toUTCString())}</lastBuildDate>\n${rssItems.join("\n")}\n  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(OUT_DIR, "rss.xml"), rss, "utf8");
 }
 
 function main() {
-  const feed = JSON.parse(fs.readFileSync(FEED_PATH, "utf8"));
+  const raw = fs.readFileSync(FEED_PATH, "utf8").replace(/^\uFEFF/, "");
+  const feed = JSON.parse(raw);
   copyStaticAssets();
   buildHomepageHtml(feed);
   buildArticlePages(feed);

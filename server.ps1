@@ -7,11 +7,29 @@ $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$SiteDir = Join-Path $RootDir "_site"
 $DataDir = Join-Path $RootDir "data"
 $StateFile = Join-Path $DataDir "app-state.json"
 $FeedFile = Join-Path $DataDir "feed.json"
 $CommunityFile = Join-Path $DataDir "community.json"
 $UpdateScript = Join-Path $RootDir "scripts\update-feed.ps1"
+$NodeUpdateScript = Join-Path $RootDir ".github\scripts\update-feed.mjs"
+$NodeSsgScript = Join-Path $RootDir ".github\scripts\build-ssg.mjs"
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+function Invoke-SsgBuild {
+    $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+    if ($nodeCmd -and (Test-Path $NodeSsgScript)) {
+        try {
+            Push-Location $RootDir
+            & $nodeCmd.Source $NodeSsgScript | Out-Null
+        } catch {} finally {
+            Pop-Location
+        }
+    }
+}
+
+Invoke-SsgBuild
 
 if (-not (Test-Path $DataDir)) {
     New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
@@ -85,9 +103,14 @@ function Get-MimeType {
         ".html" { return "text/html; charset=utf-8" }
         ".css"  { return "text/css; charset=utf-8" }
         ".js"   { return "application/javascript; charset=utf-8" }
+        ".mjs"  { return "application/javascript; charset=utf-8" }
         ".json" { return "application/json; charset=utf-8" }
+        ".xml"  { return "application/xml; charset=utf-8" }
+        ".txt"  { return "text/plain; charset=utf-8" }
         ".svg"  { return "image/svg+xml" }
         ".png"  { return "image/png" }
+        ".webp" { return "image/webp" }
+        ".ico"  { return "image/x-icon" }
         default { return "application/octet-stream" }
     }
 }
@@ -115,6 +138,14 @@ try {
         try {
             $path = $req.Url.AbsolutePath
 
+            if ($req.HttpMethod -eq "POST") {
+                $origin = $req.Headers["Origin"]
+                if ($origin -and $origin -notmatch "^https?://(localhost|127\.0\.0\.1)(:\d+)?$") {
+                    Send-JsonResponse -Response $res -StatusCode 403 -Object @{ error = "Forbidden origin" }
+                    continue
+                }
+            }
+
             if ($path -eq "/api/health" -and $req.HttpMethod -eq "GET") {
                 Send-JsonResponse -Response $res -StatusCode 200 -Object @{
                     ok = $true
@@ -137,15 +168,25 @@ try {
 
             if ($path -eq "/api/feed" -and $req.HttpMethod -eq "POST") {
                 $body = Read-RequestBody -Request $req
-                [System.IO.File]::WriteAllText($FeedFile, $body, [System.Text.Encoding]::UTF8)
+                [System.IO.File]::WriteAllText($FeedFile, $body, $Utf8NoBom)
+                Invoke-SsgBuild
                 Send-JsonResponse -Response $res -StatusCode 200 -Object @{ ok = $true }
                 continue
             }
 
             if ($path -eq "/api/refresh-all" -and $req.HttpMethod -eq "POST") {
-                if (Test-Path $UpdateScript) {
+                $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+                if ($nodeCmd -and (Test-Path $NodeUpdateScript)) {
+                    try {
+                        Push-Location $RootDir
+                        & $nodeCmd.Source $NodeUpdateScript | Out-Null
+                    } finally {
+                        Pop-Location
+                    }
+                } elseif (Test-Path $UpdateScript) {
                     & $UpdateScript | Out-Null
                 }
+                Invoke-SsgBuild
                 if (Test-Path $FeedFile) {
                     $rawFeed = [System.IO.File]::ReadAllText($FeedFile, [System.Text.Encoding]::UTF8)
                     $bytes = [System.Text.Encoding]::UTF8.GetBytes($rawFeed)
@@ -169,7 +210,7 @@ try {
 
             if ($path -eq "/api/community" -and $req.HttpMethod -eq "POST") {
                 $body = Read-RequestBody -Request $req
-                [System.IO.File]::WriteAllText($CommunityFile, $body, [System.Text.Encoding]::UTF8)
+                [System.IO.File]::WriteAllText($CommunityFile, $body, $Utf8NoBom)
                 Send-JsonResponse -Response $res -StatusCode 200 -Object @{ ok = $true }
                 continue
             }
@@ -187,7 +228,7 @@ try {
 
             if ($path -eq "/api/state" -and $req.HttpMethod -eq "POST") {
                 $body = Read-RequestBody -Request $req
-                [System.IO.File]::WriteAllText($StateFile, $body, [System.Text.Encoding]::UTF8)
+                [System.IO.File]::WriteAllText($StateFile, $body, $Utf8NoBom)
                 Send-JsonResponse -Response $res -StatusCode 200 -Object @{ ok = $true }
                 continue
             }
@@ -210,18 +251,30 @@ try {
                 continue
             }
 
-            # Static file serving
+            # Static file serving (prefer built _site/ for SSG pages/sitemap/rss, fall back to $RootDir for /admin/ & live edits)
             $relPath = if ($path -eq "/") { "index.html" } else { $path.TrimStart("/").Replace("/", "\") }
-            $fullPath = [System.IO.Path]::GetFullPath((Join-Path $RootDir $relPath))
+            $fullPath = $null
 
-            if (-not $fullPath.StartsWith($RootDir, [System.StringComparison]::OrdinalIgnoreCase)) {
-                Send-JsonResponse -Response $res -StatusCode 403 -Object @{ error = "Forbidden" }
-                continue
+            $isAdminRoute = $relPath -match "^admin(\\|$)"
+            if (-not $isAdminRoute -and (Test-Path $SiteDir -PathType Container)) {
+                $candSite = [System.IO.Path]::GetFullPath((Join-Path $SiteDir $relPath))
+                if ($candSite.StartsWith($SiteDir, [System.StringComparison]::OrdinalIgnoreCase)) {
+                    if (Test-Path $candSite -PathType Container) { $candSite = Join-Path $candSite "index.html" }
+                    if (Test-Path $candSite -PathType Leaf) { $fullPath = $candSite }
+                }
             }
-            if (Test-Path $fullPath -PathType Container) {
-                $fullPath = Join-Path $fullPath "index.html"
+
+            if (-not $fullPath) {
+                $candRoot = [System.IO.Path]::GetFullPath((Join-Path $RootDir $relPath))
+                if (-not $candRoot.StartsWith($RootDir, [System.StringComparison]::OrdinalIgnoreCase)) {
+                    Send-JsonResponse -Response $res -StatusCode 403 -Object @{ error = "Forbidden" }
+                    continue
+                }
+                if (Test-Path $candRoot -PathType Container) { $candRoot = Join-Path $candRoot "index.html" }
+                if (Test-Path $candRoot -PathType Leaf) { $fullPath = $candRoot }
             }
-            if (-not (Test-Path $fullPath -PathType Leaf)) {
+
+            if (-not $fullPath) {
                 Send-JsonResponse -Response $res -StatusCode 404 -Object @{ error = "Not Found" }
                 continue
             }

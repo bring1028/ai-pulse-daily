@@ -30,12 +30,12 @@
 ### 方法 A：Cloudflare Pages（不限流量免費方案）
 1. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git**。
 2. 選擇你的 `ai-pulse-daily` Repository。
-3. **Build command**：留空（不需要建置）；**Build output directory**：`/`（或 `.`）。
-4. 點擊 **Save and Deploy**！之後每小時 GitHub Actions 更新 `data/feed.json` 推上 GitHub，Cloudflare 會在 30 秒內自動重新發布最新網站。
+3. **Build command**：`node .github/scripts/build-ssg.mjs`（產生完整的首頁預渲染 HTML、`/p/<id>/` 獨立文章頁、`sitemap.xml` 與 `rss.xml`）；**Build output directory**：`_site`。
+4. 點擊 **Save and Deploy**！之後每小時 GitHub Actions 更新 `data/feed.json` 推上 GitHub，Cloudflare 會在 30 秒內自動重新建置並發布最新網站。
 
 ### 方法 B：Vercel（一鍵連接）
 1. 登入 [Vercel](https://vercel.com/) → **Add New Project** → 匯入 `ai-pulse-daily`。
-2. Framework Preset 選 `Other`，不填 Build Command，直接按 **Deploy** 即可取得公開 `.vercel.app` 網址（也可綁定自己的網域）。
+2. Framework Preset 選 `Other`，**Build Command** 填入 `node .github/scripts/build-ssg.mjs`，**Output Directory** 填入 `_site`，按 **Deploy** 即可取得公開 `.vercel.app` 網址（也可綁定自己的網域）。
 
 ---
 
