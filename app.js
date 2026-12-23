@@ -1,7 +1,9 @@
 import { PORTAL_CONFIG } from "./config.js";
 import { buildEditorialCover, icon } from "./icons.js";
 import {
+  AI_TOOLS_PK,
   CHANNELS,
+  PROMPT_TEMPLATES,
   TYPE_META,
   USE_CASES,
   escapeHtml,
@@ -10,6 +12,7 @@ import {
   getCredibilityMeta,
   isValidGitHubSlug,
   isValidYouTubeId,
+  isZhReady,
   safeIdSlug,
   safeUrl,
   toArray
@@ -43,6 +46,13 @@ const ui = {
   activeUseCase: "全部用途",
   sortBy: "latest",
   searchQuery: "",
+  zhOnlyMode: true,
+  studioTab: "pk",
+  pkFilter: "全部",
+  promptTplId: PROMPT_TEMPLATES[0]?.id || "weekly-report",
+  customRole: "",
+  customGoal: "",
+  customRawInput: "",
   showFullFeed: false,
   openItemId: null,
   tickerIndex: 0,
@@ -267,6 +277,9 @@ function renderMedia(item, includePlay = false) {
 function getFilteredItems() {
   const q = ui.searchQuery.trim().toLowerCase();
   const list = (feedData.items || []).filter((item) => {
+    if (ui.zhOnlyMode && !q && ui.activeChannel !== "saved" && !isZhReady(item)) {
+      return false;
+    }
     if (ui.activeChannel === "saved") {
       if (!community.bookmarks.includes(item.id)) return false;
     } else if (ui.activeChannel !== "all" && item.type !== ui.activeChannel) {
@@ -316,8 +329,10 @@ function renderHeader() {
     : "· 即時資料";
 
   const items = feedData.items || [];
-  if (items.length) {
-    const tickerItem = items[ui.tickerIndex % Math.min(5, items.length)];
+  const tickerPool = ui.zhOnlyMode ? items.filter(isZhReady) : items;
+  const tickerSource = tickerPool.length ? tickerPool : items;
+  if (tickerSource.length) {
+    const tickerItem = tickerSource[ui.tickerIndex % Math.min(5, tickerSource.length)];
     const tickerEl = $("#breakingTicker");
     tickerEl.textContent = `【快訊】${tickerItem.title}`;
     tickerEl.href = `./p/${safeIdSlug(tickerItem.id)}/`;
@@ -358,6 +373,17 @@ function renderHeader() {
   $("#envModeLabel").textContent = ui.serverOnline
     ? "本機預覽伺服器模式（/admin/ 可管理來源）"
     : "靜態預渲染 SEO 版（每小時整點更新）";
+
+  const zhBtn = $("#zhFilterToggle");
+  if (zhBtn) {
+    const pendingEn = items.filter((i) => !isZhReady(i)).length;
+    zhBtn.textContent = ui.zhOnlyMode
+      ? `全繁中導讀 ✓${pendingEn ? `（隱藏 ${pendingEn} 則純英）` : ""}`
+      : `含待翻譯英文 (${pendingEn})`;
+    zhBtn.classList.toggle("btn-dark", ui.zhOnlyMode);
+    zhBtn.classList.toggle("btn-outline", !ui.zhOnlyMode);
+    zhBtn.setAttribute("aria-pressed", ui.zhOnlyMode ? "true" : "false");
+  }
 }
 
 function renderCard(item) {
@@ -433,14 +459,14 @@ function renderHero(items) {
   const sub1 = byPop[1];
   const sub2 = byPop[2];
 
-  const itemIds = new Set((feedData.items || []).map((i) => i.id));
+  const itemIds = new Set(items.map((i) => i.id));
   const validDigest = (feedData.digest60s || []).filter((d) => d.itemId && itemIds.has(d.itemId));
-  const digest = validDigest.length
+  const digest = validDigest.length >= 2
     ? validDigest
     : items.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
 
-  // Timeline always sorted chronologically by publishedAt regardless of ui.sortBy
-  const timeline = [...(feedData.items || [])]
+  // Timeline always sorted chronologically by publishedAt using currently visible language items
+  const timeline = [...items]
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .slice(0, 5);
 
@@ -541,6 +567,151 @@ function renderHero(items) {
   `;
 }
 
+function buildCustomizedPrompt(basePrompt, roleVal, extraVal) {
+  let out = String(basePrompt || "").trim();
+  const role = (roleVal || "").trim();
+  const extra = (extraVal || "").trim();
+  if (role) {
+    out = out.replace(/【[^】]*行業[^】]*】/g, role);
+  }
+  if (role || extra) {
+    const parts = [];
+    if (role) parts.push(`我的身分／行業：${role}`);
+    if (extra) parts.push(`補充情境與目標：${extra}`);
+    out = `${out}\n\n【個人化情境】${parts.join("；")}`;
+  }
+  return out;
+}
+
+function renderDailySpotlightHtml(items) {
+  const leadFallback = items[0];
+  const sp = feedData.dailySpotlight || (leadFallback
+    ? {
+        itemId: leadFallback.id,
+        title: leadFallback.title,
+        sourceName: leadFallback.sourceName,
+        painPoint: leadFallback.taiwanUseCase || leadFallback.howItHelpsMe || leadFallback.oneLiner,
+        steps: [
+          `第 1 步（1 分鐘）：掌握用途 — ${leadFallback.oneLiner || ""}`,
+          "第 2 步（1 分鐘）：填入你的行業並複製專屬指令",
+          "第 3 步（1 分鐘）：貼進 ChatGPT / Claude / Gemini 直接產出成果"
+        ],
+        copyPrompt: leadFallback.copyPrompt || ""
+      }
+    : null);
+
+  if (!sp) return "";
+  const compiledPrompt = buildCustomizedPrompt(sp.copyPrompt, ui.customRole, "");
+
+  return `
+    <section class="spotlight-card" aria-label="今天最該學的 1 個動作">
+      <div class="spotlight-head">
+        <div>
+          <span class="tag-pill tag-hot">🎯 今天最該學的 1 個動作 · 3 分鐘直接做完</span>
+          <h2 class="spotlight-title"><a href="./p/${escapeHtml(safeIdSlug(sp.itemId))}/" data-open-id="${escapeHtml(sp.itemId)}" style="color:inherit;">${escapeHtml(sp.title)}</a></h2>
+          <p class="spotlight-pain">${escapeHtml(sp.painPoint || "")}</p>
+        </div>
+        <button class="btn btn-brand btn-sm" type="button" data-open-id="${escapeHtml(sp.itemId)}">看完整拆解 →</button>
+      </div>
+      <div class="spotlight-steps">
+        ${toArray(sp.steps).map((st, idx) => `<div class="spotlight-step"><span class="step-num">0${idx + 1}</span><span>${escapeHtml(st)}</span></div>`).join("")}
+      </div>
+      ${
+        sp.copyPrompt
+          ? `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:4px;">
+              <input id="spotlightRoleInput" class="customizer-input" style="flex:1; min-width:210px;" type="text" value="${escapeHtml(ui.customRole)}" placeholder="輸入你的職業（如：電商小編、人資、PM），立即客製化指令..." />
+              <button id="spotlightCopyBtn" class="btn btn-dark btn-sm" type="button">${icon("copy", 13)} 複製今日實戰指令</button>
+              <div id="spotlightCompiledPreview" class="hidden">${escapeHtml(compiledPrompt)}</div>
+            </div>`
+          : ""
+      }
+    </section>
+  `;
+}
+
+function buildStudioPromptText() {
+  const tpl = PROMPT_TEMPLATES.find((t) => t.id === ui.promptTplId) || PROMPT_TEMPLATES[0];
+  if (!tpl) return "";
+  const role = ui.customRole.trim() || tpl.rolePlaceholder;
+  const goal = ui.customGoal.trim() || tpl.goalPlaceholder;
+  const raw = ui.customRawInput.trim() || "（請在此貼上你的資料、文章或筆記內容）";
+  return tpl.template.replace("{ROLE}", role).replace("{GOAL}", goal).replace("{INPUT}", raw);
+}
+
+function renderInteractiveStudioHtml() {
+  const pkCats = ["全部", "寫文案企劃", "辦公提效", "生圖與剪片", "寫程式自動化", "副業與變現"];
+  const visibleTools =
+    ui.pkFilter === "全部"
+      ? AI_TOOLS_PK
+      : AI_TOOLS_PK.filter((t) => t.useCases.includes(ui.pkFilter));
+  const curTpl = PROMPT_TEMPLATES.find((t) => t.id === ui.promptTplId) || PROMPT_TEMPLATES[0];
+
+  return `
+    <section class="studio-card" aria-label="免登入互動工作台">
+      <div class="section-head" style="flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 class="section-title">${icon("zap", 20)} 免登入 AI 實戰互動箱（工具 PK 速查 ＋ Prompt 填空產生器）</h2>
+        </div>
+        <div class="studio-tabs">
+          <button type="button" data-studio-tab="pk" class="btn btn-sm ${ui.studioTab === "pk" ? "btn-dark" : "btn-outline"}">⚔️ AI 工具速查 PK 卡</button>
+          <button type="button" data-studio-tab="prompt" class="btn btn-sm ${ui.studioTab === "prompt" ? "btn-dark" : "btn-outline"}">✍️ Prompt 變數填空器</button>
+        </div>
+      </div>
+
+      ${
+        ui.studioTab === "pk"
+          ? `
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${pkCats
+                .map(
+                  (c) => `<button type="button" data-pk-filter="${escapeHtml(c)}" class="intent-pill ${ui.pkFilter === c ? "active" : ""}">${escapeHtml(c)}</button>`
+                )
+                .join("")}
+            </div>
+            <div class="pk-grid">
+              ${visibleTools
+                .map(
+                  (t) => `
+                <div class="pk-item">
+                  <div class="pk-head">
+                    <strong>${escapeHtml(t.name)}</strong>
+                    <span class="tag-pill tag-use">${escapeHtml(t.zhQuality)}</span>
+                  </div>
+                  <div class="pk-row"><span>免費額度：</span>${escapeHtml(t.freeTier)}</div>
+                  <div class="pk-row"><span>台灣適合：</span>${escapeHtml(t.bestForTw)}</div>
+                  <div class="pk-row"><span>付費評估：</span>${escapeHtml(t.paidWorth)}</div>
+                  <div class="pk-row" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:4px;">
+                    <span style="font-weight:500; color:var(--ink-3); font-size:0.78rem;">省錢替代：${escapeHtml(t.altFree)}</span>
+                    <a class="btn btn-outline btn-sm" href="${safeUrl(t.officialUrl)}" target="_blank" rel="noopener noreferrer">試用 ↗</a>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          : `
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="customizer-row">
+                <select id="studioPromptTpl" class="customizer-input" aria-label="選擇職場模板">
+                  ${PROMPT_TEMPLATES.map((t) => `<option value="${escapeHtml(t.id)}" ${t.id === curTpl.id ? "selected" : ""}>${escapeHtml(t.label)}</option>`).join("")}
+                </select>
+                <input id="studioRoleInput" class="customizer-input" type="text" value="${escapeHtml(ui.customRole)}" placeholder="你的職稱／產業（例：${escapeHtml(curTpl.rolePlaceholder)}）" />
+              </div>
+              <input id="studioGoalInput" class="customizer-input" type="text" value="${escapeHtml(ui.customGoal)}" placeholder="想達成的目標（例：${escapeHtml(curTpl.goalPlaceholder)}）" />
+              <textarea id="studioRawInput" class="customizer-input" rows="3" placeholder="貼上你的筆記、新聞、報表欄位或任何要處理的內容...">${escapeHtml(ui.customRawInput)}</textarea>
+              <div id="studioPromptPreview" class="customizer-preview">${escapeHtml(buildStudioPromptText())}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span style="font-size:0.78rem; color:var(--ink-3);">填好上方欄位會即時更新，複製後直接貼給 ChatGPT / Claude / Gemini 即可產出成品。</span>
+                <button id="studioCopyBtn" class="btn btn-brand btn-sm" type="button">${icon("copy", 13)} 一鍵複製客製化指令</button>
+              </div>
+            </div>
+          `
+      }
+    </section>
+  `;
+}
+
 function renderPortalBody(filtered) {
   const container = $("#portalBody");
   const empty = $("#emptyState");
@@ -570,6 +741,8 @@ function renderPortalBody(filtered) {
     const toolsAndPapers = pickDistinct((i) => i.type === "tool" || i.type === "paper", 6);
 
     container.innerHTML = `
+      ${renderDailySpotlightHtml(filtered)}
+      ${renderInteractiveStudioHtml()}
       <section>
         <div class="section-head">
           <h2 class="section-title">${icon("flame", 20)} 今日熱門排行 Top 5（大家都在推）</h2>
@@ -865,9 +1038,13 @@ function renderReader(id) {
     ${
       item.copyPrompt
         ? `<div class="prompt-box">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:0.86rem;">📋 馬上試用 Prompt / 指令（一鍵複製）</strong>
-              <button class="btn btn-outline btn-sm" id="copyPromptBtn" type="button">${icon("copy", 13)} 複製內容</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.86rem;">📋 Prompt 變數客製化與一鍵複製</strong>
+              <button class="btn btn-outline btn-sm" id="copyPromptBtn" type="button">${icon("copy", 13)} 複製客製化指令</button>
+            </div>
+            <div class="customizer-row" style="margin:6px 0;">
+              <input id="readerVarRole" class="customizer-input" style="background:#27272a; color:#fff; border-color:#3f3f46;" type="text" placeholder="你的職業/行業（選填，例：人資、電商）" />
+              <input id="readerVarExtra" class="customizer-input" style="background:#27272a; color:#fff; border-color:#3f3f46;" type="text" placeholder="想套用的對象或限制（選填）" />
             </div>
             <div class="prompt-code" id="promptCodeText">${escapeHtml(item.copyPrompt)}</div>
           </div>`
@@ -901,9 +1078,26 @@ function renderReader(id) {
   `;
 
   if ($("#copyPromptBtn")) {
+    const updateReaderPromptPreview = () => {
+      const codeEl = $("#promptCodeText");
+      if (!codeEl) return;
+      codeEl.textContent = buildCustomizedPrompt(
+        item.copyPrompt,
+        $("#readerVarRole")?.value || "",
+        $("#readerVarExtra")?.value || ""
+      );
+    };
+    $("#readerVarRole")?.addEventListener("input", updateReaderPromptPreview);
+    $("#readerVarExtra")?.addEventListener("input", updateReaderPromptPreview);
     $("#copyPromptBtn").addEventListener("click", async () => {
-      const ok = await copyTextSafe(item.copyPrompt);
-      showToast(ok ? "已複製實用 Prompt！可直接貼到 AI 試用" : "瀏覽器限制剪貼簿權限，請手動選取複製");
+      const finalPrompt = buildCustomizedPrompt(
+        item.copyPrompt,
+        $("#readerVarRole")?.value || "",
+        $("#readerVarExtra")?.value || ""
+      );
+      trackEvent("copy_prompt", { item_id: item.id, source: item.sourceName });
+      const ok = await copyTextSafe(finalPrompt);
+      showToast(ok ? "已複製客製化 Prompt！可直接貼到 AI 試用" : "瀏覽器限制剪貼簿權限，請手動選取複製");
     });
   }
 
@@ -1231,6 +1425,37 @@ function bindEvents() {
     renderAll();
   });
 
+  $("#zhFilterToggle")?.addEventListener("click", () => {
+    ui.zhOnlyMode = !ui.zhOnlyMode;
+    renderAll();
+  });
+
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLElement)) return;
+    if (t.id === "spotlightRoleInput") {
+      ui.customRole = t.value;
+      const roleSync = $("#studioRoleInput");
+      if (roleSync && roleSync !== t) roleSync.value = ui.customRole;
+      return;
+    }
+    if (t.id === "studioRoleInput" || t.id === "studioGoalInput" || t.id === "studioRawInput") {
+      if (t.id === "studioRoleInput") ui.customRole = t.value;
+      if (t.id === "studioGoalInput") ui.customGoal = t.value;
+      if (t.id === "studioRawInput") ui.customRawInput = t.value;
+      const preview = $("#studioPromptPreview");
+      if (preview) preview.textContent = buildStudioPromptText();
+    }
+  });
+
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t instanceof HTMLSelectElement && t.id === "studioPromptTpl") {
+      ui.promptTplId = t.value;
+      renderAll();
+    }
+  });
+
   let searchTimer;
   const searchInput = $("#searchInput");
   if (searchInput) {
@@ -1369,6 +1594,37 @@ function bindEvents() {
   );
 
   document.addEventListener("click", async (e) => {
+    const stTab = e.target.closest("[data-studio-tab]");
+    if (stTab) {
+      ui.studioTab = stTab.dataset.studioTab;
+      renderAll();
+      return;
+    }
+
+    const pkBtn = e.target.closest("[data-pk-filter]");
+    if (pkBtn) {
+      ui.pkFilter = pkBtn.dataset.pkFilter;
+      renderAll();
+      return;
+    }
+
+    if (e.target.closest("#spotlightCopyBtn")) {
+      const sp = feedData.dailySpotlight || (feedData.items || [])[0];
+      const finalPrompt = buildCustomizedPrompt(sp?.copyPrompt || "", ui.customRole, "");
+      trackEvent("copy_prompt", { item_id: sp?.itemId || sp?.id || "spotlight", source: "daily_spotlight" });
+      const ok = await copyTextSafe(finalPrompt);
+      showToast(ok ? "已複製今日實戰指令！直接貼給 AI 即可執行" : "複製失敗，請手動複製");
+      return;
+    }
+
+    if (e.target.closest("#studioCopyBtn")) {
+      const text = buildStudioPromptText();
+      trackEvent("copy_prompt", { item_id: ui.promptTplId, source: "prompt_studio" });
+      const ok = await copyTextSafe(text);
+      showToast(ok ? "已複製客製化 Prompt！直接貼給 AI 即可產出" : "複製失敗，請手動複製");
+      return;
+    }
+
     const up = e.target.closest("[data-upvote]");
     if (up) {
       e.stopPropagation();

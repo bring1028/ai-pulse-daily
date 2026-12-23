@@ -40,19 +40,24 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RootDir = Split-Path -Parent $ScriptDir
 $DataDir = Join-Path $RootDir "data"
 $FeedPath = Join-Path $DataDir "feed.json"
+$ArchivePath = Join-Path $DataDir "archive.json"
+$GitHubToken = $env:GITHUB_TOKEN
 
 if (-not (Test-Path $DataDir)) {
     New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
 }
 
 function Invoke-FetchUtf8 {
-    param([string]$Url, [int]$TimeoutMs = 14000)
+    param([string]$Url, [int]$TimeoutMs = 14000, [hashtable]$ExtraHeaders = @{})
     try {
         $req = [System.Net.HttpWebRequest]::Create($Url)
         $req.Method = "GET"
         $req.Timeout = $TimeoutMs
         $req.ReadWriteTimeout = $TimeoutMs
         $req.UserAgent = "Mozilla/5.0 (compatible; AI-Pulse-Daily-Local/3.0; +https://bring1028.github.io/ai-pulse-daily/)"
+        foreach ($hk in $ExtraHeaders.Keys) {
+            if ($hk -eq "Accept") { $req.Accept = $ExtraHeaders[$hk] } else { $req.Headers.Add($hk, $ExtraHeaders[$hk]) }
+        }
         $resp = $req.GetResponse()
         try {
             $stream = $resp.GetResponseStream()
@@ -173,7 +178,17 @@ if (Test-Path $FeedPath) {
     } catch {}
 }
 
+$archive = @{ items = @() }
+if (Test-Path $ArchivePath) {
+    try {
+        $archive = [System.IO.File]::ReadAllText($ArchivePath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    } catch {}
+}
+
 $prevMap = @{}
+foreach ($old in @($archive.items)) {
+    if ($old.id) { $prevMap[$old.id] = $old }
+}
 foreach ($old in @($existing.items)) {
     if ($old.id) { $prevMap[$old.id] = $old }
 }
@@ -595,42 +610,54 @@ if ($ghTrendHtml) {
     }
 }
 
-$since = (Get-Date).AddDays(-14).ToString("yyyy-MM-dd")
-$ghQuery = [System.Uri]::EscapeDataString("(topic:ai-agent OR topic:llm OR `"mcp`" OR topic:comfyui) pushed:>=$since")
-$ghRaw = Invoke-FetchUtf8 -Url "https://api.github.com/search/repositories?q=$ghQuery&sort=stars&order=desc&per_page=10"
-if ($ghRaw) {
-    try {
-        $ghJson = $ghRaw | ConvertFrom-Json
-        foreach ($repo in @($ghJson.items)) {
-            $stars = [int]$repo.stargazers_count
-            $starsStr = if ($stars -ge 1000) { "{0:N1}k" -f ($stars / 1000.0) } else { "$stars" }
-            $desc = if ($repo.description) { $repo.description } else { "Open-source AI repository." }
-            [void]$collected.Add(@{
-                id = "gh-$($repo.id)"
-                type = "tool"
-                sourceName = "GitHub 開源工具"
-                author = $repo.full_name
-                title = $repo.full_name
-                originalTitle = $repo.full_name
-                url = $repo.html_url
-                coverImage = "https://opengraph.githubassets.com/1/$($repo.full_name)"
-                publishedAt = (Normalize-IsoDate $repo.pushed_at)
-                rawDescription = $desc
-                oneLiner = $desc
-                useCases = (Guess-UseCases -Text "$($repo.full_name) $desc" -Type "tool")
-                whatItCanDo = @("開源免費檢視與部署使用（已有 $starsStr Stars）", "點開原文了解安裝與實作範例")
-                howItHelpsMe = "免費開源方案，適合拿來打造個人自動化工作流或降低工具訂閱費。"
-                copyPrompt = "請說明開源專案「$($repo.full_name)」的用途：$desc，並給我 3 步快速試用流程。"
-                readiness = "需簡單設定"
-                authority = 87
-                popularity = [Math]::Min(97, 75 + [int][Math]::Floor([Math]::Log10($stars + 1) * 6))
-                communitySignal = [int][Math]::Floor($stars / 25)
-                isTaiwan = $false
-                metrics = @{ stars = $starsStr; language = $(if ($repo.language) { $repo.language } else { "AI" }); pricing = "免費開源" }
-                aiAnalyzed = $false
-            })
-        }
-    } catch {}
+$since = (Get-Date).AddDays(-21).ToString("yyyy-MM-dd")
+$ghHeaders = @{ Accept = "application/vnd.github+json" }
+if ($GitHubToken) { $ghHeaders["Authorization"] = "Bearer $GitHubToken" }
+$seenRepoIds = @{}
+$ghQueries = @(
+    @{ label = "GitHub AI Agent 工具"; q = "topic:ai-agent stars:>300 pushed:>=$since" },
+    @{ label = "GitHub MCP 與自動化"; q = "mcp server stars:>200 pushed:>=$since" },
+    @{ label = "GitHub 開源模型與工具"; q = "llm agent stars:>500 pushed:>=$since" }
+)
+foreach ($spec in $ghQueries) {
+    $ghQuery = [System.Uri]::EscapeDataString($spec.q)
+    $ghRaw = Invoke-FetchUtf8 -Url "https://api.github.com/search/repositories?q=$ghQuery&sort=stars&order=desc&per_page=8" -ExtraHeaders $ghHeaders
+    if ($ghRaw) {
+        try {
+            $ghJson = $ghRaw | ConvertFrom-Json
+            foreach ($repo in @($ghJson.items)) {
+                if ($seenRepoIds.ContainsKey($repo.id)) { continue }
+                $seenRepoIds[$repo.id] = $true
+                $stars = [int]$repo.stargazers_count
+                $starsStr = if ($stars -ge 1000) { "{0:N1}k" -f ($stars / 1000.0) } else { "$stars" }
+                $desc = if ($repo.description) { $repo.description } else { "Open-source AI repository." }
+                [void]$collected.Add(@{
+                    id = "gh-$($repo.id)"
+                    type = "tool"
+                    sourceName = $spec.label
+                    author = $repo.full_name
+                    title = $repo.full_name
+                    originalTitle = $repo.full_name
+                    url = $repo.html_url
+                    coverImage = "https://opengraph.githubassets.com/1/$($repo.full_name)"
+                    publishedAt = (Normalize-IsoDate $repo.pushed_at)
+                    rawDescription = $desc
+                    oneLiner = $desc
+                    useCases = (Guess-UseCases -Text "$($repo.full_name) $desc" -Type "tool")
+                    whatItCanDo = @("開源免費檢視與部署使用（已有 $starsStr Stars）", "點開原文了解安裝與實作範例")
+                    howItHelpsMe = "免費開源方案，適合拿來打造個人自動化工作流或降低工具訂閱費。"
+                    copyPrompt = "請說明開源專案「$($repo.full_name)」的用途：$desc，並給我 3 步快速試用流程。"
+                    readiness = "需簡單設定"
+                    authority = 88
+                    popularity = [Math]::Min(97, 76 + [int][Math]::Floor([Math]::Log10($stars + 1) * 6))
+                    communitySignal = [int][Math]::Floor($stars / 25)
+                    isTaiwan = $false
+                    metrics = @{ stars = $starsStr; language = $(if ($repo.language) { $repo.language } else { "AI" }); pricing = "免費開源" }
+                    aiAnalyzed = $false
+                })
+            }
+        } catch {}
+    }
 }
 
 # 6. HuggingFace Daily Papers only (filtered & capped by quota)
@@ -859,6 +886,46 @@ foreach ($it in $sorted) {
     $byType[$t] = if ($byType.ContainsKey($t)) { $byType[$t] + 1 } else { 1 }
 }
 
+$spotlightItem = $sorted | Where-Object { $_.aiAnalyzed -and ($_.type -eq "tool" -or $_.readiness -eq "開箱即用") } | Select-Object -First 1
+if (-not $spotlightItem) { $spotlightItem = $sorted | Where-Object { $_.aiAnalyzed } | Select-Object -First 1 }
+if (-not $spotlightItem) { $spotlightItem = $sorted | Select-Object -First 1 }
+$dailySpotlight = if ($spotlightItem) {
+    @{
+        itemId = $spotlightItem.id
+        title = $spotlightItem.title
+        sourceName = $spotlightItem.sourceName
+        painPoint = $(if ($spotlightItem.taiwanUseCase) { $spotlightItem.taiwanUseCase } elseif ($spotlightItem.howItHelpsMe) { $spotlightItem.howItHelpsMe } else { $spotlightItem.oneLiner })
+        steps = @(
+            "第 1 步（1 分鐘）：確認用途與場景 — $($spotlightItem.oneLiner)",
+            "第 2 步（1 分鐘）：在下方「Prompt 變數填空器」填入你的行業與需求，按一鍵複製",
+            "第 3 步（1 分鐘）：開啟對應工具或原文頁面，貼上指令直接產出第一版可用成果"
+        )
+        copyPrompt = $(if ($spotlightItem.copyPrompt) { $spotlightItem.copyPrompt } else { "請針對「$($spotlightItem.title)」，幫我在「【我的行業／職稱】」工作情境下設計 1 個馬上能省下時間的操作流程。" })
+    }
+} else { $null }
+
+$archiveCutoff = (Get-Date).AddDays(-30).ToUniversalTime()
+$archiveMap = @{}
+foreach ($old in @($archive.items)) {
+    if (-not $old.id) { continue }
+    try {
+        $dt = [DateTimeOffset]::Parse((Normalize-IsoDate $old.publishedAt)).UtcDateTime
+        if ($dt -ge $archiveCutoff) { $archiveMap[$old.id] = $old }
+    } catch {}
+}
+foreach ($it in $sorted) {
+    if ($it.aiAnalyzed -or $it.isTaiwan -or ($it.title -match "[\u4e00-\u9fff]{3,}")) {
+        $archiveMap[$it.id] = $it
+    }
+}
+$archiveItems = @($archiveMap.Values | Sort-Object { $_.publishedAt } -Descending | Select-Object -First 600)
+$archiveOut = @{
+    updatedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    retentionDays = 30
+    totalArchived = $archiveItems.Count
+    items = $archiveItems
+}
+
 $outObj = @{
     updatedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     nextUpdateHint = "每小時整點 (:00) 自動更新"
@@ -866,16 +933,19 @@ $outObj = @{
         rawFetched = $collected.Count
         mergedDuplicates = $mergedDupes
         totalActive = $sorted.Count
+        archivedTotal = $archiveItems.Count
         sourceCount = $distinctSources
         taiwanCount = $twTotal
         zhVideoCount = $zhVidTotal
         byType = $byType
     }
+    dailySpotlight = $dailySpotlight
     digest60s = $digest
     items = $sorted
 }
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText($ArchivePath, ($archiveOut | ConvertTo-Json -Depth 12), $utf8NoBom)
 $jsonOut = $outObj | ConvertTo-Json -Depth 12
 [System.IO.File]::WriteAllText($FeedPath, $jsonOut, $utf8NoBom)
-Write-Output ("UPDATED_ITEMS:" + $sorted.Count + " RAW:" + $collected.Count + " MERGED_DUPES:" + $mergedDupes + " SOURCES:" + $distinctSources + " TW:" + $twTotal + " ZH_VID:" + $zhVidTotal)
+Write-Output ("UPDATED_ITEMS:" + $sorted.Count + " RAW:" + $collected.Count + " MERGED_DUPES:" + $mergedDupes + " SOURCES:" + $distinctSources + " TW:" + $twTotal + " ZH_VID:" + $zhVidTotal + " ARCHIVED:" + $archiveItems.Count)

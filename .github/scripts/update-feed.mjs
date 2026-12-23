@@ -17,9 +17,13 @@ function shortHash(str = "", len = 16) {
 
 const DATA_DIR = path.resolve(process.cwd(), "data");
 const FEED_PATH = path.join(DATA_DIR, "feed.json");
+const ARCHIVE_PATH = path.join(DATA_DIR, "archive.json");
 const CACHE_PATH = path.join(DATA_DIR, "fetch-cache.json");
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const MODEL_CHAIN = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-4-hydrogen"];
+const ARCHIVE_RETENTION_DAYS = 30;
+const ARCHIVE_MAX_ITEMS = 600;
 
 const QUOTA_CONFIG = {
   totalMax: 60,
@@ -213,13 +217,14 @@ function pruneHttpCache(cacheObj) {
   return Object.fromEntries(entries);
 }
 
-async function fetchWithCache(url, timeoutMs = 14000) {
+async function fetchWithCache(url, timeoutMs = 14000, extraHeaders = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   const headers = {
     "User-Agent": "Mozilla/5.0 (compatible; AI-Pulse-Daily-Bot/3.0; +https://bring1028.github.io/ai-pulse-daily/)",
     Accept: "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8",
-    "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8"
+    "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+    ...extraHeaders
   };
   if (httpCache[url]?.etag) headers["If-None-Match"] = httpCache[url].etag;
   if (httpCache[url]?.lastModified) headers["If-Modified-Since"] = httpCache[url].lastModified;
@@ -584,35 +589,53 @@ async function fetchGitHubTrendingAndSearch() {
     console.warn(`GH Trending skip: ${err.message}`);
   }
 
-  // 2. GitHub Search API (recent active AI agent / LLM / MCP / ComfyUI repos)
-  const since = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString().slice(0, 10);
-  try {
-    const q = encodeURIComponent(`(topic:ai-agent OR topic:llm OR "mcp" OR topic:comfyui) pushed:>=${since}`);
-    const raw = await fetchWithCache(`https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=10`);
-    const data = JSON.parse(raw);
-    for (const repo of data.items || []) {
-      const stars = Number(repo.stargazers_count || 0);
-      const starsStr = stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars);
-      out.push({
-        id: `gh-${repo.id}`,
-        type: "tool",
-        sourceName: "GitHub 開源工具",
-        author: repo.full_name,
-        title: repo.full_name,
-        originalTitle: repo.full_name,
-        url: repo.html_url,
-        coverImage: `https://opengraph.githubassets.com/1/${repo.full_name}`,
-        publishedAt: safeIsoDate(repo.pushed_at),
-        rawDescription: repo.description || "Open-source AI repository.",
-        authority: 87,
-        communitySignal: Math.floor(stars / 25),
-        popularity: Math.min(97, 75 + Math.floor(Math.log10(stars + 1) * 6)),
-        isTaiwan: false,
-        metrics: { stars: starsStr, language: repo.language || "AI", pricing: "免費開源" }
-      });
+  // 2. GitHub Search API (no parenthesized OR — GitHub Search rejects "(topic:a OR topic:b)")
+  const since = new Date(Date.now() - 21 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  const ghHeaders = { Accept: "application/vnd.github+json" };
+  if (GITHUB_TOKEN) ghHeaders.Authorization = `Bearer ${GITHUB_TOKEN}`;
+  const seenRepoIds = new Set();
+
+  const queries = [
+    { label: "GitHub AI Agent 工具", q: `topic:ai-agent stars:>300 pushed:>=${since}` },
+    { label: "GitHub MCP 與自動化", q: `mcp server stars:>200 pushed:>=${since}` },
+    { label: "GitHub 開源模型與工具", q: `llm agent stars:>500 pushed:>=${since}` }
+  ];
+
+  for (const spec of queries) {
+    try {
+      const q = encodeURIComponent(spec.q);
+      const raw = await fetchWithCache(
+        `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=8`,
+        14000,
+        ghHeaders
+      );
+      const data = JSON.parse(raw);
+      for (const repo of data.items || []) {
+        if (seenRepoIds.has(repo.id)) continue;
+        seenRepoIds.add(repo.id);
+        const stars = Number(repo.stargazers_count || 0);
+        const starsStr = stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars);
+        out.push({
+          id: `gh-${repo.id}`,
+          type: "tool",
+          sourceName: spec.label,
+          author: repo.full_name,
+          title: repo.full_name,
+          originalTitle: repo.full_name,
+          url: repo.html_url,
+          coverImage: `https://opengraph.githubassets.com/1/${repo.full_name}`,
+          publishedAt: safeIsoDate(repo.pushed_at),
+          rawDescription: repo.description || "Open-source AI repository.",
+          authority: 88,
+          communitySignal: Math.floor(stars / 25),
+          popularity: Math.min(97, 76 + Math.floor(Math.log10(stars + 1) * 6)),
+          isTaiwan: false,
+          metrics: { stars: starsStr, language: repo.language || "AI", pricing: "免費開源" }
+        });
+      }
+    } catch (err) {
+      console.warn(`GH Search skip (${spec.label}): ${err.message}`);
     }
-  } catch (err) {
-    console.warn(`GH Search skip: ${err.message}`);
   }
 
   return out;
@@ -934,7 +957,21 @@ async function main() {
     } catch {}
   }
 
-  const prevMap = new Map((existing.items || []).map((i) => [i.id, i]));
+  let archive = { updatedAt: null, retentionDays: ARCHIVE_RETENTION_DAYS, items: [] };
+  if (fs.existsSync(ARCHIVE_PATH)) {
+    try {
+      archive = JSON.parse(fs.readFileSync(ARCHIVE_PATH, "utf8").replace(/^\uFEFF/, ""));
+    } catch {}
+  }
+
+  // Build lookup map from both archive and current feed so previously translated items never lose aiAnalyzed
+  const prevMap = new Map();
+  for (const old of archive.items || []) {
+    if (old?.id) prevMap.set(old.id, old);
+  }
+  for (const old of existing.items || []) {
+    if (old?.id) prevMap.set(old.id, old);
+  }
 
   const [rssNews, customHtml, videos, social, tools, papers] = await Promise.all([
     fetchRssNews(),
@@ -990,9 +1027,22 @@ async function main() {
     return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
   });
 
-  // Enrich top curated unanalyzed items AFTER quota selection so zero Gemini quota is wasted on dropped articles
+  // Translation priority: spend the 15 Gemini slots on English first-hand labs/tools/videos BEFORE zh-TW news that are already readable
+  const needsEnglishPriority = (item) => {
+    const isTw = Boolean(item.isTaiwan || item.metrics?.isTaiwan || item.metrics?.lang === "zh-TW");
+    const hasCjk = /[\u4e00-\u9fff]{3,}/.test(item.originalTitle || item.title || "");
+    return !isTw && !hasCjk;
+  };
+
   if (GEMINI_API_KEY) {
-    const toEnrich = finalItems.filter((i) => !i.aiAnalyzed).slice(0, 15);
+    const toEnrich = finalItems
+      .filter((i) => !i.aiAnalyzed)
+      .sort((a, b) => {
+        const pDiff = Number(needsEnglishPriority(b)) - Number(needsEnglishPriority(a));
+        if (pDiff !== 0) return pDiff;
+        return (b.rankScore || b.heatScore || 0) - (a.rankScore || a.heatScore || 0);
+      })
+      .slice(0, 15);
     for (const item of toEnrich) {
       const prompt = `請為以下 AI 情報產生繁體中文精華標題與 30 秒導讀摘要（注意：僅提供重點導讀與台灣應用角度，不整篇全文照翻）：\n類型：${item.type}\n主要來源：${item.sourceName}${
         item.alsoCoveredBy?.length ? `（另見於：${item.alsoCoveredBy.map((c) => c.name).join("、")}）` : ""
@@ -1014,10 +1064,12 @@ async function main() {
     }
   }
 
-  const validItemIds = new Set(finalItems.map((i) => i.id));
+  const zhPool = finalItems.filter((i) => !needsEnglishPriority(i) || i.aiAnalyzed);
+  const validItemIds = new Set((zhPool.length >= 4 ? zhPool : finalItems).map((i) => i.id));
   let digest60s = (existing.digest60s || []).filter((d) => d.itemId && validItemIds.has(d.itemId));
   if (GEMINI_API_KEY && finalItems.length >= 4) {
-    const topSample = finalItems.slice(0, 10).map((i) => ({
+    const digestCandidates = zhPool.length >= 4 ? zhPool : finalItems;
+    const topSample = digestCandidates.slice(0, 10).map((i) => ({
       id: i.id,
       type: i.type,
       source: i.sourceName,
@@ -1046,33 +1098,88 @@ async function main() {
   }
 
   if (digest60s.length < 2) {
-    digest60s = finalItems.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
+    const digestFallbackPool = zhPool.length >= 4 ? zhPool : finalItems;
+    digest60s = digestFallbackPool.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
   }
 
   const byType = {};
   for (const it of finalItems) byType[it.type] = (byType[it.type] || 0) + 1;
   const taiwanCount = finalItems.filter((x) => x.isTaiwan || x.metrics?.isTaiwan).length;
 
+  // Build Daily Spotlight ("今天最該學的 1 個動作"): prefer highest-scoring translated tool/guide
+  const spotlightCandidate =
+    finalItems.find((i) => i.aiAnalyzed && (i.type === "tool" || i.readiness === "開箱即用")) ||
+    finalItems.find((i) => i.aiAnalyzed) ||
+    finalItems[0];
+
+  let dailySpotlight = existing.dailySpotlight || null;
+  if (spotlightCandidate) {
+    dailySpotlight = {
+      itemId: spotlightCandidate.id,
+      title: spotlightCandidate.title,
+      sourceName: spotlightCandidate.sourceName,
+      painPoint: spotlightCandidate.taiwanUseCase || spotlightCandidate.howItHelpsMe || spotlightCandidate.oneLiner,
+      steps: [
+        `第 1 步（1 分鐘）：確認用途與場景 — ${spotlightCandidate.whatItCanDo?.[0] || spotlightCandidate.oneLiner}`,
+        "第 2 步（1 分鐘）：在下方「Prompt 變數填空器」填入你的行業與需求，按一鍵複製",
+        `第 3 步（1 分鐘）：開啟對應工具或原文頁面，貼上指令直接產出第一版可用成果`
+      ],
+      copyPrompt:
+        spotlightCandidate.copyPrompt ||
+        `請針對「${spotlightCandidate.title}」，幫我在「【我的行業／職稱】」工作情境下設計 1 個馬上能省下時間的操作流程。`
+    };
+  }
+
+  // Rolling 30-day archive for persistent /p/<id>/ SEO pages & sitemap
+  const nowMs = Date.now();
+  const archiveCutoff = nowMs - ARCHIVE_RETENTION_DAYS * 86400 * 1000;
+  const archiveMap = new Map();
+  for (const old of archive.items || []) {
+    if (!old?.id) continue;
+    const t = new Date(old.publishedAt || old.archivedAt || 0).getTime();
+    if (t >= archiveCutoff) archiveMap.set(old.id, old);
+  }
+  for (const item of finalItems) {
+    // Archive translated items and Taiwan zh-TW items so SEO pages stay high quality
+    const hasZh = item.aiAnalyzed || item.isTaiwan || /[\u4e00-\u9fff]{3,}/.test(item.title || "");
+    if (hasZh) {
+      archiveMap.set(item.id, { ...item, archivedAt: new Date(nowMs).toISOString() });
+    }
+  }
+  const archiveItems = [...archiveMap.values()]
+    .sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime())
+    .slice(0, ARCHIVE_MAX_ITEMS);
+
+  const archiveOutput = {
+    updatedAt: new Date(nowMs).toISOString(),
+    retentionDays: ARCHIVE_RETENTION_DAYS,
+    totalArchived: archiveItems.length,
+    items: archiveItems
+  };
+
   const output = {
-    updatedAt: new Date().toISOString(),
+    updatedAt: new Date(nowMs).toISOString(),
     nextUpdateHint: "每小時整點 (:00) 自動更新",
     stats: {
       rawFetched: rawFetched.length,
       mergedDuplicates,
       totalActive: finalItems.length,
+      archivedTotal: archiveItems.length,
       sourceCount: new Set(rawFetched.map((x) => x.sourceName)).size,
       taiwanCount,
       zhVideoCount: finalItems.filter((x) => x.type === "video" && (x.metrics?.lang === "zh-TW" || x.isTaiwan)).length,
       byType
     },
+    dailySpotlight,
     digest60s,
     items: finalItems
   };
 
   fs.writeFileSync(CACHE_PATH, JSON.stringify(pruneHttpCache(httpCache)), "utf8");
+  fs.writeFileSync(ARCHIVE_PATH, JSON.stringify(archiveOutput, null, 2), "utf8");
   fs.writeFileSync(FEED_PATH, JSON.stringify(output, null, 2), "utf8");
   console.log(
-    `Updated ${output.items.length} curated items (raw=${rawFetched.length}, merged=${mergedDuplicates}, tw=${taiwanCount}, types=${JSON.stringify(byType)})`
+    `Updated ${output.items.length} curated items (raw=${rawFetched.length}, merged=${mergedDuplicates}, tw=${taiwanCount}, archived=${archiveItems.length}, types=${JSON.stringify(byType)})`
   );
 }
 

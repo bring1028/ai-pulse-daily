@@ -5,11 +5,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { PORTAL_CONFIG } from "../../config.js";
 import {
+  AI_TOOLS_PK,
   escapeHtml as esc,
   formatDateTw,
   getCredibilityMeta,
   isValidGitHubSlug,
   isValidYouTubeId,
+  isZhReady,
   safeIdSlug,
   safeJsonLd,
   safeUrl,
@@ -20,6 +22,7 @@ const ROOT = process.cwd();
 const OUT_DIR = path.resolve(ROOT, "_site");
 const BASE_URL = (PORTAL_CONFIG.siteBaseUrl || "https://bring1028.github.io/ai-pulse-daily").replace(/\/+$/, "");
 const FEED_PATH = path.join(ROOT, "data", "feed.json");
+const ARCHIVE_PATH = path.join(ROOT, "data", "archive.json");
 
 const TYPE_LABELS = {
   news: "AI 新聞",
@@ -129,7 +132,10 @@ function renderCardHtml(item) {
 
 function buildHomepageHtml(feed) {
   const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const items = feed.items || [];
+  const allItems = feed.items || [];
+  // Prefer Traditional Chinese / Gemini-analyzed items on homepage first impression
+  const zhItems = allItems.filter(isZhReady);
+  const items = zhItems.length >= 12 ? zhItems : allItems;
   const byPop = [...items].sort((a, b) => (b.heatScore || b.popularity || 80) - (a.heatScore || a.popularity || 80));
   const lead = byPop[0];
   const sub1 = byPop[1];
@@ -140,7 +146,7 @@ function buildHomepageHtml(feed) {
 
   const itemIds = new Set(items.map((i) => i.id));
   const validDigest = (feed.digest60s || []).filter((d) => d.itemId && itemIds.has(d.itemId));
-  const digest = validDigest.length
+  const digest = validDigest.length >= 2
     ? validDigest
     : items.slice(0, 4).map((i) => ({ itemId: i.id, tag: i.sourceName, text: i.title }));
 
@@ -244,7 +250,64 @@ function buildHomepageHtml(feed) {
   const news = pickDistinct((i) => i.type === "news", 6);
   const tools = pickDistinct((i) => i.type === "tool" || i.type === "paper", 6);
 
+  const spotlight = feed.dailySpotlight || (lead
+    ? {
+        itemId: lead.id,
+        title: lead.title,
+        sourceName: lead.sourceName,
+        painPoint: lead.taiwanUseCase || lead.howItHelpsMe || lead.oneLiner,
+        steps: [
+          `第 1 步（1 分鐘）：掌握核心用途 — ${lead.oneLiner || lead.rawDescription || ""}`,
+          "第 2 步（1 分鐘）：在下方輸入你的工作身分並一鍵複製專屬指令",
+          "第 3 步（1 分鐘）：開啟原文或 AI 工具直接產出結果"
+        ],
+        copyPrompt: lead.copyPrompt || ""
+      }
+    : null);
+
+  const spotlightHtml = spotlight
+    ? `
+    <section class="spotlight-card" aria-label="今天最該學的 1 個動作">
+      <div class="spotlight-head">
+        <div>
+          <span class="tag-pill tag-hot">🎯 今天最該學的 1 個動作 · 3 分鐘上手</span>
+          <h2 class="spotlight-title"><a href="./p/${esc(safeIdSlug(spotlight.itemId))}/" style="color:inherit;">${esc(spotlight.title)}</a></h2>
+          <p class="spotlight-pain">${esc(spotlight.painPoint || "")}</p>
+        </div>
+        <a class="btn btn-brand btn-sm" href="./p/${esc(safeIdSlug(spotlight.itemId))}/">看完整步驟 →</a>
+      </div>
+      <div class="spotlight-steps">
+        ${toArray(spotlight.steps).map((st, idx) => `<div class="spotlight-step"><span class="step-num">0${idx + 1}</span><span>${esc(st)}</span></div>`).join("")}
+      </div>
+    </section>
+  `
+    : "";
+
+  const pkPreviewHtml = `
+    <section class="studio-card" aria-label="AI 工具速查 PK 卡">
+      <div class="section-head">
+        <h2 class="section-title">⚡ 免登入 AI 工具速查 PK 卡（台灣實測）</h2>
+        <span style="font-size:0.8rem; color:var(--ink-3);">免費額度 × 繁中表現 × 替代方案一次比</span>
+      </div>
+      <div class="pk-grid">
+        ${AI_TOOLS_PK.slice(0, 4)
+          .map(
+            (t) => `
+          <div class="pk-item">
+            <div class="pk-head"><strong>${esc(t.name)}</strong><span class="tag-pill tag-use">${esc(t.zhQuality)}</span></div>
+            <div class="pk-row"><span>免費版：</span>${esc(t.freeTier)}</div>
+            <div class="pk-row"><span>適合你：</span>${esc(t.bestForTw)}</div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+
   const bodyHtml = `
+    ${spotlightHtml}
+    ${pkPreviewHtml}
     <section>
       <div class="section-head"><h2 class="section-title">今日熱門排行 Top 5</h2></div>
       <div class="rank-list">
@@ -303,8 +366,19 @@ function buildHomepageHtml(feed) {
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), html, "utf8");
 }
 
-function buildArticlePages(feed) {
-  const items = feed.items || [];
+function mergeArchiveItems(feed, archive) {
+  const map = new Map();
+  for (const it of archive?.items || []) {
+    if (it?.id) map.set(it.id, it);
+  }
+  for (const it of feed?.items || []) {
+    if (it?.id) map.set(it.id, it);
+  }
+  return [...map.values()];
+}
+
+function buildArticlePages(feed, archive) {
+  const items = mergeArchiveItems(feed, archive);
   for (const item of items) {
     const slug = safeIdSlug(item.id);
     const pageUrl = `${BASE_URL}/p/${slug}/`;
@@ -478,13 +552,14 @@ function buildArticlePages(feed) {
   }
 }
 
-function buildSitemapAndRss(feed) {
-  const items = feed.items || [];
+function buildSitemapAndRss(feed, archive) {
+  const feedItems = feed.items || [];
+  const allSeoItems = mergeArchiveItems(feed, archive);
   const nowIso = safeIsoOrFallback(feed.updatedAt, new Date().toISOString());
 
   const urls = [
     `  <url><loc>${esc(BASE_URL)}/</loc><lastmod>${nowIso}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
-    ...items.map((it) => {
+    ...allSeoItems.map((it) => {
       const lm = safeIsoOrFallback(it.publishedAt, nowIso);
       return `  <url><loc>${esc(BASE_URL)}/p/${esc(safeIdSlug(it.id))}/</loc><lastmod>${lm}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`;
     })
@@ -493,24 +568,31 @@ function buildSitemapAndRss(feed) {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), sitemap, "utf8");
 
-  const rssItems = items.slice(0, 30).map((it) => {
+  const rssItems = feedItems.slice(0, 30).map((it) => {
     const link = `${BASE_URL}/p/${safeIdSlug(it.id)}/`;
     const pub = new Date(safeIsoOrFallback(it.publishedAt, nowIso)).toUTCString();
     return `    <item>\n      <title>${esc(it.title)}</title>\n      <link>${esc(link)}</link>\n      <guid>${esc(link)}</guid>\n      <pubDate>${esc(pub)}</pubDate>\n      <description>${esc(it.oneLiner || it.rawDescription || "")}</description>\n    </item>`;
   });
 
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>AI 脈動日報｜給台灣上班族與創作者的每日 AI 實用指南</title>\n    <link>${esc(BASE_URL)}/</link>\n    <description>每日自動彙整 AI 新聞、YouTube 影片、社群熱議與開源工具，轉譯成台灣職場與創作能馬上使用的白話指南。</description>\n    <language>zh-Hant-TW</language>\n    <lastBuildDate>${esc(new Date().toUTCString())}</lastBuildDate>\n${rssItems.join("\n")}\n  </channel>\n</rss>\n`;
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>AI 脈動日報｜給台灣上班族與創作者的每日 AI 實用指南</title>\n    <link>${esc(BASE_URL)}/</link>\n    <description>每日自動彙整 AI 新聞、YouTube 影片、社群熱議與免費開源工具，轉譯成台灣職場與創作能馬上使用的白話指南。</description>\n    <language>zh-Hant-TW</language>\n    <lastBuildDate>${esc(new Date().toUTCString())}</lastBuildDate>\n${rssItems.join("\n")}\n  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(OUT_DIR, "rss.xml"), rss, "utf8");
 }
 
 function main() {
   const raw = fs.readFileSync(FEED_PATH, "utf8").replace(/^\uFEFF/, "");
   const feed = JSON.parse(raw);
+  let archive = { items: [] };
+  if (fs.existsSync(ARCHIVE_PATH)) {
+    try {
+      archive = JSON.parse(fs.readFileSync(ARCHIVE_PATH, "utf8").replace(/^\uFEFF/, ""));
+    } catch {}
+  }
   copyStaticAssets();
   buildHomepageHtml(feed);
-  buildArticlePages(feed);
-  buildSitemapAndRss(feed);
-  console.log(`SSG built successfully into _site/ (${(feed.items || []).length} article pages + sitemap.xml + rss.xml)`);
+  buildArticlePages(feed, archive);
+  buildSitemapAndRss(feed, archive);
+  const totalPages = mergeArchiveItems(feed, archive).length;
+  console.log(`SSG built successfully into _site/ (${totalPages} article pages incl. 30-day archive + sitemap.xml + rss.xml)`);
 }
 
 main();
