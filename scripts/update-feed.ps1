@@ -19,20 +19,32 @@ function Get-ShortHash {
 }
 
 function Normalize-IsoDate {
-    param($Raw)
+    param($Raw, [bool]$IsTaiwan = $false)
+    $nowUtc = (Get-Date).ToUniversalTime()
+    $maxUtc = $nowUtc.AddMinutes(5)
     if ($null -eq $Raw -or [string]::IsNullOrWhiteSpace([string]$Raw)) {
-        return (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        return $nowUtc.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     }
     if ($Raw -is [DateTime]) {
-        return $Raw.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        $u = $Raw.ToUniversalTime()
+        return $(if ($u -gt $maxUtc) { $nowUtc } else { $u }).ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     }
     if ($Raw -is [DateTimeOffset]) {
-        return $Raw.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        $u = $Raw.UtcDateTime
+        return $(if ($u -gt $maxUtc) { $nowUtc } else { $u }).ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     }
     try {
-        return ([DateTimeOffset]::Parse([string]$Raw)).UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        $s = [string]$Raw
+        if ($IsTaiwan -and $s -match "^(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$" -and -not ($s -match "(Z|GMT|UTC|[+-]\d{2}:?\d{2})$")) {
+            $hh = if ($matches[4]) { [int]$matches[4] } else { 8 }
+            $mm = if ($matches[5]) { [int]$matches[5] } else { 0 }
+            $ss = if ($matches[6]) { [int]$matches[6] } else { 0 }
+            $s = ("{0}-{1:D2}-{2:D2}T{3:D2}:{4:D2}:{5:D2}+08:00" -f $matches[1], [int]$matches[2], [int]$matches[3], $hh, $mm, $ss)
+        }
+        $u = ([DateTimeOffset]::Parse($s)).UtcDateTime
+        return $(if ($u -gt $maxUtc) { $nowUtc } else { $u }).ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     } catch {
-        return (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        return $nowUtc.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
     }
 }
 
@@ -237,9 +249,10 @@ foreach ($feed in $rssFeeds) {
             $desc = if ($descNode) { Strip-Html $descNode.InnerText } else { "" }
             if ($desc.Length -gt 380) { $desc = $desc.Substring(0, 380) + "..." }
             $pubNode = $node.SelectSingleNode("*[local-name()='pubDate' or local-name()='published' or local-name()='updated']")
-            $pubIso = (Get-Date).ToString("o")
-            if ($pubNode -and $pubNode.InnerText) {
-                try { $pubIso = ([DateTimeOffset]::Parse($pubNode.InnerText)).UtcDateTime.ToString("o") } catch {}
+            $pubIso = if ($pubNode -and $pubNode.InnerText) {
+                Normalize-IsoDate -Raw $pubNode.InnerText -IsTaiwan ([bool]$feed.isTw)
+            } else {
+                Normalize-IsoDate -Raw $null
             }
             if (-not $title -or -not $link) { continue }
             if ($feed.aiOnly -and -not ("$title $desc" -match $aiPattern)) { continue }

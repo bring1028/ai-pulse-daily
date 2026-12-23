@@ -132,6 +132,7 @@ function renderCardHtml(item) {
 
 function buildHomepageHtml(feed) {
   const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const buildVer = encodeURIComponent((feed.updatedAt || new Date().toISOString()).replace(/[^0-9]/g, "").slice(0, 14));
   const allItems = feed.items || [];
   // Prefer Traditional Chinese / Gemini-analyzed items on homepage first impression
   const zhItems = allItems.filter(isZhReady);
@@ -348,6 +349,8 @@ function buildHomepageHtml(feed) {
   };
 
   let html = template
+    .replace("./styles.css", `./styles.css?v=${buildVer}`)
+    .replace("./app.js", `./app.js?v=${buildVer}`)
     .replace("<!-- SSG_STRUCTURED_DATA -->", `<script type="application/ld+json">${safeJsonLd(ldJson)}</script>`)
     .replace("<!-- SSG_ANALYTICS_HEAD -->", getAnalyticsSnippet())
     .replace("<!-- SSG_OG_IMAGE -->", leadCover ? `<meta property="og:image" content="${esc(leadCover)}" />` : "")

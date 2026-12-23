@@ -149,14 +149,26 @@ function parseRelativeTwDate(str = "") {
     }
   }
   const parsed = new Date(clean);
-  return Number.isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
+  if (Number.isNaN(parsed.getTime())) return new Date().toISOString();
+  return parsed.getTime() > Date.now() + 5 * 60 * 1000 ? new Date().toISOString() : parsed.toISOString();
 }
 
-function safeIsoDate(raw) {
+function safeIsoDate(raw, isTaiwan = false) {
   if (!raw) return new Date().toISOString();
-  const d = new Date(raw);
+  let str = String(raw).trim();
+  const hasTz = /(Z|GMT|UTC|[+-]\d{2}:?\d{2})$/i.test(str);
+  // Taiwan feeds (e.g. iThome) often emit naive "2026-12-23 11:07" in Asia/Taipei;
+  // append +08:00 so UTC runners don't treat it as UTC and display +8h in the future.
+  const naiveDt = str.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+  if (naiveDt && !hasTz) {
+    const [, y, m, d, hh = "08", mm = "00", ss = "00"] = naiveDt;
+    const tz = isTaiwan ? "+08:00" : "Z";
+    str = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}T${hh.padStart(2, "0")}:${mm.padStart(2, "0")}:${ss.padStart(2, "0")}${tz}`;
+  }
+  const d = new Date(str);
   if (Number.isNaN(d.getTime())) return new Date().toISOString();
-  return d.toISOString();
+  const maxAllowed = Date.now() + 5 * 60 * 1000;
+  return d.getTime() > maxAllowed ? new Date().toISOString() : d.toISOString();
 }
 
 function canonicalizeUrl(rawUrl = "") {
@@ -276,7 +288,7 @@ async function fetchRssNews() {
             originalTitle: title,
             url: link,
             coverImage: img,
-            publishedAt: safeIsoDate(pub),
+            publishedAt: safeIsoDate(pub, Boolean(feed.isTaiwan)),
             rawDescription: desc.slice(0, 500),
             authority: feed.auth || 86,
             popularity: feed.auth || 86,
@@ -1133,11 +1145,12 @@ async function main() {
   // Rolling 30-day archive for persistent /p/<id>/ SEO pages & sitemap
   const nowMs = Date.now();
   const archiveCutoff = nowMs - ARCHIVE_RETENTION_DAYS * 86400 * 1000;
+  const maxValidTs = nowMs + 5 * 60 * 1000;
   const archiveMap = new Map();
   for (const old of archive.items || []) {
     if (!old?.id) continue;
     const t = new Date(old.publishedAt || old.archivedAt || 0).getTime();
-    if (t >= archiveCutoff) archiveMap.set(old.id, old);
+    if (t >= archiveCutoff && t <= maxValidTs) archiveMap.set(old.id, old);
   }
   for (const item of finalItems) {
     // Archive translated items and Taiwan zh-TW items so SEO pages stay high quality
