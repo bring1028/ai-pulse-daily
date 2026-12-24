@@ -31,8 +31,9 @@ flowchart TB
     H3["電子報與社群後端 (選用)\nBrevo / Buttondown 或 Supabase"]
   end
 
-  subgraph Frontend["4. 讀者互動前端 (index.html + app.js + shared.js + styles.css)"]
-    F1["頂部即時列\nLIVE 倒數 · 快訊跑馬燈 · 全繁中導讀 ✓ 切換鈕"]
+  subgraph Frontend["4. 讀者互動前端 (index.html + app.js + shared.js + cover3d.js + styles.css)"]
+    F0["互動式 3D 封面舞台 (cover3d.js)\n60fps 3D 多面體核心與軌道節點 · 滑鼠/觸控/捲動視差 · 可收合偏好記憶"]
+    F1["導覽與手機單手體驗\n桌面頂欄 (全繁中切換) · 手機 52px 固定頂欄 + 全螢幕深色重點抽屜 + 底部拇指捷徑列"]
     F2["首頁精選視圖 (跨區塊去重)\n今日頭條 + 60 秒速讀 + 時間軸\n🎯 今天最該學的 1 個動作 (3 分鐘上手)"]
     F3["⚡ 免登入實戰互動箱\n⚔️ AI 工具速查 PK 卡 (7 大工具場景篩選)\n✍️ Prompt 變數填空產生器 (4 套職場模板)"]
     F4["分類榜單與獨立文章頁\nTop 5 排行 · 影音 · 社群 · 新聞 · 工具與論文\nReader Modal (含變數客製 Prompt · 讚/收藏/留言)"]
@@ -54,7 +55,8 @@ flowchart TB
 | `.github/scripts/update-feed.mjs` | 抓取與 AI 引擎 | 抓取 42+ 來源、修正台灣無時區日期為 `+08:00` 與未來時間防呆、權重去重與四級可信度、配額精選 60 則（含 11～14 工具）、英文優先 Gemini 翻譯（15 則/輪）、產出 `dailySpotlight` 與 30 天 `archive.json` |
 | `.github/scripts/build-ssg.mjs` | 靜態網頁生成器 | 編譯靜態首頁（含今日焦點與 PK 卡預覽）、合併 `feed.json` + `archive.json` 產出 30 天 `/p/<id>/` SEO 頁與 `sitemap.xml` / `rss.xml`、為 CSS/JS 加上 `?v=` 防舊版快取、排除 `admin/` |
 | `shared.js` | 前後端共用核心 | 共用頻道/情境常數、XSS 轉義 (`escapeHtml`/`safeUrl`/`safeJsonLd`)、`getCredibilityMeta`、`isZhReady`、`AI_TOOLS_PK` 工具比較資料與 `PROMPT_TEMPLATES` 模板 |
-| `index.html` / `styles.css` / `app.js` | 讀者前端 UI | 首頁水合、跨區塊去重、預設「全繁中導讀 ✓」過濾（含純英切換鈕）、今日必學 1 招互動輸入、免登入 AI 工具 PK 卡／Prompt 填空器、Reader Modal（關閉停播 YouTube 與 Prompt 客製） |
+| `cover3d.js` | 3D 互動封面引擎 | 零相依 Canvas 3D 幾何多面體核心與軌道粒子動畫，支援指標傾斜、點擊脈衝波紋、捲動視差、`IntersectionObserver` 離屏休眠與 `prefers-reduced-motion` |
+| `index.html` / `styles.css` / `app.js` | 讀者前端 UI | 互動 3D 封面、手機 52px 固定頂欄 + 全螢幕高對比抽屜選單 + 底部快捷膠囊列、跨區塊去重、全繁中過濾、今日必學 1 招、免登入工具 PK 卡／Prompt 填空器、Reader Modal |
 | `config.js` | 公開設定 | 網站標題網址、GA4 ID、Search Console 驗證碼、Brevo/Buttondown 電子報網址、Supabase 公開連線設定 |
 | `supabase/schema.sql` | 選用資料庫結構 | 按讚 (`item_upvotes`)、留言 (`item_comments`)、收藏 (`user_bookmarks`)、電子報 (`newsletter_subscribers` 只寫不讀 RLS) |
 | `scripts/update-feed.ps1` / `server.ps1` / `admin/index.html` | 本機開發與管理 | Windows 本機同步版抓取腳本、本機測試伺服器 (`localhost:8765`) 及僅本機運作的 `/admin/` 儀表板 |

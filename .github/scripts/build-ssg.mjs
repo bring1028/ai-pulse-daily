@@ -77,6 +77,7 @@ function copyStaticAssets() {
     "config.js",
     "icons.js",
     "shared.js",
+    "cover3d.js",
     "robots.txt",
     ".nojekyll",
     "data/feed.json"
@@ -200,7 +201,7 @@ function buildHomepageHtml(feed) {
         </div>
       </div>
       <div class="hero-right">
-        <div class="digest-box">
+        <div id="secDigest" class="digest-box">
           <div class="digest-head"><div class="digest-title">60 秒今日速讀懶人包</div></div>
           <div class="digest-list">
             ${digest
@@ -268,7 +269,7 @@ function buildHomepageHtml(feed) {
 
   const spotlightHtml = spotlight
     ? `
-    <section class="spotlight-card" aria-label="今天最該學的 1 個動作">
+    <section id="secSpotlight" class="spotlight-card" aria-label="今天最該學的 1 個動作">
       <div class="spotlight-head">
         <div>
           <span class="tag-pill tag-hot">🎯 今天最該學的 1 個動作 · 3 分鐘上手</span>
@@ -285,7 +286,7 @@ function buildHomepageHtml(feed) {
     : "";
 
   const pkPreviewHtml = `
-    <section class="studio-card" aria-label="AI 工具速查 PK 卡">
+    <section id="secStudio" class="studio-card" aria-label="AI 工具速查 PK 卡">
       <div class="section-head">
         <h2 class="section-title">⚡ 免登入 AI 工具速查 PK 卡（台灣實測）</h2>
         <span style="font-size:0.8rem; color:var(--ink-3);">免費額度 × 繁中表現 × 替代方案一次比</span>
@@ -309,7 +310,7 @@ function buildHomepageHtml(feed) {
   const bodyHtml = `
     ${spotlightHtml}
     ${pkPreviewHtml}
-    <section>
+    <section id="secTop5">
       <div class="section-head"><h2 class="section-title">今日熱門排行 Top 5</h2></div>
       <div class="rank-list">
         ${top5
@@ -333,10 +334,10 @@ function buildHomepageHtml(feed) {
           .join("")}
       </div>
     </section>
-    ${videos.length ? `<section><div class="section-head"><h2 class="section-title">精選 AI 實測與教學影片</h2></div><div class="cards-grid-3">${videos.map(renderCardHtml).join("")}</div></section>` : ""}
-    ${socials.length ? `<section><div class="section-head"><h2 class="section-title">社群熱門討論（Hacker News / Lobste.rs / DEV）</h2></div><div class="cards-grid-2">${socials.map(renderCardHtml).join("")}</div></section>` : ""}
-    ${news.length ? `<section><div class="section-head"><h2 class="section-title">全球官方與台灣 AI 新聞</h2></div><div class="cards-grid-3">${news.map(renderCardHtml).join("")}</div></section>` : ""}
-    ${tools.length ? `<section><div class="section-head"><h2 class="section-title">開源 AI 工具與每日論文</h2></div><div class="cards-grid-3">${tools.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${videos.length ? `<section id="secVideos"><div class="section-head"><h2 class="section-title">精選 AI 實測與教學影片</h2></div><div class="cards-grid-3">${videos.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${socials.length ? `<section id="secSocial"><div class="section-head"><h2 class="section-title">社群熱門討論（Hacker News / Lobste.rs / DEV）</h2></div><div class="cards-grid-2">${socials.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${news.length ? `<section id="secNews"><div class="section-head"><h2 class="section-title">全球官方與台灣 AI 新聞</h2></div><div class="cards-grid-3">${news.map(renderCardHtml).join("")}</div></section>` : ""}
+    ${tools.length ? `<section id="secTools"><div class="section-head"><h2 class="section-title">開源 AI 工具與每日論文</h2></div><div class="cards-grid-3">${tools.map(renderCardHtml).join("")}</div></section>` : ""}
   `;
 
   const ldJson = {

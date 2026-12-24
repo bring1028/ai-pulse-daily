@@ -49,6 +49,16 @@
         </div>
       </a>
 
+      <div class="mobile-header-btns">
+        <button id="mobileSearchBtn" class="btn btn-outline btn-sm" type="button" aria-label="搜尋情報" aria-expanded="false">
+          <span class="ic-slot" data-ic="search"></span>
+        </button>
+        <button id="mobileMenuOpenBtn" class="mobile-menu-trigger" type="button" aria-label="開啟重點目錄與頻道選單" aria-expanded="false">
+          <span>≡</span>
+          <span>重點目錄</span>
+        </button>
+      </div>
+
       <nav id="channelNav" class="channel-nav" aria-label="內容頻道"></nav>
 
       <div class="header-actions">
@@ -87,6 +97,25 @@
 
   <!-- 4. Main Editorial Content (Pre-rendered statically via SSG + hydrated by app.js) -->
   <main class="container main-content">
+    <!-- Interactive 3D Cover Stage (Kinetic Editorial Entry) -->
+    <section id="hero3dCover" class="cover3d-stage" aria-label="互動式 3D 封面導覽">
+      <canvas id="cover3dCanvas" class="cover3d-canvas" aria-hidden="true"></canvas>
+      <div class="cover3d-content">
+        <div class="cover3d-top-row">
+          <span class="cover3d-badge">AI PULSE DAILY · 3D INTERACTIVE EDITION</span>
+          <button id="cover3dToggleBtn" class="cover3d-collapse-btn" type="button" title="收合或展開 3D 封面">收合封面 ▴</button>
+        </div>
+        <h2 class="cover3d-heading">把全球 AI 浪潮，<span class="cover3d-accent">3 分鐘</span>變成你的職場優勢</h2>
+        <p class="cover3d-sub">移動滑鼠或輕觸拖曳右側 3D 核心互動，點擊下方捷徑一秒直達今日重點。</p>
+        <div class="cover3d-jumps">
+          <a class="cover3d-jump-btn is-primary" href="#secSpotlight" data-jump="#secSpotlight">🎯 今日必學 1 招</a>
+          <a class="cover3d-jump-btn" href="#secStudio" data-jump="#secStudio" data-studio-jump="pk">⚔️ AI 工具 PK 卡</a>
+          <a class="cover3d-jump-btn" href="#secStudio" data-jump="#secStudio" data-studio-jump="prompt">✍️ Prompt 填空器</a>
+          <a class="cover3d-jump-btn" href="#secDigest" data-jump="#secDigest">⚡ 60 秒速讀</a>
+        </div>
+      </div>
+    </section>
+
     <section id="heroSection" class="hero-grid" aria-label="今日頭條與 60 秒速讀">
       <!-- SSG_HERO_START -->
       <!-- SSG_HERO_END -->
@@ -176,6 +205,30 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Fullscreen High-Contrast Mobile / Quick-Jump Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer hidden" role="dialog" aria-modal="true" aria-label="重點目錄與頻道導覽" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="brand" style="color:#fff;">
+        <div class="brand-mark">AI</div>
+        <div>
+          <div class="brand-title">AI 脈動日報</div>
+          <div class="brand-sub" style="display:block; color:#a1a1aa;">快速跳轉重點與頻道</div>
+        </div>
+      </div>
+      <button id="mobileDrawerCloseBtn" class="mobile-drawer-close" type="button" aria-label="關閉選單">✕</button>
+    </div>
+    <div id="mobileDrawerBody" class="mobile-drawer-body"></div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Quick-Jump Rail -->
+  <nav id="mobileQuickRail" class="mobile-quick-rail" aria-label="手機版快速跳轉列">
+    <button type="button" class="quick-rail-btn" data-jump="#secDigest">⚡ 速讀</button>
+    <button type="button" class="quick-rail-btn" data-jump="#secSpotlight">🎯 必學1招</button>
+    <button type="button" class="quick-rail-btn" data-jump="#secStudio" data-studio-jump="pk">⚔️ 工具PK</button>
+    <button type="button" class="quick-rail-btn" data-jump="#secStudio" data-studio-jump="prompt">✍️ Prompt</button>
+    <button type="button" class="quick-rail-btn is-top" id="scrollTopBtn">↑ 頂部</button>
+  </nav>
 
   <script type="module" src="./app.js"></script>
 </body>

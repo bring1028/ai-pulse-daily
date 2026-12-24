@@ -1,5 +1,6 @@
 import { PORTAL_CONFIG } from "./config.js";
 import { buildEditorialCover, icon } from "./icons.js";
+import { initCover3D } from "./cover3d.js";
 import {
   AI_TOOLS_PK,
   CHANNELS,
@@ -523,7 +524,7 @@ function renderHero(items) {
     </div>
 
     <div class="hero-right">
-      <div class="digest-box">
+      <div id="secDigest" class="digest-box">
         <div class="digest-head">
           <div class="digest-title">${icon("zap", 16)} 60 秒今日速讀懶人包</div>
           <span style="font-size:0.72rem; color:#a1a1aa;">重點整理</span>
@@ -604,7 +605,7 @@ function renderDailySpotlightHtml(items) {
   const compiledPrompt = buildCustomizedPrompt(sp.copyPrompt, ui.customRole, "");
 
   return `
-    <section class="spotlight-card" aria-label="今天最該學的 1 個動作">
+    <section id="secSpotlight" class="spotlight-card" aria-label="今天最該學的 1 個動作">
       <div class="spotlight-head">
         <div>
           <span class="tag-pill tag-hot">🎯 今天最該學的 1 個動作 · 3 分鐘直接做完</span>
@@ -647,7 +648,7 @@ function renderInteractiveStudioHtml() {
   const curTpl = PROMPT_TEMPLATES.find((t) => t.id === ui.promptTplId) || PROMPT_TEMPLATES[0];
 
   return `
-    <section class="studio-card" aria-label="免登入互動工作台">
+    <section id="secStudio" class="studio-card" aria-label="免登入互動工作台">
       <div class="section-head" style="flex-wrap:wrap; gap:10px;">
         <div>
           <h2 class="section-title">${icon("zap", 20)} 免登入 AI 實戰互動箱（工具 PK 速查 ＋ Prompt 填空產生器）</h2>
@@ -743,7 +744,7 @@ function renderPortalBody(filtered) {
     container.innerHTML = `
       ${renderDailySpotlightHtml(filtered)}
       ${renderInteractiveStudioHtml()}
-      <section>
+      <section id="secTop5">
         <div class="section-head">
           <h2 class="section-title">${icon("flame", 20)} 今日熱門排行 Top 5（大家都在推）</h2>
           <button class="section-more" type="button" data-sort-popular="1">看完整熱度排行 →</button>
@@ -782,7 +783,7 @@ function renderPortalBody(filtered) {
 
       ${
         videos.length
-          ? `<section>
+          ? `<section id="secVideos">
               <div class="section-head">
                 <h2 class="section-title">${icon("video", 20)} 精選 AI 影片（站內直接看＋重點摘要）</h2>
                 <button class="section-more" type="button" data-channel-jump="video">看全部影片 →</button>
@@ -794,7 +795,7 @@ function renderPortalBody(filtered) {
 
       ${
         socials.length
-          ? `<section>
+          ? `<section id="secSocial">
               <div class="section-head">
                 <h2 class="section-title">${icon("social", 20)} 社群熱門貼文與討論（Hacker News / Lobste.rs / DEV）</h2>
                 <button class="section-more" type="button" data-channel-jump="social">看全部討論 →</button>
@@ -806,7 +807,7 @@ function renderPortalBody(filtered) {
 
       ${
         news.length
-          ? `<section>
+          ? `<section id="secNews">
               <div class="section-head">
                 <h2 class="section-title">${icon("news", 20)} 全球與台灣 AI 科技新聞</h2>
                 <button class="section-more" type="button" data-channel-jump="news">看全部新聞 →</button>
@@ -818,7 +819,7 @@ function renderPortalBody(filtered) {
 
       ${
         toolsAndPapers.length
-          ? `<section>
+          ? `<section id="secTools">
               <div class="section-head">
                 <h2 class="section-title">${icon("tool", 20)} 實用 AI 工具、開源專案與前沿論文</h2>
                 <button class="section-more" type="button" data-channel-jump="tool">看全部工具 →</button>
@@ -1381,6 +1382,152 @@ function setNewsletterStatus(msg, kind = "") {
   el.className = `newsletter-status ${kind ? `is-${kind}` : ""}`.trim();
 }
 
+// ---------- Mobile Drawer, Quick Jumps & 3D Cover Controls ----------
+function renderMobileDrawer() {
+  const body = $("#mobileDrawerBody");
+  if (!body) return;
+  const items = feedData.items || [];
+  const pendingEn = items.filter((i) => !isZhReady(i)).length;
+  const savedCount = community.bookmarks.length;
+
+  body.innerHTML = `
+    <div>
+      <div class="drawer-sec-title">01 · 一鍵直達今日重點</div>
+      <div class="drawer-jump-grid">
+        <button type="button" class="drawer-jump-card" data-jump="#secSpotlight">
+          <span>🎯 今日必學 1 招</span>
+          <small>3 分鐘直接上手實作</small>
+        </button>
+        <button type="button" class="drawer-jump-card" data-jump="#secDigest">
+          <span>⚡ 60 秒今日速讀</span>
+          <small>掌握 4 大頭條精華</small>
+        </button>
+        <button type="button" class="drawer-jump-card" data-jump="#secStudio" data-studio-jump="pk">
+          <span>⚔️ AI 工具 PK 卡</span>
+          <small>7 款工具免費與中文實測</small>
+        </button>
+        <button type="button" class="drawer-jump-card" data-jump="#secStudio" data-studio-jump="prompt">
+          <span>✍️ Prompt 填空器</span>
+          <small>職場 4 套指令一鍵產生</small>
+        </button>
+        <button type="button" class="drawer-jump-card" data-jump="#secTop5">
+          <span>🔥 熱門排行 Top 5</span>
+          <small>今日社群討論度最高</small>
+        </button>
+        <button type="button" class="drawer-jump-card" data-jump="#newsletter">
+          <span>💌 免費訂閱電子報</span>
+          <small>每週精選 5 工具寄到信箱</small>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-sec-title">02 · 切換內容頻道</div>
+      <div class="drawer-channel-list">
+        ${CHANNELS.map(
+          (c) => `<button type="button" class="drawer-channel-btn ${ui.activeChannel === c.id ? "active" : ""}" data-drawer-channel="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+        ).join("")}
+        <button type="button" class="drawer-channel-btn ${ui.activeChannel === "saved" ? "active" : ""}" data-drawer-channel="saved">我的收藏 (${savedCount})</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-sec-title">03 · 閱讀模式與快速設定</div>
+      <div class="drawer-channel-list">
+        <button type="button" id="drawerZhToggle" class="drawer-channel-btn ${ui.zhOnlyMode ? "active" : ""}">
+          ${ui.zhOnlyMode ? `全繁中導讀 ✓（隱藏 ${pendingEn} 則純英）` : `含待翻譯英文 (${pendingEn})`}
+        </button>
+        <button type="button" id="drawerCoverToggle" class="drawer-channel-btn">
+          ${$("#hero3dCover")?.classList.contains("is-collapsed") ? "展開 3D 互動封面" : "收合 3D 互動封面"}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function openMobileDrawer() {
+  renderMobileDrawer();
+  const drawer = $("#mobileDrawer");
+  if (!drawer) return;
+  drawer.classList.remove("hidden");
+  drawer.setAttribute("aria-hidden", "false");
+  $("#mobileMenuOpenBtn")?.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  $("#mobileDrawerCloseBtn")?.focus();
+}
+
+function closeMobileDrawer() {
+  const drawer = $("#mobileDrawer");
+  if (!drawer || drawer.classList.contains("hidden")) return;
+  drawer.classList.add("hidden");
+  drawer.setAttribute("aria-hidden", "true");
+  $("#mobileMenuOpenBtn")?.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
+function jumpToSection(selector, studioTab = "") {
+  closeMobileDrawer();
+  let needRender = false;
+  if (ui.activeChannel !== "all" || ui.activeUseCase !== "全部用途" || ui.searchQuery.trim() || ui.showFullFeed) {
+    ui.activeChannel = "all";
+    ui.activeUseCase = "全部用途";
+    ui.searchQuery = "";
+    ui.showFullFeed = false;
+    if ($("#searchInput")) $("#searchInput").value = "";
+    needRender = true;
+  }
+  if (studioTab && ui.studioTab !== studioTab) {
+    ui.studioTab = studioTab;
+    needRender = true;
+  }
+  if (needRender) renderAll();
+  requestAnimationFrame(() => {
+    const target = document.querySelector(selector);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+}
+
+function syncCoverCollapsedState(collapsed) {
+  const stage = $("#hero3dCover");
+  const btn = $("#cover3dToggleBtn");
+  if (!stage) return;
+  stage.classList.toggle("is-collapsed", collapsed);
+  if (btn) btn.textContent = collapsed ? "展開 3D 封面 ▾" : "收合封面 ▴";
+}
+
+function bindCoverAndMobileEvents() {
+  try {
+    const savedCollapsed = localStorage.getItem("ai_pulse_cover_collapsed_v1") === "1";
+    syncCoverCollapsedState(savedCollapsed);
+  } catch {}
+
+  $("#cover3dToggleBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const stage = $("#hero3dCover");
+    const next = !stage?.classList.contains("is-collapsed");
+    syncCoverCollapsedState(next);
+    try {
+      localStorage.setItem("ai_pulse_cover_collapsed_v1", next ? "1" : "0");
+    } catch {}
+  });
+
+  $("#mobileSearchBtn")?.addEventListener("click", () => {
+    const header = $(".site-header");
+    const open = header?.classList.toggle("is-search-open");
+    $("#mobileSearchBtn")?.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) $("#searchInput")?.focus();
+  });
+
+  $("#mobileMenuOpenBtn")?.addEventListener("click", openMobileDrawer);
+  $("#mobileDrawerCloseBtn")?.addEventListener("click", closeMobileDrawer);
+
+  $("#scrollTopBtn")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 // ---------- Event Binding ----------
 function bindEvents() {
   $("#brandHomeBtn")?.addEventListener("click", (e) => {
@@ -1625,6 +1772,43 @@ function bindEvents() {
       return;
     }
 
+    const jumpEl = e.target.closest("[data-jump]");
+    if (jumpEl) {
+      e.preventDefault();
+      jumpToSection(jumpEl.dataset.jump, jumpEl.dataset.studioJump || "");
+      return;
+    }
+
+    const drawerCh = e.target.closest("[data-drawer-channel]");
+    if (drawerCh) {
+      ui.activeChannel = drawerCh.dataset.drawerChannel;
+      ui.showFullFeed = false;
+      closeMobileDrawer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (e.target.closest("#drawerZhToggle")) {
+      ui.zhOnlyMode = !ui.zhOnlyMode;
+      renderAll();
+      renderMobileDrawer();
+      return;
+    }
+
+    if (e.target.closest("#drawerCoverToggle")) {
+      const stage = $("#hero3dCover");
+      const next = !stage?.classList.contains("is-collapsed");
+      syncCoverCollapsedState(next);
+      try {
+        localStorage.setItem("ai_pulse_cover_collapsed_v1", next ? "1" : "0");
+      } catch {}
+      renderMobileDrawer();
+      return;
+    }
+
+    if (e.target.closest("#cover3dToggleBtn")) return;
+
     const up = e.target.closest("[data-upvote]");
     if (up) {
       e.stopPropagation();
@@ -1695,7 +1879,9 @@ function bindEvents() {
   window.addEventListener("keydown", (e) => {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (e.key === "Escape") {
-      if (!$("#authOverlay")?.classList.contains("hidden")) {
+      if (!$("#mobileDrawer")?.classList.contains("hidden")) {
+        closeMobileDrawer();
+      } else if (!$("#authOverlay")?.classList.contains("hidden")) {
         closeAuthModal();
       } else {
         closeReader();
@@ -1710,6 +1896,8 @@ function bindEvents() {
 async function init() {
   hydrateIcons();
   bindEvents();
+  bindCoverAndMobileEvents();
+  initCover3D($("#cover3dCanvas"), $("#hero3dCover"));
   startCountdown();
   renderHeader();
 
