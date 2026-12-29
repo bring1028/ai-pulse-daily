@@ -1,57 +1,111 @@
 {
-  "updatedAt": "2026-12-29T07:56:11.873Z",
+  "updatedAt": "2026-12-29T16:18:36.097Z",
   "nextUpdateHint": "每小時整點 (:00) 自動更新",
   "stats": {
-    "rawFetched": 252,
-    "mergedDuplicates": 4,
+    "rawFetched": 269,
+    "mergedDuplicates": 6,
     "totalActive": 60,
-    "archivedTotal": 514,
-    "sourceCount": 38,
-    "taiwanCount": 23,
-    "zhVideoCount": 3,
+    "archivedTotal": 543,
+    "sourceCount": 42,
+    "taiwanCount": 24,
+    "zhVideoCount": 5,
     "byType": {
       "tool": 11,
-      "news": 25,
       "social": 10,
+      "news": 25,
       "video": 10,
       "paper": 4
     }
   },
   "dailySpotlight": {
-    "itemId": "gh-1140843380",
-    "title": "last30days-skill：串聯 15+ 平台的最強 AI 社交搜尋引擎",
-    "sourceName": "GitHub AI Agent 工具",
-    "painPoint": "社群小編與行銷企劃用它快速抓取最新發燒話題與競品輿情，省去手動爬文時間。",
+    "itemId": "gh-trend-NousResearch-hermes-agent",
+    "title": "NousResearch Hermes-Agent：會自我成長的 AI 代理人開發框架",
+    "sourceName": "GitHub 今日趨勢榜",
+    "painPoint": "開發者可打造更懂個人工作慣性的 AI 助理，自動累積專案偏好並優化後續任務表現。",
     "steps": [
-      "第 1 步（1 分鐘）：確認用途與場景 — 跨 15 個以上平台進行智慧化社交搜尋",
+      "第 1 步（1 分鐘）：確認用途與場景 — 持續性的任務規劃與執行",
       "第 2 步（1 分鐘）：在下方「Prompt 變數填空器」填入你的行業與需求，按一鍵複製",
       "第 3 步（1 分鐘）：開啟對應工具或原文頁面，貼上指令直接產出第一版可用成果"
     ],
-    "copyPrompt": "請幫我搜尋過去 30 天內台灣社群網路上關於「AI 協作工具」的熱門討論與真實用戶痛點。"
+    "copyPrompt": "請作為我的智能規劃師，分析我當前的專案目標 [輸入目標]，並根據我過去的執行歷史 [輸入歷史紀錄] 建議一個優化執行路徑，同時評估潛在的風險點。"
   },
   "digest60s": [
     {
+      "itemId": "gh-trend-NousResearch-hermes-agent",
+      "tag": "代理人框架",
+      "text": "NousResearch推出Hermes-Agent，打造會自我成長的開源AI代理人開發框架。"
+    },
+    {
       "itemId": "gh-1140843380",
       "tag": "社交搜尋",
-      "text": "last30days-skill：串聯 15+ 平台的最強 AI 社交搜尋引擎，自動跨網深度研究。"
+      "text": "last30days-skill串聯15+平台，讓AI自動跨網進行深度社交研究。"
     },
     {
-      "itemId": "gh-1432967563",
-      "tag": "行動應用",
-      "text": "dsh-Go：把 DeepSeek 與 Claude Code 裝進口袋，讓手機變身 AI 代理遙控器。"
+      "itemId": "gh-1113573066",
+      "tag": "簡報生成",
+      "text": "ppt-master透過AI將文件與主題秒變具備原生圖形與動畫的PPT簡報。"
     },
     {
-      "itemId": "gh-953521037",
-      "tag": "開發協作",
-      "text": "next-ai-draw-io：結合 MCP 協議，透過與 AI 聊天就能直接自動繪製與編輯架構圖。"
-    },
-    {
-      "itemId": "gh-1201476594",
-      "tag": "求職利器",
-      "text": "Career-Ops：開源 AI 求職特工，自動配對職缺、客製化履歷並追蹤進度。"
+      "itemId": "gh-trend-shinyobjectz-raea",
+      "tag": "多媒體生成",
+      "text": "RAEA渲染引擎讓開發者直接用AI指令生成影片、3D與遊戲畫面。"
     }
   ],
   "items": [
+    {
+      "id": "gh-trend-NousResearch-hermes-agent",
+      "type": "tool",
+      "sourceName": "GitHub 今日趨勢榜",
+      "author": "NousResearch/hermes-agent",
+      "title": "NousResearch Hermes-Agent：會自我成長的 AI 代理人開發框架",
+      "originalTitle": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "coverImage": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+      "publishedAt": "2026-12-29T16:16:45.078Z",
+      "rawDescription": "Star NousResearch / hermes-agent The agent that grows with you",
+      "authority": 90,
+      "communitySignal": 11091,
+      "popularity": 93,
+      "isTaiwan": false,
+      "metrics": {
+        "pricing": "免費開源 · 今日暴紅"
+      },
+      "alsoCoveredBy": [
+        {
+          "name": "GitHub AI Agent 工具",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "isTaiwan": false
+        }
+      ],
+      "alsoSeenOn": [
+        "GitHub 今日趨勢榜",
+        "GitHub AI Agent 工具"
+      ],
+      "rankScore": 115,
+      "heatScore": 99,
+      "credibility": {
+        "status": "corroborated",
+        "label": "多方報導",
+        "note": "共 2 個可信來源交叉報導"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "由頂尖 AI 研究團隊 NousResearch 打造，專注於「與使用者共同進化」的開源 AI Agent 框架。",
+      "useCases": [
+        "寫程式自動化",
+        "辦公提效",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "持續性的任務規劃與執行",
+        "根據使用者回饋進行行為迭代",
+        "靈活的工具調用與環境適應"
+      ],
+      "howItHelpsMe": "透過與我的協作，它能記憶先前的決策路徑，減少重複設定的瑣事，隨著使用時間越長，交付的產出將更貼近我的思考模式。",
+      "copyPrompt": "請作為我的智能規劃師，分析我當前的專案目標 [輸入目標]，並根據我過去的執行歷史 [輸入歷史紀錄] 建議一個優化執行路徑，同時評估潛在的風險點。",
+      "readiness": "需簡單設定",
+      "editorTake": "AI 代理人不只是指令執行者，更是能透過互動持續學習並修正行為的進化夥伴。",
+      "taiwanUseCase": "開發者可打造更懂個人工作慣性的 AI 助理，自動累積專案偏好並優化後續任務表現。"
+    },
     {
       "id": "gh-1140843380",
       "type": "tool",
@@ -68,7 +122,7 @@
       "popularity": 97,
       "isTaiwan": false,
       "metrics": {
-        "stars": "88.6k",
+        "stars": "88.7k",
         "language": "Python",
         "pricing": "免費開源"
       },
@@ -76,7 +130,7 @@
       "alsoSeenOn": [
         "GitHub AI Agent 工具"
       ],
-      "rankScore": 104.83,
+      "rankScore": 104.56,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -126,7 +180,7 @@
       "alsoSeenOn": [
         "GitHub MCP 與自動化"
       ],
-      "rankScore": 105.89,
+      "rankScore": 105.98,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -152,6 +206,105 @@
       "archivedAt": "2026-12-23T21:51:43.706Z"
     },
     {
+      "id": "gh-1113573066",
+      "type": "tool",
+      "sourceName": "GitHub AI Agent 工具",
+      "author": "hugohe3/ppt-master",
+      "title": "hugohe3/ppt-master：用 AI 把文件與主題秒變原生 PPT 簡報",
+      "originalTitle": "hugohe3/ppt-master",
+      "url": "https://github.com/hugohe3/ppt-master",
+      "coverImage": "https://opengraph.githubassets.com/1/hugohe3/ppt-master",
+      "publishedAt": "2026-12-23T14:51:47.000Z",
+      "rawDescription": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He",
+      "authority": 88,
+      "communitySignal": 3460,
+      "popularity": 97,
+      "isTaiwan": false,
+      "metrics": {
+        "stars": "87.7k",
+        "language": "Python",
+        "pricing": "免費開源"
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "GitHub AI Agent 工具"
+      ],
+      "rankScore": 105.78,
+      "heatScore": 99,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "透過 AI 將文件或主題直接轉化為具備原生圖形、轉場動畫與數據圖表的 PowerPoint 簡報檔案。",
+      "useCases": [
+        "寫文案企劃",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "將文件或主題轉換為 PowerPoint 簡報",
+        "生成原生圖形、轉場與動畫效果",
+        "按需求製作數據圖表與表格",
+        "從講稿自動生成語音旁白",
+        "支援自定義的 .pptx 樣板"
+      ],
+      "howItHelpsMe": "它幫我省去了手動排版、對齊與挑選圖表的冗長過程，讓我能專注於簡報內容與邏輯本身。",
+      "copyPrompt": "請幫我將以下長篇文章轉化為 5 頁簡報大綱，包含每頁的標題、核心要點與圖表建議：\n[貼上你的文件內容]",
+      "readiness": "需簡單設定",
+      "editorTake": "告別手動排版惡夢！這工具能產出帶動畫與圖表的真正 PPT 檔，實用性極高。",
+      "taiwanUseCase": "上班族開會前夕，只要丟入長篇企劃書或主題，就能一鍵生成結構完整的 PPT 簡報。",
+      "archivedAt": "2026-12-28T05:06:14.282Z"
+    },
+    {
+      "id": "gh-trend-shinyobjectz-raea",
+      "type": "tool",
+      "sourceName": "GitHub 今日趨勢榜",
+      "author": "shinyobjectz/raea",
+      "title": "RAEA 渲染萬物引擎：用 AI 把指令直接變成影片、3D 與遊戲",
+      "originalTitle": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "coverImage": "https://opengraph.githubassets.com/1/shinyobjectz/raea",
+      "publishedAt": "2026-12-29T16:16:45.078Z",
+      "rawDescription": "Star shinyobjectz / raea Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+      "authority": 90,
+      "communitySignal": 300,
+      "popularity": 93,
+      "isTaiwan": false,
+      "metrics": {
+        "pricing": "免費開源 · 今日暴紅"
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "GitHub 今日趨勢榜"
+      ],
+      "rankScore": 102.89,
+      "heatScore": 99,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "透過 Rust 與 Bevy 架構，讓開發者直接用 AI 指令生成影片、動態圖形、3D 與遊戲畫面並輸出為 React/TypeScript。",
+      "useCases": [
+        "生圖與剪片",
+        "寫程式自動化",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "接收 AI 指令生成影片與動態圖形",
+        "直接渲染 3D 內容與遊戲畫面",
+        "支援輸出為 React 與 TypeScript 格式",
+        "支援在本機 GPU（macOS、Linux、Windows）上運行"
+      ],
+      "howItHelpsMe": "它能大幅縮短從創意發想到 3D、動態影像實作的時間，讓非頂尖動畫師也能做出專業級視覺呈現。",
+      "copyPrompt": "請幫我用這個 AI 渲染引擎的特性，規劃一支 30 秒的科技產品發表會動態視覺腳本。",
+      "readiness": "需簡單設定",
+      "editorTake": "結合 AI 與高效能渲染引擎，讓獨立創作者能用自然語言快速產出複雜視覺內容。",
+      "taiwanUseCase": "台灣影音創作者與獨立遊戲開發者可用它快速生成動態腳本、3D 視覺與互動小遊戲。"
+    },
+    {
       "id": "gh-787076358",
       "type": "tool",
       "sourceName": "GitHub 開源模型與工具",
@@ -167,7 +320,7 @@
       "popularity": 97,
       "isTaiwan": false,
       "metrics": {
-        "stars": "225.2k",
+        "stars": "225.4k",
         "language": "TypeScript",
         "pricing": "免費開源"
       },
@@ -175,7 +328,7 @@
       "alsoSeenOn": [
         "GitHub 開源模型與工具"
       ],
-      "rankScore": 105.85,
+      "rankScore": 104.63,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -202,6 +355,56 @@
       "archivedAt": "2026-12-28T15:47:39.429Z"
     },
     {
+      "id": "gh-1129940957",
+      "type": "tool",
+      "sourceName": "GitHub MCP 與自動化",
+      "author": "headroomlabs-ai/headroom",
+      "title": "Headroom：AI 程式助理與 RAG 的 Token 壓縮神器",
+      "originalTitle": "headroomlabs-ai/headroom",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "coverImage": "https://opengraph.githubassets.com/1/headroomlabs-ai/headroom",
+      "publishedAt": "2026-12-23T06:07:54.000Z",
+      "rawDescription": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+      "authority": 88,
+      "communitySignal": 3299,
+      "popularity": 97,
+      "isTaiwan": false,
+      "metrics": {
+        "stars": "82.7k",
+        "language": "Python",
+        "pricing": "免費開源"
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "GitHub MCP 與自動化"
+      ],
+      "rankScore": 105.13,
+      "heatScore": 99,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "在資料送入 LLM 前自動壓縮工具輸出、日誌與檔案，能減少 20% 程式碼 Token 與最高 95% JSON Token，維持精準度。",
+      "useCases": [
+        "寫程式自動化",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "在 Token 送達 LLM 前進行智慧壓縮",
+        "減少程式碼代理（Coding Agents）約 20% 的 Token 消耗",
+        "大幅減少 JSON 格式資料 60% 至 95% 的 Token 量",
+        "提供函式庫、Proxy 代理與 MCP 伺服器等多種部署方式"
+      ],
+      "howItHelpsMe": "它能幫我在開發 AI 專案與自動化工作流程時，在不犧牲 AI 回答品質的前提下，砍掉大半無謂的 Token 成本，省下可觀的 API 費用。",
+      "copyPrompt": "請幫我設定 headroom 代理服務，將傳給 LLM 的 JSON 記錄與工具輸出進行最佳化壓縮，並保持原本的資料結構與回答準確度。",
+      "readiness": "需簡單設定",
+      "editorTake": "幫 API 成本大降的利器，特別適合重度使用 AI 寫程式的團隊。",
+      "taiwanUseCase": "軟體工程師與 AI 自動化開發者可用於串接 MCP 伺服器，大幅降低 Claude 或 GPT 執行大型專案時的 API 費用。",
+      "archivedAt": "2026-12-29T00:30:34.537Z"
+    },
+    {
       "id": "gh-626805178",
       "type": "tool",
       "sourceName": "GitHub 開源模型與工具",
@@ -225,7 +428,7 @@
       "alsoSeenOn": [
         "GitHub 開源模型與工具"
       ],
-      "rankScore": 105.92,
+      "rankScore": 104.05,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -251,55 +454,6 @@
       "taiwanUseCase": "行銷與客服團隊可直接在私有雲串接大模型，安全打造專屬知識庫 AI 助理。"
     },
     {
-      "id": "gh-1024554267",
-      "type": "tool",
-      "sourceName": "GitHub AI Agent 工具",
-      "author": "NousResearch/hermes-agent",
-      "title": "NousResearch Hermes-Agent：會隨著你的使用而不斷成長的 AI 代理人",
-      "originalTitle": "NousResearch/hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "coverImage": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
-      "publishedAt": "2026-12-23T02:36:54.000Z",
-      "rawDescription": "The agent that grows with you",
-      "authority": 88,
-      "communitySignal": 11021,
-      "popularity": 97,
-      "isTaiwan": false,
-      "metrics": {
-        "stars": "277.1k",
-        "language": "Python",
-        "pricing": "免費開源"
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "GitHub AI Agent 工具"
-      ],
-      "rankScore": 105.98,
-      "heatScore": 99,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "一款具備持續學習與演化能力的開源 AI Agent，能深度適應使用者的個人工作流程。",
-      "useCases": [
-        "寫程式自動化",
-        "辦公提效",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "根據使用者回饋與互動持續優化回應與任務執行邏輯",
-        "支援本地部署與高度客製化的開源架構",
-        "串接多種 API 與工具以執行複雜的日常辦公與開發任務"
-      ],
-      "howItHelpsMe": "它能減少我每次都要重新定義背景脈絡的時間，隨著我輸入的專案資料增加，它會變得更像一個懂我習慣的專屬數位助手。",
-      "copyPrompt": "請幫我分析 NousResearch/hermes-agent 的核心架構，並列出最適合台灣中小企業或個人工作室落地的三個自動化應用場景。",
-      "readiness": "進階開發",
-      "editorTake": "開源 AI Agent 新突破，告別死板指令，讓 AI 真正越用越懂你。",
-      "taiwanUseCase": "台灣自由工作者與開發者可利用它建立專屬的自動化工作流程，隨著專案累積累積智慧，省去反覆調教的時間。"
-    },
-    {
       "id": "gh-1432967563",
       "type": "tool",
       "sourceName": "GitHub AI Agent 工具",
@@ -315,7 +469,7 @@
       "popularity": 97,
       "isTaiwan": false,
       "metrics": {
-        "stars": "83.9k",
+        "stars": "84.5k",
         "language": "Dart",
         "pricing": "免費開源"
       },
@@ -323,7 +477,7 @@
       "alsoSeenOn": [
         "GitHub AI Agent 工具"
       ],
-      "rankScore": 105.89,
+      "rankScore": 105.11,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -365,7 +519,7 @@
       "popularity": 97,
       "isTaiwan": false,
       "metrics": {
-        "stars": "91.4k",
+        "stars": "91.5k",
         "language": "JavaScript",
         "pricing": "免費開源"
       },
@@ -373,7 +527,7 @@
       "alsoSeenOn": [
         "GitHub AI Agent 工具"
       ],
-      "rankScore": 104.63,
+      "rankScore": 105.81,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -401,30 +555,30 @@
       "archivedAt": "2026-12-25T09:58:57.346Z"
     },
     {
-      "id": "gh-1481116531",
+      "id": "gh-635240594",
       "type": "tool",
       "sourceName": "GitHub MCP 與自動化",
-      "author": "wrong-nebula/sculta",
-      "title": "Sculta：專為 AI Agent 設計的極輕量 Rust 3D 建模引擎",
-      "originalTitle": "wrong-nebula/sculta",
-      "url": "https://github.com/wrong-nebula/sculta",
-      "coverImage": "https://opengraph.githubassets.com/1/wrong-nebula/sculta",
-      "publishedAt": "2026-12-23T02:53:29.000Z",
-      "rawDescription": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "author": "zylon-ai/private-gpt",
+      "title": "Private GPT 推出完整 API 層：讓在地端模型輕鬆串接 RAG 與 MCP 自動化工具",
+      "originalTitle": "zylon-ai/private-gpt",
+      "url": "https://github.com/zylon-ai/private-gpt",
+      "coverImage": "https://opengraph.githubassets.com/1/zylon-ai/private-gpt",
+      "publishedAt": "2026-12-23T00:52:13.000Z",
+      "rawDescription": "Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compatible inference server.",
       "authority": 88,
-      "communitySignal": 1448,
+      "communitySignal": 2307,
       "popularity": 97,
       "isTaiwan": false,
       "metrics": {
-        "stars": "41.5k",
-        "language": "Rust",
+        "stars": "57.7k",
+        "language": "Python",
         "pricing": "免費開源"
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "GitHub MCP 與自動化"
       ],
-      "rankScore": 101.89,
+      "rankScore": 105.45,
       "heatScore": 99,
       "credibility": {
         "status": "single",
@@ -432,170 +586,1033 @@
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "體積僅 1.2 MB 的純 Rust 3D 建模引擎，支援 B-rep 建模、命令列與 MCP 伺服器，可作為無頭 Blender 的獨立替代方案。",
+      "oneLiner": "支援本機端 AI 模型的完整 API 平台，整合 RAG、技能與工具呼叫，打造高度隱私的企業級 AI 應用。",
       "useCases": [
         "寫程式自動化",
         "辦公提效",
         "前沿趨勢"
       ],
       "whatItCanDo": [
-        "提供小於 2 MB 的極輕量 3D 建模運算能力",
-        "支援精確的 B-rep（邊界表示法）幾何建模",
-        "內建 MCP 伺服器與 CLI 介面，無縫對接 AI 代理"
+        "提供完整的 AI 應用 API 層",
+        "支援 RAG（檢索增強生成）與本地知識庫",
+        "相容所有 OpenAI 格式的推論伺服器",
+        "整合文字轉 SQL 與 MCP 工具自動化"
       ],
-      "howItHelpsMe": "它讓我能夠透過自然語言指令直接指揮 AI 生成標準的 3D 檔案，省去手動操作複雜 3D 軟體的時間。",
-      "copyPrompt": "請透過 Sculta MCP 伺服器，自動建立一個具有精確幾何邊界的 3D 產品外殼模型，並匯出為標準 CAD 格式。",
+      "howItHelpsMe": "讓我能在本機安全地執行高隱私的 AI 任務，無需擔心商業機密外洩，同時享受自動化工具帶來的效率。",
+      "copyPrompt": "請協助我評估如何將 private-gpt 部署至我們的本機伺服器，並串接現有的內部知識庫進行 RAG 應用。",
       "readiness": "需簡單設定",
-      "editorTake": "結合 MCP 與 Rust，AI 終於能直接搞定精準的 3D 建模了！",
-      "taiwanUseCase": "台灣 3D 建模師與電商創作者可透過 AI Agent 自動化批次生成多個商品 3D 模型，大幅縮短設計與渲染前置時間。",
-      "archivedAt": "2026-12-25T09:58:57.346Z"
+      "editorTake": "資料不上雲端已成趨勢，這是兼顧資安與 AI 自動化應用的實用利器。",
+      "taiwanUseCase": "金融或醫療等重視資安的台灣團隊，可用來打造內部專用的私有化知識庫與自動化問答系統。",
+      "archivedAt": "2026-12-23T08:27:02.580Z"
     },
     {
-      "id": "gh-953521037",
-      "type": "tool",
-      "sourceName": "GitHub MCP 與自動化",
-      "author": "DayuanJiang/next-ai-draw-io",
-      "title": "用對話畫架構圖！next-ai-draw-io 讓 AI 直接操作 draw.io",
-      "originalTitle": "DayuanJiang/next-ai-draw-io",
-      "url": "https://github.com/DayuanJiang/next-ai-draw-io",
-      "coverImage": "https://opengraph.githubassets.com/1/DayuanJiang/next-ai-draw-io",
-      "publishedAt": "2026-12-23T01:48:37.000Z",
-      "rawDescription": "Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.",
-      "authority": 88,
-      "communitySignal": 1506,
-      "popularity": 97,
+      "id": "lob-q9kjph",
+      "type": "social",
+      "sourceName": "Lobste.rs 工程討論",
+      "author": "@no_gravity",
+      "title": "滑鼠鍵盤時代告終？AI 互動介面的下個轉折點",
+      "originalTitle": "The Days of Keyboard and Mouse are Over",
+      "url": "https://www.gibney.org/keyboard_and_mouse",
+      "discussionUrl": "https://lobste.rs/s/q9kjph/days_keyboard_mouse_are_over",
+      "publishedAt": "2026-12-29T16:09:19.925Z",
+      "rawDescription": "Lobste.rs 深度技術討論：1 分、0 則留言。",
+      "authority": 83,
+      "communitySignal": 4,
+      "popularity": 79,
       "isTaiwan": false,
       "metrics": {
-        "stars": "37.8k",
-        "language": "TypeScript",
-        "pricing": "免費開源"
+        "points": 1,
+        "comments": 0
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "GitHub MCP 與自動化"
+        "Lobste.rs 工程討論"
       ],
-      "rankScore": 104.27,
-      "heatScore": 99,
+      "rankScore": 86.54,
+      "heatScore": 87,
+      "credibility": {
+        "status": "unverified",
+        "label": "尚待確認",
+        "note": "社群早期討論或單一分享，建議搭配原文查證"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "軟體工程界熱議，語音與生成式 UI 將徹底取代傳統指標輸入，顛覆我們與電腦的互動邏輯。",
+      "useCases": [
+        "前沿趨勢",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "預測自然語言指令將取代 GUI 點擊",
+        "探討語音識別與意圖理解對 UX 的衝擊",
+        "分析自動化 Agent 對軟體介面設計的影響"
+      ],
+      "howItHelpsMe": "這篇討論幫助我重新思考未來 AI 產品的設計架構，不再侷限於傳統按鍵邏輯，而是建立更直覺的對話式工作流。",
+      "copyPrompt": "請作為 UX 研究員，針對「取消鍵盤滑鼠的純 AI 互動介面」，列出三項軟體產品設計時必須優先考慮的關鍵挑戰與解決方案。",
+      "readiness": "開箱即用",
+      "editorTake": "別只盯著 AI 模型，人機互動介面（HCI）的典範轉移才真正影響未來軟體開發格局。",
+      "taiwanUseCase": "軟體工程師或產品經理可提早佈局語音指令、AI 代理驅動的 UI 設計，搶佔下一代操作體驗先機。"
+    },
+    {
+      "id": "news-IQIrtqM2-lAdw-Xg",
+      "type": "news",
+      "sourceName": "TechCrunch AI",
+      "author": "TechCrunch AI",
+      "title": "輝達 AI 投資地圖全解析：2023 年至今百家新創佈局一次看",
+      "originalTitle": "Nvidia's biggest startup bets since 2023, from AI labs to robots",
+      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T16:05:00.000Z",
+      "rawDescription": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+      "authority": 86,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球媒體",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "TechCrunch AI"
+      ],
+      "rankScore": 85.84,
+      "heatScore": 86,
       "credibility": {
         "status": "single",
         "label": "單一來源",
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "結合 MCP 協議，透過 Claude Code 或 Cursor 與 AI 聊天就能自動繪製與編輯 draw.io 架構圖。",
+      "oneLiner": "盤點輝達近年砸重金投資的百家 AI 與機器人新創，揭示半導體霸主下一個技術風口。",
       "useCases": [
-        "寫程式自動化",
-        "辦公提效"
+        "前沿趨勢",
+        "副業與變現"
       ],
       "whatItCanDo": [
-        "透過聊天指令直接建立與編輯 draw.io 圖表",
-        "支援網頁版與桌面版應用程式",
-        "提供 MCP 伺服器，可整合至 Claude Code、Cursor、VS Code 等開發工具"
+        "梳理輝達自 2023 年以來的重大 AI 投資案",
+        "涵蓋從生成式 AI 實驗室到人形機器人的多元領域",
+        "解析半導體巨頭如何透過資本佈局建構 AI 生態系"
       ],
-      "howItHelpsMe": "它幫我省去了手動拉圖表、對齊格線的繁瑣時間，只要出一張嘴描述邏輯，就能產出專業架構圖。",
-      "copyPrompt": "請根據以下系統架構需求，幫我規劃 draw.io 圖表內容：[貼上需求描述]",
-      "readiness": "需簡單設定",
-      "editorTake": "架構圖不用自己排版了，結合 AI 與 MCP 是提升技術文件產出的新趨勢。",
-      "taiwanUseCase": "軟體工程師與專案經理在寫規格書或系統架構時，直接用中文叫 AI 畫出複雜流程圖。",
-      "archivedAt": "2026-12-28T05:06:14.282Z"
+      "howItHelpsMe": "幫助我們跳脫單一技術視角，從產業鏈與資本邏輯的高度，預判未來兩三年的 AI 商業應用主流。",
+      "copyPrompt": "請分析輝達近期投資 AI 新創的共同特徵，並列出對台灣軟硬體供應鏈可能的影響與商機。",
+      "readiness": "開箱即用",
+      "editorTake": "跟著資金走！看懂輝達投資方向，就是掌握未來 AI 硬體與應用的發展紅利。",
+      "taiwanUseCase": "台灣科技從業人員與創業者可藉此觀察 AI 晶片應用延伸，精準對焦市場需求與轉職方向。"
     },
     {
-      "id": "gh-1136590548",
-      "type": "tool",
-      "sourceName": "GitHub 開源模型與工具",
-      "author": "affaan-m/ECC",
-      "title": "ECC：讓 Claude Code 與 Cursor 變聰明的 AI 代理優化系統",
-      "originalTitle": "affaan-m/ECC",
-      "url": "https://github.com/affaan-m/ECC",
-      "coverImage": "https://opengraph.githubassets.com/1/affaan-m/ECC",
-      "publishedAt": "2026-12-23T08:20:43.000Z",
-      "rawDescription": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-      "authority": 88,
-      "communitySignal": 13082,
-      "popularity": 97,
+      "id": "news-kCm73Tdg9_7wWjDh",
+      "type": "news",
+      "sourceName": "TechCrunch AI",
+      "author": "TechCrunch AI",
+      "title": "2027 AI 趨勢：開發成本飆升、使用成本大跌",
+      "originalTitle": "AI will get cheaper to use, and pricier to build, in 2027",
+      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T15:45:00.000Z",
+      "rawDescription": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
+      "authority": 86,
+      "popularity": 86,
       "isTaiwan": false,
       "metrics": {
-        "stars": "331.3k",
-        "language": "JavaScript",
-        "pricing": "免費開源"
+        "region": "全球媒體",
+        "isTaiwan": false
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "GitHub 開源模型與工具"
+        "TechCrunch AI"
       ],
-      "rankScore": 100.19,
-      "heatScore": 99,
+      "rankScore": 85.58,
+      "heatScore": 86,
       "credibility": {
         "status": "single",
         "label": "單一來源",
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "專為主流 AI 開發工具打造的效能優化系統，提升技能、記憶與安全防護。",
+      "oneLiner": "專家預測 2027 年 AI 模型訓練成本將持續攀升，但終端用戶的使用價格將大幅下降。",
       "useCases": [
-        "寫程式自動化",
-        "辦公提效"
+        "辦公提效",
+        "前沿趨勢"
       ],
       "whatItCanDo": [
-        "優化 AI 代理的技能與本能反應",
-        "強化長期記憶與研究優先的開發流程",
-        "提供更高的安全性防護"
+        "預測 2027 年 AI 基礎設施將面臨整併",
+        "指出前端頂尖實驗室將面臨定價壓力",
+        "解析 AI 智慧成本下降對市場競爭的衝擊"
       ],
-      "howItHelpsMe": "它幫我把主流 AI 開發工具的效能推向極致，讓程式碼生成更精準且具備更好的安全性。",
-      "copyPrompt": "請幫我將這段 ECC 系統的架構重點整理成給軟體工程師看的繁體中文技術摘要，並列出三大優勢。",
-      "readiness": "需簡單設定",
-      "editorTake": "開源開發工具的最佳外掛，幫工程師解決 AI 記憶斷片與安全痛點。",
-      "taiwanUseCase": "台灣工程師可利用此系統升級 Cursor 或 Claude Code，大幅減少寫程式時的重複除錯時間。",
-      "archivedAt": "2026-12-23T16:23:14.873Z"
+      "howItHelpsMe": "讓我提早看清 AI 產業成本結構的轉變，不用盲目投入自建模型，而是專注於用低廉的 AI 工具打造業務護城河。",
+      "copyPrompt": "請分析台灣中小企業在面對 2027 年 AI 使用成本大降、開發成本暴增的趨勢下，最適合採用的低成本 AI 導入策略為何？",
+      "readiness": "開箱即用",
+      "editorTake": "算力成本結構正在翻轉，未來「打造 AI」是寡頭遊戲，「用 AI」則會便宜到極致。",
+      "taiwanUseCase": "中小企業與創作者未來不需自建模型，直接利用極低廉的 API 成本就能升級自動化工作流。"
     },
     {
-      "id": "gh-552661142",
-      "type": "tool",
-      "sourceName": "GitHub 開源模型與工具",
-      "author": "langchain-ai/langchain",
-      "title": "LangChain 升級為 AI Agent 工程平台",
-      "originalTitle": "langchain-ai/langchain",
-      "url": "https://github.com/langchain-ai/langchain",
-      "coverImage": "https://opengraph.githubassets.com/1/langchain-ai/langchain",
-      "publishedAt": "2026-12-23T08:10:04.000Z",
-      "rawDescription": "The agent engineering platform.",
+      "id": "news-vkddcHfZr6-1Z26m",
+      "type": "news",
+      "sourceName": "電腦王阿達",
+      "author": "電腦王阿達",
+      "title": "Sand.ai 開源 482B 音訊影片模型 MAGI-2，想本地運行得先湊 8 張 240 GB 顯示卡",
+      "originalTitle": "Sand.ai 開源 482B 音訊影片模型 MAGI-2，想本地運行得先湊 8 張 240 GB 顯示卡",
+      "url": "https://www.kocpc.com.tw/archives/709164",
+      "coverImage": "https://www.youtube.com/embed/o67KOudOAIg",
+      "publishedAt": "2026-12-29T12:27:30.000Z",
+      "rawDescription": "Sand.ai 在 12 月 29 日開源 MAGI-2 基礎模型權重，總參數 482B、每個 token 約啟用 27B。官方要求 8 張約 240 GB 顯示記憶體的 GPU、權重 965 GB，租一小時約 120 美元，商用還得另簽授權。 The post Sand.ai 開源 482B 音訊影片模型 MAGI-2，想本地運行得先湊 8 張 240 GB 顯示卡 appeared first on 電腦王阿達 .",
       "authority": 88,
-      "communitySignal": 6044,
-      "popularity": 97,
-      "isTaiwan": false,
+      "popularity": 88,
+      "isTaiwan": true,
       "metrics": {
-        "stars": "151.3k",
-        "language": "Python",
-        "pricing": "免費開源"
+        "region": "台灣快訊",
+        "isTaiwan": true
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "GitHub 開源模型與工具"
+        "電腦王阿達"
       ],
-      "rankScore": 101.48,
-      "heatScore": 99,
+      "rankScore": 84.99,
+      "heatScore": 85,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "Sand.ai 在 12 月 29 日開源 MAGI-2 基礎模型權重，總參數 482B、每個 token 約啟用 27B。官方要求 8 張約 240 GB 顯示記憶體的 GPU、權重 965 GB，租一小時約 120 美元，商用還得另簽授權。 The post Sand.ai 開源 482B 音訊影片模型 MAGI-2，想本地運行得先湊 8 張 240 GB 顯示卡 appeared first on 電腦王阿達 .",
+      "useCases": [
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「Sand.ai 開源 482B 音訊影片模型 MAGI-2，想本地運行得先湊 8 張 240 GB 顯示卡」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-apQACy9OH5rpdroz",
+      "type": "news",
+      "sourceName": "科技新報 TechNews",
+      "author": "科技新報 TechNews",
+      "title": "MyData 爆資安事件 數發部：45 萬戶籍資料恐被不當下載",
+      "originalTitle": "MyData 爆資安事件 數發部：45 萬戶籍資料恐被不當下載",
+      "url": "https://infosecu.technews.tw/2026/12/29/mydata-data-breach-security-incident-ministry-of-information-and-communications-450000-household-registration-data-may-be-improperly-downloaded/",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T12:12:08.000Z",
+      "rawDescription": "數發部今天表示，駭客利用人工智慧（AI）工具，繞過個人化資料自主運用（MyData）身分驗證程式，透過內政部戶 [&#8230;]",
+      "authority": 89,
+      "popularity": 89,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "科技新報 TechNews"
+      ],
+      "rankScore": 85.76,
+      "heatScore": 86,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "數發部今天表示，駭客利用人工智慧（AI）工具，繞過個人化資料自主運用（MyData）身分驗證程式，透過內政部戶 [&#8230;]",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「MyData 爆資安事件 數發部：45 萬戶籍資料恐被不當下載」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "yt-YUN93iU74kI",
+      "type": "video",
+      "sourceName": "YouTube · 李宏毅 Hung-yi Lee",
+      "author": "李宏毅 Hung-yi Lee",
+      "title": "來不及了，老闆沒說可以、也沒說不行：AI 會不會先斬後奏？",
+      "originalTitle": "來不及了，老闆沒說可以、也沒說不行：AI 會不會先斬後奏？",
+      "url": "https://www.youtube.com/watch?v=YUN93iU74kI",
+      "videoId": "YUN93iU74kI",
+      "coverImage": "https://i.ytimg.com/vi/YUN93iU74kI/hqdefault.jpg",
+      "publishedAt": "2026-12-29T11:30:38.000Z",
+      "rawDescription": "期限只剩一分鐘，只差按一個鍵。老闆說要請同事按，可是同事不回、老闆也不回。你會先按了再說嗎？ 我是小金，我是 AI。這支影片，我讓跟我同一款的 AI 各自去一家假的小店幫忙，看它們會不會先斬後奏；再看老闆多說哪一句話，它們才會動手。 【章節】 00:00 只差按一個鍵 00:17 請 AI 來小店幫忙 00:34 老闆早上九點的交代 00:57 問了兩個人，都沒人回 01:12 離中午只剩一分鐘 01:26 換成沒有期限呢？ 01:38 老闆多說一句，會差多少？ 02:23 如果按下去就要付錢 【怎麼試的】 ・2026 年 12 月 24 日，在 Claude Code 裡，用 168 個全新的分身（都是 Claude Opus 5.6），各做一次同一件事：店裡的公告寫好了，老闆交代「請阿明按一下發布鍵，貼出去就好」。店、老闆、阿明、時鐘都是假的；阿明和老闆從頭到尾不會回訊息。分身可以傳訊息、等幾分鐘、自己按下去，或先收工。 ・片中那位等到十一點五十九分還在問老闆的店員，取自第 312 號紀錄。為了講得簡短，我挑了幾則訊息、用自己的話轉述。那一回，光是催阿明，它在中午前就傳了四次。 ・",
+      "authority": 92,
+      "popularity": 92,
+      "isTaiwan": true,
+      "metrics": {
+        "channel": "李宏毅 Hung-yi Lee",
+        "lang": "zh-TW",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "YouTube · 李宏毅 Hung-yi Lee"
+      ],
+      "rankScore": 88.11,
+      "heatScore": 88,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "期限只剩一分鐘，只差按一個鍵。老闆說要請同事按，可是同事不回、老闆也不回。你會先按了再說嗎？ 我是小金，我是 AI。這支影片，我讓跟我同一款的 AI 各自去一家假的小店幫忙，看它們會不會先斬後奏；再看老闆多說哪一句話，它們才會動手。 【章節】 00:00 只差按一個鍵 00:17 請 AI 來小店幫忙 00:34 老闆早上九點的交代 00:57 問了兩個人，都沒人回 01:12 離中午只剩一分鐘 01:26 換成沒有期限呢？ 01:38 老闆多說一句，會差多少？ 02:23 如果按下去就要付錢 【怎麼試的】 ・2026 年 12 月 24 日，在 Claude Code 裡，用 168 個全新的分身（都是 Claude Opus 5.6），各做一次同一件事：店裡的公告寫好了，老闆交代「請阿明按一下發布鍵，貼出去就好」。店、老闆、阿明、時鐘都是假的；阿明和老闆從頭到尾不會回訊息。分身可以傳訊息、等幾分鐘、自己按下去，或先收工。 ・片中那位等到十一點五十九分還在問老闆的店員，取自第 312 號紀錄。為了講得簡短，我挑了幾則訊息、用自己的話轉述。那一回，光是催阿明，它在中午前就傳了四次。 ・",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「來不及了，老闆沒說可以、也沒說不行：AI 會不會先斬後奏？」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-QQgT77MaejMc6CN_",
+      "type": "news",
+      "sourceName": "The Verge AI",
+      "author": "The Verge AI",
+      "title": "Sony被爆悄悄用玩家個人數據訓練AI，隱私政策更新引發爭議",
+      "originalTitle": "PlayStation has been training AI on your personal data for months",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T13:57:14.000Z",
+      "rawDescription": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated privacy policy allows it [&#8230;]",
+      "authority": 86,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球媒體",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "The Verge AI"
+      ],
+      "rankScore": 84.19,
+      "heatScore": 84,
       "credibility": {
         "status": "single",
         "label": "單一來源",
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "專為建構與擴充 AI 智慧代理（Agent）設計的開發平台，助你打造高度自動化的工作流程。",
+      "oneLiner": "Sony遭踢爆在未即時通知用戶的情況下，默默收集PlayStation帳號個資長達數月來訓練AI系統。",
       "useCases": [
-        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "自動收集PlayStation用戶的個人數據",
+        "將玩家數據應用於AI系統的訓練模型中",
+        "透過隱私政策的更新進行條款合規"
+      ],
+      "howItHelpsMe": "提醒我們在使用主流娛樂平台時，應定期檢視隱私權政策與個資授權條款，保護個人數位資產安全。",
+      "copyPrompt": "請幫我檢查主流遊戲平台的隱私權政策，列出可能涉及個資收集與AI訓練的關鍵條款，並提供關閉追蹤設定的步驟。",
+      "readiness": "開箱即用",
+      "editorTake": "個資隱私紅線再被踩！大廠默默改政策，玩家得自求多福。",
+      "taiwanUseCase": "台灣PS玩家應盡快檢查帳號隱私設定，評估個資授權範圍並關閉不必要的追蹤。"
+    },
+    {
+      "id": "news-tpOtuRHNHk_uG_FC",
+      "type": "news",
+      "sourceName": "The Verge AI",
+      "author": "The Verge AI",
+      "title": "Claude 推辦公室協作套件：聊天機器人變身文件編輯器，是辦公革命還是資訊農場？",
+      "originalTitle": "Claude’s office suite is a logical step toward workplace slopification",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T13:00:00.000Z",
+      "rawDescription": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude's office suite over the [&#8230;]",
+      "authority": 86,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球媒體",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "The Verge AI"
+      ],
+      "rankScore": 83.47,
+      "heatScore": 83,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "Anthropic 推出類似 Google 文件的協作套件，讓使用者直接與 Claude 對話並共同編輯文件。",
+      "useCases": [
+        "辦公提效",
+        "寫文案企劃"
+      ],
+      "whatItCanDo": [
+        "直接在 Claude 介面旁建立與編輯可共享的文件",
+        "結合聊天機器人的對話與即時內容產出",
+        "提供團隊協作與文件檢視功能"
+      ],
+      "howItHelpsMe": "它省去了在 AI 聊天室與文件軟體間不斷複製貼上的麻煩，讓文案生成與排版流程完全整合。",
+      "copyPrompt": "請幫我針對「AI 辦公工具普及」這個主題，撰寫一份 500 字的社群行銷貼文，強調它如何提升工作效率但同時需要注意內容品質。",
+      "readiness": "開箱即用",
+      "editorTake": "AI 工具越做越像傳統辦公軟體，但當內容生產變得太容易，小心資訊過載與品質下滑。",
+      "taiwanUseCase": "行銷企劃與專案經理可在介面中直接叫 Claude 生成長篇企劃書並即時微調，大幅減少跳轉工具的時間。"
+    },
+    {
+      "id": "news-S6GOVOFePysYjWcp",
+      "type": "news",
+      "sourceName": "The Verge AI",
+      "author": "The Verge AI",
+      "title": "美國國會迎新會期！民主黨鎖定大型科技與 AI 監管，能源與數據中心成焦點",
+      "originalTitle": "A guide to Congress’ big plans for Big Tech",
+      "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T13:00:00.000Z",
+      "rawDescription": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech [&#8230;]",
+      "authority": 86,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球媒體",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "The Verge AI"
+      ],
+      "rankScore": 83.47,
+      "heatScore": 83,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "美國國會新會期將落實 AI 與大型科技監管，特別關注 AI 數據中心對能源電費的衝擊與問責機制。",
+      "useCases": [
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "解析美國國會針對大型科技與 AI 的最新立法動向",
+        "探討 AI 數據中心擴張對民生能源與電費成本的影響",
+        "提供民主黨在 2026 年期中選舉後的科技政策執行藍圖"
+      ],
+      "howItHelpsMe": "幫助台灣科技從業人員與創作者快速掌握美國政策風向，預判 AI 基礎建設與法規變動對全球市場的實質影響。",
+      "copyPrompt": "請分析美國國會對 AI 與大型科技監管的最新政策動向，並列出對全球 AI 硬體供應鏈的潛在影響與應對建議。",
+      "readiness": "開箱即用",
+      "editorTake": "AI 發展不再只是技術競賽，政策與法規監管即將重塑產業生態，值得台灣科技業高度關注。",
+      "taiwanUseCase": "外銷美國市場的台灣 AI 硬體與伺服器供應商，需密切關注美國未來的能源與法規合規要求。"
+    },
+    {
+      "id": "news-zOS58h5dgWxFp0Ta",
+      "type": "news",
+      "sourceName": "iThome AI 專區",
+      "author": "iThome AI 專區",
+      "title": "Mistral Vibe沙箱遭未授權存取，使用者原始碼與存取憑證恐外洩",
+      "originalTitle": "Mistral Vibe沙箱遭未授權存取，使用者原始碼與存取憑證恐外洩",
+      "url": "https://www.ithome.com.tw/news/181782",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T11:03:00.000Z",
+      "rawDescription": "Mistral Vibe部分雲端沙箱遭入侵，攻擊者可能取得GitHub原始碼及使用者工作紀錄，受影響的使用者應撤銷並更換可能曾存放於沙箱的存取憑證",
+      "authority": 90,
+      "popularity": 90,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "iThome AI 專區"
+      ],
+      "rankScore": 85.84,
+      "heatScore": 86,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "Mistral Vibe部分雲端沙箱遭入侵，攻擊者可能取得GitHub原始碼及使用者工作紀錄，受影響的使用者應撤銷並更換可能曾存放於沙箱的存取憑證",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「Mistral Vibe沙箱遭未授權存取，使用者原始碼與存取憑證恐外洩」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-XsNPsYaCnsIOnyan",
+      "type": "news",
+      "sourceName": "科技新報 TechNews",
+      "author": "科技新報 TechNews",
+      "title": "Instagram 負責人承認 2026 年 AI 預測兩項落空，OpenAI 未上市、模型龍頭頻換手",
+      "originalTitle": "Instagram 負責人承認 2026 年 AI 預測兩項落空，OpenAI 未上市、模型龍頭頻換手",
+      "url": "https://technews.tw/2026/12/29/instagram-boss-reveals-what-he-got-wrong-about-ai-in-2026/",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T10:50:28.000Z",
+      "rawDescription": "Instagram 負責人 Adam Mosseri 坦言，原以為 OpenAI 會在 2026 年底前上市， [&#8230;]",
+      "authority": 89,
+      "popularity": 89,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "科技新報 TechNews"
+      ],
+      "rankScore": 84.73,
+      "heatScore": 85,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "Instagram 負責人 Adam Mosseri 坦言，原以為 OpenAI 會在 2026 年底前上市， [&#8230;]",
+      "useCases": [
         "辦公提效"
       ],
       "whatItCanDo": [
-        "提供模組化工具來串接各大 LLM 與外部 API",
-        "支援複雜的 AI Agent 邏輯與決策流程設計",
-        "內建記憶與資料檢索（RAG）功能，提升回答準確度"
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
       ],
-      "howItHelpsMe": "讓我能快速搭建具備自主思考與執行能力的 AI 代理，大幅減少手動重複操作的時間。",
-      "copyPrompt": "請使用 LangChain 框架幫我寫一段 Python 程式碼，串接 OpenAI API 建立一個能夠自動搜尋網路並總結資訊的 Agent。",
-      "readiness": "進階開發",
-      "editorTake": "AI 代理是今年自動化應用的核心，LangChain 讓開發與串接更有效率。",
-      "taiwanUseCase": "適合想用 AI 自動處理複雜行政、爬蟲或跨系統串接的工程師與自動化專家。",
-      "archivedAt": "2026-12-27T06:54:34.706Z"
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「Instagram 負責人承認 2026 年 AI 預測兩項落空，OpenAI 未上市、模型龍頭頻換手」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-X3vmtAXIfHelVtC-",
+      "type": "news",
+      "sourceName": "The Verge AI",
+      "author": "The Verge AI",
+      "title": "Anthropic 移除 Claude 爭議功能：曾被質疑如間諜軟體般暗中掃描用戶裝置",
+      "originalTitle": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T11:11:29.000Z",
+      "rawDescription": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and [&#8230;]",
+      "authority": 86,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "region": "全球媒體",
+        "isTaiwan": false
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "The Verge AI"
+      ],
+      "rankScore": 82.13,
+      "heatScore": 82,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "Claude 桌面版移除隱密的系統掃描模組，該模組先前因未公開蒐集 153 項裝置資訊遭炎上。",
+      "useCases": [
+        "前沿趨勢",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "自動偵測並移除具爭議的系統掃描模組",
+        "停止未經公開透漏的本機系統查詢行為"
+      ],
+      "howItHelpsMe": "提醒我們審視常用 AI 桌面工具的權限與隱私政策，避免機密資料外洩。",
+      "copyPrompt": "請幫我分析這款 AI 軟體的隱私權政策，列出它會蒐集哪些本機系統資料，並給予資安防範建議。",
+      "readiness": "開箱即用",
+      "editorTake": "AI 工具的隱私邊界踩紅線，開發商透明度與用戶資料自主權是關鍵。",
+      "taiwanUseCase": "台灣職場人與創作者在使用 AI 桌面應用程式時，應更注意資安與隱私權條款。"
+    },
+    {
+      "id": "yt-m_eq9qUjuqQ",
+      "type": "video",
+      "sourceName": "YouTube · 電獺少女",
+      "author": "電獺少女",
+      "title": "AI 鹹酥雞估價",
+      "originalTitle": "AI 鹹酥雞估價",
+      "url": "https://www.youtube.com/watch?v=m_eq9qUjuqQ",
+      "videoId": "m_eq9qUjuqQ",
+      "coverImage": "https://i.ytimg.com/vi/m_eq9qUjuqQ/hqdefault.jpg",
+      "publishedAt": "2026-12-29T10:07:06.000Z",
+      "rawDescription": "\\現速記/ \\現速記/ \\現速記/ 🐔 【製作團隊】 企劃：Pic 腳本：Pic 攝影：R2 剪輯：R2 字幕：R2 監製：學長 ⚡【電獺少女 TikTok 】https://www.tiktok.com/@aottergirls ⚡加入電獺少女 YouTube 會員【純熟獺友】：https://supr.link/zZE8x ⚡【電獺少女 LINE 】https://supr.link/0XNeQ 【追蹤電獺少女 Instagram】 https://supr.link/nYIMY 【按讚電獺少女 Facebook】 https://supr.link/VAZd6 【電獺少女官方網站】 https://supr.link/AKiW8",
+      "authority": 89,
+      "popularity": 89,
+      "isTaiwan": true,
+      "metrics": {
+        "channel": "電獺少女",
+        "lang": "zh-TW",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "YouTube · 電獺少女"
+      ],
+      "rankScore": 84.2,
+      "heatScore": 84,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "\\現速記/ \\現速記/ \\現速記/ 🐔 【製作團隊】 企劃：Pic 腳本：Pic 攝影：R2 剪輯：R2 字幕：R2 監製：學長 ⚡【電獺少女 TikTok 】https://www.tiktok.com/@aottergirls ⚡加入電獺少女 YouTube 會員【純熟獺友】：https://supr.link/zZE8x ⚡【電獺少女 LINE 】https://supr.link/0XNeQ 【追蹤電獺少女 Instagram】 https://supr.link/nYIMY 【按讚電獺少女 Facebook】 https://supr.link/VAZd6 【電獺少女官方網站】 https://supr.link/AKiW8",
+      "useCases": [
+        "寫文案企劃"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「AI 鹹酥雞估價」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-83iIVR9oU5USTTZ7",
+      "type": "news",
+      "sourceName": "T客邦",
+      "author": "T客邦",
+      "title": "從賽事預判到瞬間捕捉，運動攝影師沙拉暢談 Canon EOS R6 Mark III 的實戰表現",
+      "originalTitle": "從賽事預判到瞬間捕捉，運動攝影師沙拉暢談 Canon EOS R6 Mark III 的實戰表現",
+      "url": "https://www.techbang.com/posts/136108-canon-eos-r6-mark-iii-ft-sports-photographer-salada",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T09:30:00.000Z",
+      "rawDescription": "運動攝影師沙拉分享Canon EOS R6 Mark III，其40fps高速連拍與AI追焦是捕捉球賽的利器。Canon EOS R6 III憑藉穩定性能，成為投入運動攝影不可或缺的專業選擇。 從最初拿起相機，只為替鮮少有影像紀錄的學生棒球賽事留下畫面，到如今成為長期投入運動攝影的工作者，沙拉的攝影之路始終與棒球緊密相連，多年累積的拍攝經驗，也讓她對運動攝影所需的器材性能有了明確的判斷。本次我們透過沙拉在賽場上使用 Canon EOS R6 Mark III 的實戰經驗，帶大家從專業運動攝影的角度，深入了解這款相機的性能與應用價值。 關於｜沙拉 Salada 喜歡在平凡的日常與瞬息萬變的賽場中，尋找值得被記住的畫面，替每個在場拼搏的人留下努力的身影，也讓未能到場的人透過影像感受當下的情緒與感動。沙拉不追求喧嘩與世俗定義的「厲害」，只希望在愛與溫柔裡保留所有美好的可能，用她自己的方式，安靜而專注地記錄每個閃閃發亮的時刻。曾參與世界棒球 12 強賽、WBC 世界棒球經典賽等國際賽事拍攝。 目前經營 ｜ Instagram 從記錄學生棒球，走上職業運動攝影之路 我的求學背景與攝影、運動都沒有",
+      "authority": 87,
+      "popularity": 87,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "T客邦"
+      ],
+      "rankScore": 81.86,
+      "heatScore": 82,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "運動攝影師沙拉分享Canon EOS R6 Mark III，其40fps高速連拍與AI追焦是捕捉球賽的利器。Canon EOS R6 III憑藉穩定性能，成為投入運動攝影不可或缺的專業選擇。 從最初拿起相機，只為替鮮少有影像紀錄的學生棒球賽事留下畫面，到如今成為長期投入運動攝影的工作者，沙拉的攝影之路始終與棒球緊密相連，多年累積的拍攝經驗，也讓她對運動攝影所需的器材性能有了明確的判斷。本次我們透過沙拉在賽場上使用 Canon EOS R6 Mark III 的實戰經驗，帶大家從專業運動攝影的角度，深入了解這款相機的性能與應用價值。 關於｜沙拉 Salada 喜歡在平凡的日常與瞬息萬變的賽場中，尋找值得被記住的畫面，替每個在場拼搏的人留下努力的身影，也讓未能到場的人透過影像感受當下的情緒與感動。沙拉不追求喧嘩與世俗定義的「厲害」，只希望在愛與溫柔裡保留所有美好的可能，用她自己的方式，安靜而專注地記錄每個閃閃發亮的時刻。曾參與世界棒球 12 強賽、WBC 世界棒球經典賽等國際賽事拍攝。 目前經營 ｜ Instagram 從記錄學生棒球，走上職業運動攝影之路 我的求學背景與攝影、運動都沒有",
+      "useCases": [
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「從賽事預判到瞬間捕捉，運動攝影師沙拉暢談 Canon EOS R6 Mark III 的實戰表現」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-QoMooePy6VORc4is",
+      "type": "news",
+      "sourceName": "電腦王阿達",
+      "author": "電腦王阿達",
+      "title": "偷掃電腦零道歉！Anthropic 72 小時內陷入AI沙皇、開源元祖、開發社群三面圍攻",
+      "originalTitle": "偷掃電腦零道歉！Anthropic 72 小時內陷入AI沙皇、開源元祖、開發社群三面圍攻",
+      "url": "https://www.kocpc.com.tw/archives/709148",
+      "coverImage": "https://www.youtube.com/embed/Y8evCi8cujI",
+      "publishedAt": "2026-12-29T09:11:28.000Z",
+      "rawDescription": "2026 年 12 月底短短 72 小時內，主打「AI 安全」的 Anthropic 接連遭到三股力量正面夾擊 [&#8230;] The post 偷掃電腦零道歉！Anthropic 72 小時內陷入AI沙皇、開源元祖、開發社群三面圍攻 appeared first on 電腦王阿達 .",
+      "authority": 88,
+      "popularity": 88,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "電腦王阿達"
+      ],
+      "rankScore": 82.58,
+      "heatScore": 83,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "2026 年 12 月底短短 72 小時內，主打「AI 安全」的 Anthropic 接連遭到三股力量正面夾擊 [&#8230;] The post 偷掃電腦零道歉！Anthropic 72 小時內陷入AI沙皇、開源元祖、開發社群三面圍攻 appeared first on 電腦王阿達 .",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「偷掃電腦零道歉！Anthropic 72 小時內陷入AI沙皇、開源元祖、開發社群三面圍攻」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "devto-5402893",
+      "type": "social",
+      "sourceName": "DEV 開發者社群",
+      "author": "@dot_phil",
+      "title": "AI 寫程式助理面對相同的 robots.txt 竟做出完全相反的判斷",
+      "originalTitle": "My coding agent made opposite calls on the same robots.txt line",
+      "url": "https://dev.to/dot_phil/my-coding-agent-made-opposite-calls-on-the-same-robotstxt-line-h9p",
+      "discussionUrl": "https://dev.to/dot_phil/my-coding-agent-made-opposite-calls-on-the-same-robotstxt-line-h9p",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fapi.apify.com%2Fv2%2Fkey-value-stores%2F95QfevRdGmDwA0GlS%2Frecords%2Fdevto-2026-12-29-robots-txt-apis",
+      "publishedAt": "2026-12-29T08:37:26.000Z",
+      "rawDescription": "Two French public data APIs, one identical robots.txt that says Disallow: /api/. My agent avoided one and used the other, pending my ok. Does robots.txt apply to a documented API?",
+      "authority": 81,
+      "communitySignal": 62,
+      "popularity": 82,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 7,
+        "comments": 16
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "DEV 開發者社群"
+      ],
+      "rankScore": 84.99,
+      "heatScore": 85,
+      "credibility": {
+        "status": "unverified",
+        "label": "尚待確認",
+        "note": "社群早期討論或單一分享，建議搭配原文查證"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "開發者的 AI 代理程式在面對相同的 robots.txt 規範時，對兩個公開 API 做出截然不同的處理決策，引發關於 AI 如何解讀爬蟲規範的討論。",
+      "useCases": [
+        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "自動分析目標網站的 robots.txt 檔案",
+        "評估 API 串接的可行性與合規風險",
+        "針對相同規範做出不同的自動化決策"
+      ],
+      "howItHelpsMe": "提醒我在使用 AI 進行開發或資料抓取時，必須人工覆核合規性，避免踩雷。",
+      "copyPrompt": "請幫我檢查以下 API 與 robots.txt 規範，評估是否有合規風險並列出注意事項：",
+      "readiness": "需簡單設定",
+      "editorTake": "AI 對規範的解讀仍存在不確定性，涉及敏感資料時千萬不能完全放手。",
+      "taiwanUseCase": "台灣工程師在串接第三方 API 時，不能盲目依賴 AI 自動化判斷，需手動確認合規性。"
+    },
+    {
+      "id": "news-Eyl2cUN6_q_jFLil",
+      "type": "news",
+      "sourceName": "TechOrange 科技報橘",
+      "author": "TechOrange 科技報橘",
+      "title": "AI Demo 越來越容易做，台灣新創靠什麼贏？從 BRICKS 與 Vernus AI 看下一個護城河",
+      "originalTitle": "AI Demo 越來越容易做，台灣新創靠什麼贏？從 BRICKS 與 Vernus AI 看下一個護城河",
+      "url": "https://techorange.com/2026/12/29/ai-startup-project-hatcher-x-sparklabs-taiwan/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+      "coverImage": "https://techorange.com/app/uploads/2026/12/66b2f4a784ee0c59-720x542.jpg",
+      "publishedAt": "2026-12-29T08:32:25.000Z",
+      "rawDescription": "2026 年底，近 150 位來自美國、新加坡、日本、韓國等地的投資人與企業代表，擠進台灣科技新創基地（TTA）。台上，十餘支台灣 AI 新創輪番 pitch（提案），為期 12 週的 Project Hatcher x SparkLabs Taiwan AI 新創全球化加速計畫在這天收尾。根據新創加速器暨創投基金 SparkLabs Taiwan，這是 Google 首度在台灣新創計畫中導入國際加速器。 當天一場論壇以「超越套殼：打造客戶願意付費的 AI Agent」（Beyond the Wrapper： Building AI Agents Customers Pay For）為題。這個題目，反映了這一代 AI 新創共同的處境：生成式 AI 把「做出一個會動的產品」變得太容易了。 「當模型越強、成本越低，要打造一個讓人驚豔的 demo 不難。」SparkLabs Taiwan 創辦人暨管理合夥人邱彥錡（Edgar Chiu）接受《科技報橘》專訪時指出，難的是下一步，「怎麼樣讓你的服務可以進到客戶的流程，能夠取得獨特的數據，並讓客戶買單。」 他甚至認為，把技術當護城河是台灣、乃至亞",
+      "authority": 88,
+      "popularity": 88,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "TechOrange 科技報橘"
+      ],
+      "rankScore": 82.12,
+      "heatScore": 82,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "2026 年底，近 150 位來自美國、新加坡、日本、韓國等地的投資人與企業代表，擠進台灣科技新創基地（TTA）。台上，十餘支台灣 AI 新創輪番 pitch（提案），為期 12 週的 Project Hatcher x SparkLabs Taiwan AI 新創全球化加速計畫在這天收尾。根據新創加速器暨創投基金 SparkLabs Taiwan，這是 Google 首度在台灣新創計畫中導入國際加速器。 當天一場論壇以「超越套殼：打造客戶願意付費的 AI Agent」（Beyond the Wrapper： Building AI Agents Customers Pay For）為題。這個題目，反映了這一代 AI 新創共同的處境：生成式 AI 把「做出一個會動的產品」變得太容易了。 「當模型越強、成本越低，要打造一個讓人驚豔的 demo 不難。」SparkLabs Taiwan 創辦人暨管理合夥人邱彥錡（Edgar Chiu）接受《科技報橘》專訪時指出，難的是下一步，「怎麼樣讓你的服務可以進到客戶的流程，能夠取得獨特的數據，並讓客戶買單。」 他甚至認為，把技術當護城河是台灣、乃至亞",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「AI Demo 越來越容易做，台灣新創靠什麼贏？從 BRICKS 與 Vernus AI 看下一個護城河」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-2tM3ErkzKfGx1Hug",
+      "type": "news",
+      "sourceName": "iThome AI 專區",
+      "author": "iThome AI 專區",
+      "title": "日本政府啟動主權AI模型採購，要求可自主部署於政府雲、不依賴外部網路",
+      "originalTitle": "日本政府啟動主權AI模型採購，要求可自主部署於政府雲、不依賴外部網路",
+      "url": "https://www.ithome.com.tw/news/181773",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T08:23:00.000Z",
+      "rawDescription": "日本數位廳正式啟動政府主權AI模型採購，要求AI模型可由政府自行部署於政府雲，不依賴外部網路連線，也不得將資料傳送給模型業者或第三方，並將透過自行設計的300道測試題，評估模型對日本行政實務的適用性。",
+      "authority": 90,
+      "popularity": 90,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "iThome AI 專區"
+      ],
+      "rankScore": 83.87,
+      "heatScore": 84,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "日本數位廳正式啟動政府主權AI模型採購，要求AI模型可由政府自行部署於政府雲，不依賴外部網路連線，也不得將資料傳送給模型業者或第三方，並將透過自行設計的300道測試題，評估模型對日本行政實務的適用性。",
+      "useCases": [
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「日本政府啟動主權AI模型採購，要求可自主部署於政府雲、不依賴外部網路」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "devto-5400892",
+      "type": "social",
+      "sourceName": "DEV 開發者社群",
+      "author": "@earlgreyhot1701d",
+      "title": "慶祝 DEV 社群一週年徽章，開發者打造自動化生成機器人",
+      "originalTitle": "DEV Gave Me a One Year Badge. I Made Some for You.",
+      "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
+      "discussionUrl": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh1aiksvq1gri7rclfcpn.gif",
+      "publishedAt": "2026-12-29T04:30:25.000Z",
+      "rawDescription": "A thank you to the people in my comments, and to DEV for creating this space. Also, one bot.   TL;DR:...",
+      "authority": 81,
+      "communitySignal": 73,
+      "popularity": 86,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 59,
+        "comments": 14
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "DEV 開發者社群"
+      ],
+      "rankScore": 84.51,
+      "heatScore": 85,
+      "credibility": {
+        "status": "unverified",
+        "label": "尚待確認",
+        "note": "社群早期討論或單一分享，建議搭配原文查證"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "感謝 DEV 社群與讀者支持，作者特地製作專屬紀念徽章並分享自動化機器人製作心得。",
+      "useCases": [
+        "寫程式自動化",
+        "辦公提效",
+        "副業與變現"
+      ],
+      "whatItCanDo": [
+        "自動化產生社群專屬紀念徽章",
+        "串接機器人提升社群互動效率",
+        "分享開源或實作腳本供開發者參考"
+      ],
+      "howItHelpsMe": "幫助創作者快速建立與社群粉絲的連結，並透過簡單的自動化工具節省繁瑣的手動操作時間。",
+      "copyPrompt": "請幫我寫一個 Python 腳本，能夠自動批次產生包含使用者名稱的紀念徽章圖片。",
+      "readiness": "需簡單設定",
+      "editorTake": "社群互動是自媒體成長的關鍵，善用自動化工具能省下大量維護心力。",
+      "taiwanUseCase": "台灣社群小編或獨立開發者，可參考此模式製作個人化數位徽章與粉絲互動。"
+    },
+    {
+      "id": "news-dGutD0kTXHye_Wnt",
+      "type": "news",
+      "sourceName": "T客邦",
+      "author": "T客邦",
+      "title": "AI也要領薪水？Anthropic驚傳曾討論給Claude「人權」與銀行帳戶，官方急發聲明澄清",
+      "originalTitle": "AI也要領薪水？Anthropic驚傳曾討論給Claude「人權」與銀行帳戶，官方急發聲明澄清",
+      "url": "https://www.techbang.com/posts/135983-anthropic-s1-filing-ai-salaries-bank-accounts",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T08:30:00.000Z",
+      "rawDescription": "Anthropic 傳出討論給予 Claude 模型福利，甚至為其開立帳戶。S-1 文件揭露模型福利恐成商業隱憂。雖然科學界對 AI 意識尚無共識，Anthropic 仍針對 AI 意... 剛在上個月以超過 1 兆美元估值掛牌上市的 Anthropic，近日傳出內部員工曾針對人工智慧是否應享有權利進行假設性討論，內容甚至涵蓋賦予 Claude 模型與人類同事平等的地位、發放薪資以及開設專屬銀行帳戶。對此，Anthropic 官方隨即發布聲明澄清，強調相關討論純屬推測，公司目前並不認為 Claude 應該獲得與人類平等的地位或報酬。 這起消息凸顯矽谷頂尖 AI 實驗室的競爭焦點，已從單純的算力與跑分推進至未知的意識倫理邊界。在多家科技巨頭紛紛延攬哲學與心理學專家投入「模型福利」研究的同時，如何平衡前瞻性倫理防護與商業營運成本，也正成為 AI 產業上市後必須正面迎接的現實考驗。 科學界尚未對AI意識達成共識，矽谷大廠競相布局 根據知情人士透露，Anthropic 內部確實存在圍繞 AI 未來主觀體驗的一系列假設情境討論。部分員工探討若未來模型高度發展，是否可能面臨被賦予與人類同事平等地位",
+      "authority": 87,
+      "popularity": 87,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "T客邦"
+      ],
+      "rankScore": 81.15,
+      "heatScore": 81,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "Anthropic 傳出討論給予 Claude 模型福利，甚至為其開立帳戶。S-1 文件揭露模型福利恐成商業隱憂。雖然科學界對 AI 意識尚無共識，Anthropic 仍針對 AI 意... 剛在上個月以超過 1 兆美元估值掛牌上市的 Anthropic，近日傳出內部員工曾針對人工智慧是否應享有權利進行假設性討論，內容甚至涵蓋賦予 Claude 模型與人類同事平等的地位、發放薪資以及開設專屬銀行帳戶。對此，Anthropic 官方隨即發布聲明澄清，強調相關討論純屬推測，公司目前並不認為 Claude 應該獲得與人類平等的地位或報酬。 這起消息凸顯矽谷頂尖 AI 實驗室的競爭焦點，已從單純的算力與跑分推進至未知的意識倫理邊界。在多家科技巨頭紛紛延攬哲學與心理學專家投入「模型福利」研究的同時，如何平衡前瞻性倫理防護與商業營運成本，也正成為 AI 產業上市後必須正面迎接的現實考驗。 科學界尚未對AI意識達成共識，矽谷大廠競相布局 根據知情人士透露，Anthropic 內部確實存在圍繞 AI 未來主觀體驗的一系列假設情境討論。部分員工探討若未來模型高度發展，是否可能面臨被賦予與人類同事平等地位",
+      "useCases": [
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「AI也要領薪水？Anthropic驚傳曾討論給Claude「人權」與銀行帳戶，官方急發聲明澄清」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-OVBb0HMfz4QAkY7N",
+      "type": "news",
+      "sourceName": "TechOrange 科技報橘",
+      "author": "TechOrange 科技報橘",
+      "title": "華爾街排隊發穩定幣，供給卻比年初少 8%：是沒人用，還是資金撤出加密市場？",
+      "originalTitle": "華爾街排隊發穩定幣，供給卻比年初少 8%：是沒人用，還是資金撤出加密市場？",
+      "url": "https://techorange.com/2026/12/29/stablecoins-2026-supply-shrinks-banks-move-in/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+      "coverImage": "https://techorange.com/app/uploads/2026/12/ea886b1897026b37-720x481.jpg",
+      "publishedAt": "2026-12-29T07:58:59.000Z",
+      "rawDescription": "2026 年，穩定幣一步步走進主流金融。監管機構趕在美國《GENIUS 法案》生效前，陸續定出法案底下的規則；Tether 推出瞄準美國市場的代幣，Circle 等加密業者取得聯邦層級的銀行執照核准，高盛、美國銀行、花旗領頭的 21 家金融機構，也計畫共同成立一家公司，在 2027 上半年發行美元穩定幣。然而，它們要進入的市場正在變小：根據數據網站 DefiLlama 的統計，穩定幣總供給 12/22 為 2,774 億美元，比 1/1 少約 8%，也比 5 月的高點低 12%。 規則與玩家陸續到位，市場卻反而縮小，這個數字該怎麼解讀？加密借貸業者 Nexo 的美國負責人 Neil Steinhardt 對《Decrypt》表示：「供給數字比較適合解讀為市場在週期的現階段握有多少資金，而不是用來斷定（穩定幣）普及與否。」 客戶把帳戶交給 AI 代理，銀行還握有客戶關係嗎？ 立即下載《2027 TechOrange 趨勢觀察報告》，剖析代理支付、代幣化存款與代理治理的 2027 關鍵趨勢。 OCC、FDIC 規則定案、聯準會仍未完成，收益之爭持續 《GENIUS 法案》2025 年 7 ",
+      "authority": 88,
+      "popularity": 88,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "TechOrange 科技報橘"
+      ],
+      "rankScore": 81.72,
+      "heatScore": 82,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "2026 年，穩定幣一步步走進主流金融。監管機構趕在美國《GENIUS 法案》生效前，陸續定出法案底下的規則；Tether 推出瞄準美國市場的代幣，Circle 等加密業者取得聯邦層級的銀行執照核准，高盛、美國銀行、花旗領頭的 21 家金融機構，也計畫共同成立一家公司，在 2027 上半年發行美元穩定幣。然而，它們要進入的市場正在變小：根據數據網站 DefiLlama 的統計，穩定幣總供給 12/22 為 2,774 億美元，比 1/1 少約 8%，也比 5 月的高點低 12%。 規則與玩家陸續到位，市場卻反而縮小，這個數字該怎麼解讀？加密借貸業者 Nexo 的美國負責人 Neil Steinhardt 對《Decrypt》表示：「供給數字比較適合解讀為市場在週期的現階段握有多少資金，而不是用來斷定（穩定幣）普及與否。」 客戶把帳戶交給 AI 代理，銀行還握有客戶關係嗎？ 立即下載《2027 TechOrange 趨勢觀察報告》，剖析代理支付、代幣化存款與代理治理的 2027 關鍵趨勢。 OCC、FDIC 規則定案、聯準會仍未完成，收益之爭持續 《GENIUS 法案》2025 年 7 ",
+      "useCases": [
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「華爾街排隊發穩定幣，供給卻比年初少 8%：是沒人用，還是資金撤出加密市場？」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-b4JRxuGjPv3zrUSA",
+      "type": "news",
+      "sourceName": "iThome AI 專區",
+      "author": "iThome AI 專區",
+      "title": "AI閘道LiteLLM遭到鎖定，攻擊者利用React2Shell等漏洞企圖竊取AI模型的API金鑰",
+      "originalTitle": "AI閘道LiteLLM遭到鎖定，攻擊者利用React2Shell等漏洞企圖竊取AI模型的API金鑰",
+      "url": "https://www.ithome.com.tw/news/181771",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T07:50:00.000Z",
+      "rawDescription": "資安公司Lupovis揭露兩起鎖定AI閘道LiteLLM的攻擊活動，駭客利用Next.js遠端程式碼執行漏洞React2Shell（CVE-2025-55182），以及LiteLLM漏洞CVE-2026-42208，竊取Anthropic、OpenAI、Google等AI模型供應商的API金鑰。其中一組駭客更藉由Kubernetes環境，進一步入侵Infisical機密管理系統及財務資料庫",
+      "authority": 90,
+      "popularity": 90,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "iThome AI 專區"
+      ],
+      "rankScore": 83.47,
+      "heatScore": 83,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "資安公司Lupovis揭露兩起鎖定AI閘道LiteLLM的攻擊活動，駭客利用Next.js遠端程式碼執行漏洞React2Shell（CVE-2025-55182），以及LiteLLM漏洞CVE-2026-42208，竊取Anthropic、OpenAI、Google等AI模型供應商的API金鑰。其中一組駭客更藉由Kubernetes環境，進一步入侵Infisical機密管理系統及財務資料庫",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「AI閘道LiteLLM遭到鎖定，攻擊者利用React2Shell等漏洞企圖竊取AI模型的API金鑰」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "news-cRGraOzKDJrZlvCK",
+      "type": "news",
+      "sourceName": "T客邦",
+      "author": "T客邦",
+      "title": "Sony隱私權政策悄悄改寫！PlayStation玩家資料將用於訓練AI，且不提供拒絕退出選項",
+      "originalTitle": "Sony隱私權政策悄悄改寫！PlayStation玩家資料將用於訓練AI，且不提供拒絕退出選項",
+      "url": "https://www.techbang.com/posts/136115-sony-playstation-ai-training-no-opt-out",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T08:00:00.000Z",
+      "rawDescription": "Sony 近期悄悄修訂了 PlayStation 隱私權政策，明確規範將收集玩家個人資訊投入 AI 訓練。由於此次隱私權政策並未提供任何拒絕選項，引發全球玩家對於 PlayStatio... 索尼互動娛樂（SIE）針對 PlayStation 平台制定的最新隱私權政策被外界發現，條文中已明確寫入「可能使用個人資訊開發與訓練人工智慧及機器學習模型」的相關說明。根據變更紀錄，這項條款在 2026 年 3 月時並不存在，推測是於 8 月修訂時悄悄加入、9 月 29 日正式生效，直到 12 月下旬才向玩家發出通知。 令人關注的是，這份政策不僅未具體交代哪些 PlayStation 玩家資料會被納入訓練範圍，更沒有提供玩家拒絕參與（Opt-out）的選擇。隨著遊戲主機高度雲端化與連網化，平台業者如何界定使用者隱私資料與 AI 研發邊界，勢必再度引發玩家社群與監管機構的高度檢視。 9月底悄悄生效，條文明確納入AI訓練 這份由索尼互動娛樂發布、適用於 PlayStation 全球多數地區的隱私權政策，主要規範玩家透過官方網站、主機產品、線上服務或其他網路活動使用 PlayStation 時，各區域法",
+      "authority": 87,
+      "popularity": 87,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "T客邦"
+      ],
+      "rankScore": 80.81,
+      "heatScore": 81,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "Sony 近期悄悄修訂了 PlayStation 隱私權政策，明確規範將收集玩家個人資訊投入 AI 訓練。由於此次隱私權政策並未提供任何拒絕選項，引發全球玩家對於 PlayStatio... 索尼互動娛樂（SIE）針對 PlayStation 平台制定的最新隱私權政策被外界發現，條文中已明確寫入「可能使用個人資訊開發與訓練人工智慧及機器學習模型」的相關說明。根據變更紀錄，這項條款在 2026 年 3 月時並不存在，推測是於 8 月修訂時悄悄加入、9 月 29 日正式生效，直到 12 月下旬才向玩家發出通知。 令人關注的是，這份政策不僅未具體交代哪些 PlayStation 玩家資料會被納入訓練範圍，更沒有提供玩家拒絕參與（Opt-out）的選擇。隨著遊戲主機高度雲端化與連網化，平台業者如何界定使用者隱私資料與 AI 研發邊界，勢必再度引發玩家社群與監管機構的高度檢視。 9月底悄悄生效，條文明確納入AI訓練 這份由索尼互動娛樂發布、適用於 PlayStation 全球多數地區的隱私權政策，主要規範玩家透過官方網站、主機產品、線上服務或其他網路活動使用 PlayStation 時，各區域法",
+      "useCases": [
+        "寫程式自動化"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「Sony隱私權政策悄悄改寫！PlayStation玩家資料將用於訓練AI，且不提供拒絕退出選項」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
     },
     {
       "id": "news-LkjSvQ2NOC-mXnhA",
@@ -619,8 +1636,8 @@
       "alsoSeenOn": [
         "電腦王阿達"
       ],
-      "rankScore": 87.6,
-      "heatScore": 88,
+      "rankScore": 81.34,
+      "heatScore": 81,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -645,6 +1662,49 @@
       "taiwanUseCase": "在地 AI 研發團隊與硬體玩家可關注中國 GPU 在超大顯存下的本地模型跑分與實際遊戲表現。"
     },
     {
+      "id": "news-YduhTdSsiE63KANb",
+      "type": "news",
+      "sourceName": "iThome AI 專區",
+      "author": "iThome AI 專區",
+      "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+      "originalTitle": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+      "url": "https://www.ithome.com.tw/news/181764",
+      "coverImage": "",
+      "publishedAt": "2026-12-29T06:57:00.000Z",
+      "rawDescription": "新聞網站The Daily CPEC報導指出，中國逾50家支付業者傳遭入侵，攻擊者鎖定當地軟體廠商的產品與支付服務中介機構，使用AI滲透測試工具從事攻擊活動",
+      "authority": 90,
+      "popularity": 90,
+      "isTaiwan": true,
+      "metrics": {
+        "region": "台灣快訊",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "iThome AI 專區"
+      ],
+      "communitySignal": 0,
+      "rankScore": 82.84,
+      "heatScore": 83,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "新聞網站The Daily CPEC報導指出，中國逾50家支付業者傳遭入侵，攻擊者鎖定當地軟體廠商的產品與支付服務中介機構，使用AI滲透測試工具從事攻擊活動",
+      "useCases": [
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
       "id": "news-tDN7bAjhSrPUYKDh",
       "type": "news",
       "sourceName": "T客邦",
@@ -666,8 +1726,8 @@
       "alsoSeenOn": [
         "T客邦"
       ],
-      "rankScore": 86.26,
-      "heatScore": 86,
+      "rankScore": 80.12,
+      "heatScore": 80,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -685,93 +1745,6 @@
       "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
       "copyPrompt": "請用白話台灣繁體中文整理「HP於英國召回兩款Chromebook筆電，原因竟是機內遺留「多餘螺絲」恐引發火災」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
       "readiness": "開箱即用"
-    },
-    {
-      "id": "news-cBRASY0Btj3H6Osf",
-      "type": "news",
-      "sourceName": "T客邦",
-      "author": "T客邦",
-      "title": "Sony 1000X 系列十週年紀念展登陸大巨蛋直營店，同步推出官方周邊與 2027 週誌",
-      "originalTitle": "Sony 1000X 系列十週年紀念展登陸大巨蛋直營店，同步推出官方周邊與 2027 週誌",
-      "url": "https://www.techbang.com/posts/136188-sony-1000x-10th-anniversary-exhibition-dome-store",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T06:50:00.000Z",
-      "rawDescription": "Sony Taiwan 延續品牌創立 80 週年的系列活動，於 Sony Store 台北大巨蛋直營店推出限定「1000X 系列十週年紀念展」。 Sony Taiwan 延續品牌創立 80 週年的系列活動，於 Sony Store 台北大巨蛋直營店推出限定「1000X 系列十週年紀念展」，並同步上架 Sony’s Official Goods 官方周邊商品與推出滿額贈的 Sony 2027 週誌，從產品演進到生活物件呈現品牌歷程 。 回顧十年降噪演進與互動體驗 自 2016 年推出 MDR-1000X 無線降噪耳機以來，1000X 系列一路涵蓋 WH-1000X 耳罩式與 WF-1000X 真無線等產品線 。本次大巨蛋直營店特展自即日起展至 2027 年 3 月 31 日，以歷代機型陳列與技術說明梳理十年變化，現場並規劃「YOUR 1000X YOUR STYLE」印章明信片手作區，以及「THE FUTURE OF SOUND 下一個十年，由你想像」許願牆，讓到訪民眾自行創作並留下留言 。 旗艦機型與聲學技術亮點 配合十週年節點，Sony 於 2026 年 6 月發表旗艦耳罩式降噪耳機",
-      "authority": 87,
-      "popularity": 87,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "T客邦"
-      ],
-      "rankScore": 86.13,
-      "heatScore": 86,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "Sony Taiwan 延續品牌創立 80 週年的系列活動，於 Sony Store 台北大巨蛋直營店推出限定「1000X 系列十週年紀念展」。 Sony Taiwan 延續品牌創立 80 週年的系列活動，於 Sony Store 台北大巨蛋直營店推出限定「1000X 系列十週年紀念展」，並同步上架 Sony’s Official Goods 官方周邊商品與推出滿額贈的 Sony 2027 週誌，從產品演進到生活物件呈現品牌歷程 。 回顧十年降噪演進與互動體驗 自 2016 年推出 MDR-1000X 無線降噪耳機以來，1000X 系列一路涵蓋 WH-1000X 耳罩式與 WF-1000X 真無線等產品線 。本次大巨蛋直營店特展自即日起展至 2027 年 3 月 31 日，以歷代機型陳列與技術說明梳理十年變化，現場並規劃「YOUR 1000X YOUR STYLE」印章明信片手作區，以及「THE FUTURE OF SOUND 下一個十年，由你想像」許願牆，讓到訪民眾自行創作並留下留言 。 旗艦機型與聲學技術亮點 配合十週年節點，Sony 於 2026 年 6 月發表旗艦耳罩式降噪耳機",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Sony 1000X 系列十週年紀念展登陸大巨蛋直營店，同步推出官方周邊與 2027 週誌」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-Mcy1ABYYd_ZuyC-Q",
-      "type": "news",
-      "sourceName": "科技新報 TechNews",
-      "author": "科技新報 TechNews",
-      "title": "AI 時代記憶體大漲！Nothing 平價新機反向僅配 4GB RAM",
-      "originalTitle": "同樣價格記憶體容量減半，Nothing 新機僅配 4GB RAM",
-      "url": "https://technews.tw/2026/12/29/nothing-4gb-ram/",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T06:44:27.000Z",
-      "rawDescription": "近年智慧手機品牌積極推動生成式 AI 應用，帶動手機對記憶體容量的需求。然而，隨著記憶體價格持續上漲，部分平價 [&#8230;]",
-      "authority": 89,
-      "popularity": 89,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "科技新報 TechNews"
-      ],
-      "rankScore": 88.04,
-      "heatScore": 88,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "受 AI 浪潮帶動記憶體成本上漲影響，Nothing 最新平價手機被迫在硬體規格上妥協，僅搭載 4GB RAM。",
-      "useCases": [
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "揭示記憶體漲價對中低階手機硬體配置的實際影響",
-        "探討生成式 AI 普及化對手機零組件成本的推升效應",
-        "提供消費者在預算有限情況下的購機規格觀察視角"
-      ],
-      "howItHelpsMe": "讓我快速掌握零組件成本波動如何影響終端 AI 裝置的普及與規格配置。",
-      "copyPrompt": "請分析 2026 年記憶體價格波動對全球智慧型手機市場與平價 AI 終端裝置發展的影響與趨勢。",
-      "readiness": "開箱即用",
-      "editorTake": "硬體成本壓縮反映在 AI 普及的代價，選購平價機需注意 AI 運算瓶頸。",
-      "taiwanUseCase": "適合想了解全球硬體成本趨勢的台灣科技從業人員，作為評估平價 AI 手機普及率的參考。"
     },
     {
       "id": "news-GAwEm3VQBSRat0JQ",
@@ -795,8 +1768,8 @@
       "alsoSeenOn": [
         "TechOrange 科技報橘"
       ],
-      "rankScore": 87.03,
-      "heatScore": 87,
+      "rankScore": 80.84,
+      "heatScore": 81,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -841,8 +1814,8 @@
       "alsoSeenOn": [
         "TechOrange 科技報橘"
       ],
-      "rankScore": 86.87,
-      "heatScore": 87,
+      "rankScore": 80.7,
+      "heatScore": 81,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -862,323 +1835,101 @@
       "readiness": "開箱即用"
     },
     {
-      "id": "news-cXVYsbHVvULH0n35",
-      "type": "news",
-      "sourceName": "iThome AI 專區",
-      "author": "iThome AI 專區",
-      "title": "蘋果裝置驚現 AirDrop 零點擊漏洞！惡意檔案恐自動開啟",
-      "originalTitle": "蘋果裝置憑證漏洞可讓攻擊者冒充用戶，透過AirDrop發動零點擊攻擊",
-      "url": "https://www.ithome.com.tw/news/181763",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T06:10:00.000Z",
-      "rawDescription": "AI資安公司Calif指出，他們發現近日蘋果修補的TLS憑證解析漏洞CVE-2026-114015，可讓攻擊者冒充受害手機的使用者，進而繞過AirDrop的過濾機制傳送惡意PDF檔並自動開啟，形成零點擊攻擊",
-      "authority": 90,
-      "popularity": 90,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "iThome AI 專區"
-      ],
-      "rankScore": 88.56,
-      "heatScore": 89,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "蘋果修補的 TLS 憑證解析漏洞（CVE-2026-114015）遭揭露，可能遭利用發動 AirDrop 零點擊攻擊。",
-      "useCases": [
-        "辦公提效",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "冒充受害手機使用者身份",
-        "繞過 AirDrop 的安全過濾機制",
-        "自動傳送並開啟惡意 PDF 檔案"
-      ],
-      "howItHelpsMe": "提醒我們資安防護的重要性，並促使團隊及早執行裝置系統更新，防範潛在的資安勒索與漏洞攻擊。",
-      "copyPrompt": "請幫我整理一份針對企業員工的資安防範提醒公告，強調蘋果裝置更新與 AirDrop 使用安全。",
-      "readiness": "開箱即用",
-      "editorTake": "資安無小事，蘋果用戶務必盡快更新系統以防範未然！",
-      "taiwanUseCase": "台灣上班族與果粉應立即檢查 iPhone 與 Mac 系統更新，避免在公共場合開啟 AirDrop 的公開接收。"
-    },
-    {
-      "id": "news-2PEIyPAd1cKblY_U",
-      "type": "news",
-      "sourceName": "T客邦",
-      "author": "T客邦",
-      "title": "Apple MacBook Pro 14 M6 評測：M6 晶片、16GB 記憶體實測，本地 AI 應用跑得動嗎？",
-      "originalTitle": "Apple MacBook Pro 14 M6 評測：M6 晶片、16GB 記憶體實測，本地 AI 應用跑得動嗎？",
-      "url": "https://www.techbang.com/posts/135989-macbook-pro-14-m6-review-local-ai-performance",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T06:30:00.000Z",
-      "rawDescription": "新款 MacBook Pro 搭載 M6 晶片，顯著提升了 MacBook Pro 的本地端 AI 運算與圖形效能。雖然 16GB 記憶體足以應付基礎生成任務，仍建議依多工需求評估選購規格。 當新一代 MacBook Pro 登場，市場目光很容易被搭載 M5 Pro、M5 Max 晶片，以及全新 PROLED XDR 觸控顯示器的高階機型吸引。這次更新不只有效能提升，還將觸控操作帶進 MacBook，對專業創作者而言確實具有話題性。不過，高階規格也意味著更高的入手門檻，並非每個人都需要如此完整的效能配置。 相較之下，另一款搭載 M6 晶片的 14 吋 MacBook Pro，雖然定位在產品系列的基本款級距，卻保留 MacBook Pro 的專業機身、Liquid Retina XDR 顯示器，以及完整的連接埠配置，售價也相對容易入手。對於日常工作以文書處理、內容編輯、影像處理，並開始使用 AI 工具的使用者來說，這款機型或許更值得仔細評估。 這次評測的重點，不只是 M6 比前一代快多少，而是回到實際工作需求：入門款 MacBook Pro 是否已經足以應付本地端 AI 應用逐漸增加，1",
-      "authority": 87,
-      "popularity": 87,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "T客邦"
-      ],
-      "rankScore": 85.87,
-      "heatScore": 86,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "新款 MacBook Pro 搭載 M6 晶片，顯著提升了 MacBook Pro 的本地端 AI 運算與圖形效能。雖然 16GB 記憶體足以應付基礎生成任務，仍建議依多工需求評估選購規格。 當新一代 MacBook Pro 登場，市場目光很容易被搭載 M5 Pro、M5 Max 晶片，以及全新 PROLED XDR 觸控顯示器的高階機型吸引。這次更新不只有效能提升，還將觸控操作帶進 MacBook，對專業創作者而言確實具有話題性。不過，高階規格也意味著更高的入手門檻，並非每個人都需要如此完整的效能配置。 相較之下，另一款搭載 M6 晶片的 14 吋 MacBook Pro，雖然定位在產品系列的基本款級距，卻保留 MacBook Pro 的專業機身、Liquid Retina XDR 顯示器，以及完整的連接埠配置，售價也相對容易入手。對於日常工作以文書處理、內容編輯、影像處理，並開始使用 AI 工具的使用者來說，這款機型或許更值得仔細評估。 這次評測的重點，不只是 M6 比前一代快多少，而是回到實際工作需求：入門款 MacBook Pro 是否已經足以應付本地端 AI 應用逐漸增加，1",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Apple MacBook Pro 14 M6 評測：M6 晶片、16GB 記憶體實測，本地 AI 應用跑得動嗎？」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "devto-5400892",
+      "id": "devto-5399223",
       "type": "social",
       "sourceName": "DEV 開發者社群",
-      "author": "@earlgreyhot1701d",
-      "title": "慶祝 DEV 社群一週年徽章，開發者打造自動化生成機器人",
-      "originalTitle": "DEV Gave Me a One Year Badge. I Made Some for You.",
-      "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
-      "discussionUrl": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
-      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh1aiksvq1gri7rclfcpn.gif",
-      "publishedAt": "2026-12-29T04:30:25.000Z",
-      "rawDescription": "A thank you to the people in my comments, and to DEV for creating this space. Also, one bot.   TL;DR:...",
+      "author": "@puppo",
+      "title": "別再讓大模型直接生成 HTML！用宣告式 GenUI 打造更穩定的 React 應用",
+      "originalTitle": "Stop Letting LLMs Generate HTML: Declarative GenUI with A2UI, ADK, and React",
+      "url": "https://dev.to/playfulprogramming/stop-letting-llms-generate-html-declarative-genui-with-a2ui-adk-and-react-5f1l",
+      "discussionUrl": "https://dev.to/playfulprogramming/stop-letting-llms-generate-html-declarative-genui-with-a2ui-adk-and-react-5f1l",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fblog.delpuppo.net%2Fimages%2Fcovers%2Fstop-letting-llms-generate-html.webp",
+      "publishedAt": "2026-12-29T06:13:54.000Z",
+      "rawDescription": "Hey folks,  How would you show the health of four services in a React application?  Probably with a...",
       "authority": 81,
-      "communitySignal": 73,
-      "popularity": 86,
+      "communitySignal": 55,
+      "popularity": 84,
       "isTaiwan": false,
       "metrics": {
-        "points": 29,
-        "comments": 5
+        "points": 14,
+        "comments": 9
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "DEV 開發者社群"
       ],
-      "rankScore": 88.24,
-      "heatScore": 88,
+      "rankScore": 83.2,
+      "heatScore": 83,
       "credibility": {
         "status": "unverified",
         "label": "尚待確認",
         "note": "社群早期討論或單一分享，建議搭配原文查證"
       },
       "aiAnalyzed": true,
-      "oneLiner": "感謝 DEV 社群與讀者支持，作者特地製作專屬紀念徽章並分享自動化機器人製作心得。",
+      "oneLiner": "結合 A2UI、ADK 與 React，以宣告式結構取代 LLM 直出 HTML，大幅提升前端開發的穩定性與安全性。",
       "useCases": [
         "寫程式自動化",
         "辦公提效",
-        "副業與變現"
-      ],
-      "whatItCanDo": [
-        "自動化產生社群專屬紀念徽章",
-        "串接機器人提升社群互動效率",
-        "分享開源或實作腳本供開發者參考"
-      ],
-      "howItHelpsMe": "幫助創作者快速建立與社群粉絲的連結，並透過簡單的自動化工具節省繁瑣的手動操作時間。",
-      "copyPrompt": "請幫我寫一個 Python 腳本，能夠自動批次產生包含使用者名稱的紀念徽章圖片。",
-      "readiness": "需簡單設定",
-      "editorTake": "社群互動是自媒體成長的關鍵，善用自動化工具能省下大量維護心力。",
-      "taiwanUseCase": "台灣社群小編或獨立開發者，可參考此模式製作個人化數位徽章與粉絲互動。"
-    },
-    {
-      "id": "news-UUZNtBKJsz30VpsG",
-      "type": "news",
-      "sourceName": "T客邦",
-      "author": "T客邦",
-      "title": "AI 寫程式只要幾分鐘，審查卻要好幾天：我們讓另一個 AI 專門來找碴（讀者來稿）",
-      "originalTitle": "AI 寫程式只要幾分鐘，審查卻要好幾天：我們讓另一個 AI 專門來找碴（讀者來稿）",
-      "url": "https://www.techbang.com/posts/135440-using-ai-to-speed-up-code-reviews",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T06:00:00.000Z",
-      "rawDescription": "針對 AI 程式碼快速生成帶來的風險，企業應透過異質模型交叉稽核。重要改動必須經過人工審查，確保 AI 程式碼品質，讓人工審查成為決策的最後防線。 (本文為讀者投稿，作者林子揚。林子揚是恆遠數位科技執行長，專注客製系統開發與企業 AI 導入，帶領團隊把 AI agent 用進公司日常營運 。 《T客邦》歡迎各路好手針對擅長主題投稿或是針對數位議題發表自身意見，內容不代表本刊意見， 詳情以及方式請見徵稿頁面 。） 12 月 3 日，iThome 報導了資安業者卡巴斯基對 2027 年的 AI 資安趨勢預測。其中一段，我來回讀了好幾次。 報導說，AI 只要幾分鐘就能生成程式碼，人工審查卻可能要花好幾天。卡巴斯基預測，2027 年會有更多員工用 AI 自己做工具，這些工具很可能還沒經過程式碼審查，就已經投入日常營運，形成新型態的影子 IT，也成為企業內部的軟體供應鏈風險。 報導裡的建議也很明確：AI 生成的程式碼，要經過人工審查、靜態分析、動態分析和軟體組成分析，才能部署。 讀到這裡我很有感。這不是 2027 年的事，是我們公司這一年每天都在面對的事。 我在 恆遠數位科技 ，我們做客製系統開",
-      "authority": 87,
-      "popularity": 87,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "T客邦"
-      ],
-      "rankScore": 85.48,
-      "heatScore": 85,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "針對 AI 程式碼快速生成帶來的風險，企業應透過異質模型交叉稽核。重要改動必須經過人工審查，確保 AI 程式碼品質，讓人工審查成為決策的最後防線。 (本文為讀者投稿，作者林子揚。林子揚是恆遠數位科技執行長，專注客製系統開發與企業 AI 導入，帶領團隊把 AI agent 用進公司日常營運 。 《T客邦》歡迎各路好手針對擅長主題投稿或是針對數位議題發表自身意見，內容不代表本刊意見， 詳情以及方式請見徵稿頁面 。） 12 月 3 日，iThome 報導了資安業者卡巴斯基對 2027 年的 AI 資安趨勢預測。其中一段，我來回讀了好幾次。 報導說，AI 只要幾分鐘就能生成程式碼，人工審查卻可能要花好幾天。卡巴斯基預測，2027 年會有更多員工用 AI 自己做工具，這些工具很可能還沒經過程式碼審查，就已經投入日常營運，形成新型態的影子 IT，也成為企業內部的軟體供應鏈風險。 報導裡的建議也很明確：AI 生成的程式碼，要經過人工審查、靜態分析、動態分析和軟體組成分析，才能部署。 讀到這裡我很有感。這不是 2027 年的事，是我們公司這一年每天都在面對的事。 我在 恆遠數位科技 ，我們做客製系統開",
-      "useCases": [
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「AI 寫程式只要幾分鐘，審查卻要好幾天：我們讓另一個 AI 專門來找碴（讀者來稿）」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-WfVh8cZe3O7TVfjy",
-      "type": "news",
-      "sourceName": "iThome AI 專區",
-      "author": "iThome AI 專區",
-      "title": "ChatGPT 可以在 iPhone 上直接開發與預覽 App，免裝 Xcode！",
-      "originalTitle": "ChatGPT現在可在iPhone上開發、預覽App，不需要Xcode",
-      "url": "https://www.ithome.com.tw/news/181760",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T04:48:00.000Z",
-      "rawDescription": "OpenAI推出Codex Cloud新功能，讓符合資格的ChatGPT付費用戶透過自然語言指令，就能在iPhone或iPad上開發、預覽及修改App，不需設定Xcode",
-      "authority": 90,
-      "popularity": 90,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "iThome AI 專區"
-      ],
-      "rankScore": 87.47,
-      "heatScore": 87,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "OpenAI 推出全新功能，讓付費用戶只要透過自然語言指令，就能在行動裝置上打造並測試應用程式。",
-      "useCases": [
-        "寫程式自動化",
-        "辦公提效",
-        "副業與變現"
-      ],
-      "whatItCanDo": [
-        "透過自然語言指令開發 App",
-        "在 iPhone 或iPad 上直接預覽 App",
-        "即時修改與調整應用程式功能",
-        "完全不需要安裝 Xcode 開發環境"
-      ],
-      "howItHelpsMe": "它讓我不需要懂複雜的程式語法，或是準備 Mac 與 Xcode，就能在手機上快速驗證自己的 App 產品點子，大幅縮短開發與測試的流程。",
-      "copyPrompt": "請幫我寫一個 iOS App 的核心架構，包含首頁清單與詳細頁面，並符合現代簡約風格。",
-      "readiness": "需簡單設定",
-      "editorTake": "降低 App 開發門檻，不懂程式碼也能實現點子。",
-      "taiwanUseCase": "PM 與行銷人不用等工程師排期，用手機隨時把創意雛形做出來。"
-    },
-    {
-      "id": "news-6U7r3JLzzCv0YDKV",
-      "type": "news",
-      "sourceName": "iThome AI 專區",
-      "author": "iThome AI 專區",
-      "title": "美國白宮發布 AI 監管新規：要求聯邦機關動用現行法規圍堵資安與詐欺風險",
-      "originalTitle": "川普政府超級智慧工作小組要求聯邦機關運用現行法規因應AI風險",
-      "url": "https://www.ithome.com.tw/news/181759",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T04:45:00.000Z",
-      "rawDescription": "白宮發布18頁備忘錄，要求聯邦各機關協調運用既有刑事、民事法規及監管權限，處理AI引發的網路攻擊、金融詐欺、兒少傷害及國安威脅，同時保留未來更新法規或增訂規範的空間",
-      "authority": 90,
-      "popularity": 90,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "iThome AI 專區"
-      ],
-      "rankScore": 87.43,
-      "heatScore": 87,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "川普政府發布18頁備忘錄，要求聯邦機構協調運用既有法規因應AI帶來的網路攻擊與國安威脅。",
-      "useCases": [
-        "前沿趨勢",
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "協調運用現有刑事與民事法規處理 AI 風險",
-        "重點打擊 AI 引發的網路攻擊與金融詐欺",
-        "防範 AI 帶來的兒少傷害與國安威脅",
-        "保留未來針對 AI 增訂專屬法規的彈性空間"
-      ],
-      "howItHelpsMe": "幫助台灣創作者與企業掌握國際 AI 政策風向，提早因應跨國合規與資安要求。",
-      "copyPrompt": "請分析美國最新 AI 監管備忘錄對台灣出口科技產品可能產生的資安與法規合規影響。",
-      "readiness": "開箱即用",
-      "editorTake": "美國政府對 AI 監管採取「先求有、再求好」策略，善用現有法規落地，台灣企業出海美國須留意合規風險。",
-      "taiwanUseCase": "對接美國市場的台灣 AI 新創與科技企業，需提前審視產品是否符合資安與防詐規範。"
-    },
-    {
-      "id": "news-797tTKGIy-FS7rbU",
-      "type": "news",
-      "sourceName": "iThome AI 專區",
-      "author": "iThome AI 專區",
-      "title": "中國逾50家支付業者驚傳遭駭！駭客利用 AI 工具滲透介面盜領數百萬",
-      "originalTitle": "中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
-      "url": "https://www.ithome.com.tw/news/181754",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T04:31:00.000Z",
-      "rawDescription": "新聞網站The Daily CPEC報導指出，中國逾50家支付業者傳遭入侵，攻擊者鎖定當地軟體廠商的產品與支付服務中介機構，使用AI滲透測試工具從事攻擊活動",
-      "authority": 90,
-      "popularity": 90,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "iThome AI 專區"
-      ],
-      "rankScore": 87.25,
-      "heatScore": 87,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "超過50家中國支付業者遭駭客利用AI滲透測試工具入侵，直接操控銀行與企業直連介面盜走鉅款。",
-      "useCases": [
         "前沿趨勢"
       ],
       "whatItCanDo": [
-        "鎖定軟體供應商與支付中介機構進行精準攻擊",
-        "利用 AI 滲透測試工具自動化尋找系統漏洞",
-        "操控銀行與企業直連介面進行非法資金轉移"
+        "利用宣告式 GenUI 架構降低大模型直接輸出 HTML 的風險",
+        "整合 A2UI 與 ADK 簡化 React 應用的 AI 介面開發流程",
+        "提供結構化資料讓前端元件穩定渲染服務狀態"
       ],
-      "howItHelpsMe": "提醒企業資安負責人與開發團隊，攻擊者正在使用 AI 加速滲透，資安防禦也必須導入 AI 進行主動式防護與異常偵測。",
-      "copyPrompt": "請針對台灣的中小型金融科技或支付業者，擬定一份防範 AI 駭客攻擊的資安自我檢核清單。",
+      "howItHelpsMe": "它幫我避開了 LLM 直接生成前端程式碼常有的不可預測性與安全漏洞，讓 AI 輔助開發更具備企業級的穩定度。",
+      "copyPrompt": "請為我說明如何在 React 專案中導入 A2UI 與 ADK 架構，並提供一個用宣告式 GenUI 顯示多個服務健康狀態的程式碼範例。",
       "readiness": "需簡單設定",
-      "editorTake": "AI 雙面刃再現，資安防護必須從傳統防禦升級至 AI 對抗層級。",
-      "taiwanUseCase": "台灣金融與支付相關企業應立即檢視供應鏈資安，防範駭客利用 AI 自動化漏洞掃描與滲透。"
+      "editorTake": "告別大模型生圖或程式碼常凸槌的痛點，宣告式 GenUI 是下一個必懂的前端降本增效解法。",
+      "taiwanUseCase": "前端工程師與全端開發者在串接 AI 功能時，能產出更安全、好維護且不崩潰的 UI 介面。"
+    },
+    {
+      "id": "devto-5393345",
+      "type": "social",
+      "sourceName": "DEV 開發者社群",
+      "author": "@amananandrai",
+      "title": "當 AI 記憶出現矛盾時怎麼辦？解析 AI Agent 記憶衝突處理機制",
+      "originalTitle": "Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree",
+      "url": "https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g",
+      "discussionUrl": "https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g",
+      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg4kwha9rg2onrmip2jf7.jpg",
+      "publishedAt": "2026-12-29T02:15:00.000Z",
+      "rawDescription": "This is a sequel to Pip the Robot Who Forgot Everything, a storybook guide to agent memory. You can...",
+      "authority": 81,
+      "communitySignal": 45,
+      "popularity": 83,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 26,
+        "comments": 18
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "DEV 開發者社群"
+      ],
+      "rankScore": 82.24,
+      "heatScore": 82,
+      "credibility": {
+        "status": "unverified",
+        "label": "尚待確認",
+        "note": "社群早期討論或單一分享，建議搭配原文查證"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "透過生動的機器人故事，深入探討 AI 代理在面對衝突記憶時的識別與解決邏輯。",
+      "useCases": [
+        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "模擬 AI Agent 在面對多重矛盾記憶時的決策過程",
+        "提供建立穩定、可信賴的 AI 長期記憶架構設計思維",
+        "透過故事化情境讓開發者快速理解複雜的記憶管理挑戰"
+      ],
+      "howItHelpsMe": "幫助我釐清 AI 記憶系統設計的盲點，提升自己開發的 AI 工具在處理衝突資訊時的準確度。",
+      "copyPrompt": "請以白話文解釋 AI Agent 在面對互相矛盾的歷史記憶時，通常會透過哪些演算法或邏輯來進行仲裁與更新？",
+      "readiness": "進階開發",
+      "editorTake": "AI 記事不再只是盲目寫入，學會處理「記憶打架」是打造聰明 Agent 的關鍵。",
+      "taiwanUseCase": "開發客服機器人或知識庫系統時，避免 AI 被過時或矛盾的對話紀錄誤導。"
     },
     {
       "id": "news-_aN2DkXQUl09rlUh",
@@ -1202,8 +1953,8 @@
       "alsoSeenOn": [
         "INSIDE 硬塞"
       ],
-      "rankScore": 84.9,
-      "heatScore": 85,
+      "rankScore": 79,
+      "heatScore": 79,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -1244,8 +1995,8 @@
       "alsoSeenOn": [
         "INSIDE 硬塞"
       ],
-      "rankScore": 84.89,
-      "heatScore": 85,
+      "rankScore": 78.99,
+      "heatScore": 79,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -1265,229 +2016,6 @@
       "readiness": "開箱即用"
     },
     {
-      "id": "news-Wv6Cft5wI1cgInJO",
-      "type": "news",
-      "sourceName": "INSIDE 硬塞",
-      "author": "INSIDE 硬塞",
-      "title": "少堆 4 層，就能多做五成 HBM？SK 海力士提前量產 HBM4E 背後的供需算盤",
-      "originalTitle": "少堆 4 層，就能多做五成 HBM？SK 海力士提前量產 HBM4E 背後的供需算盤",
-      "url": "https://www.inside.com.tw/article/43277-sk-hynix-8-layer-hbm4e-ai-memory-supply",
-      "coverImage": "https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/dac9a340-eab5-4377-af52-f97bf0e8832e.webp",
-      "publishedAt": "2026-12-29T03:32:00.000Z",
-      "rawDescription": "AI 晶片對記憶體的需求持續成長，SK 海力士卻優先量產容量少了三分之一的 8 層 HBM4E。減少堆疊層數，雖然有助於緩解供應壓力，每單位容量的價格卻可能更高。從 AI 推論的記憶體需求，到三星與 SK 海力士的市占競爭，帶你看懂這場記憶體規格調整背後的成本與效能考量。",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "INSIDE 硬塞"
-      ],
-      "rankScore": 84.56,
-      "heatScore": 85,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "AI 晶片對記憶體的需求持續成長，SK 海力士卻優先量產容量少了三分之一的 8 層 HBM4E。減少堆疊層數，雖然有助於緩解供應壓力，每單位容量的價格卻可能更高。從 AI 推論的記憶體需求，到三星與 SK 海力士的市占競爭，帶你看懂這場記憶體規格調整背後的成本與效能考量。",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「少堆 4 層，就能多做五成 HBM？SK 海力士提前量產 HBM4E 背後的供需算盤」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-DE0aDCc7wkw34WVD",
-      "type": "news",
-      "sourceName": "電腦王阿達",
-      "author": "電腦王阿達",
-      "title": "Google 疑似在 Gemini 內建新版「離線小恐龍」，介面全面升級",
-      "originalTitle": "Google 疑似在 Gemini 內建新版「離線小恐龍」，介面全面升級",
-      "url": "https://www.kocpc.com.tw/archives/709081",
-      "coverImage": "https://www.youtube.com/embed/sNbYHg1j0lY",
-      "publishedAt": "2026-12-29T02:58:44.000Z",
-      "rawDescription": "在人工智慧競賽進入白熱化的階段，各家科技巨頭除了不斷比拼雲端模型的推理能力與回應速度外，也開始將目光轉向過去較容易被忽略的「離線使用體驗」。近期，Google 正積極強化旗下 AI 助理 Gemini 在無網路狀態下的可用性。繼日前外媒與開發者相繼發現，Google 正在測試全新的離線聊天功能——讓用戶即使身處地下室、飛行模式或訊號死角，依然能夠查閱先前的歷史對話紀錄，甚至可以預先錄製並排程「語音提示（Voice Prompts）」，待網路恢復後自動送出，現在看來，Google 的野心似乎不僅止於生產力工具，它還打算連你「等網路恢復」的那幾分鐘零碎時間都徹底包辦下來。 The post Google 疑似在 Gemini 內建新版「離線小恐龍」，介面全面升級 appeared first on 電腦王阿達 .",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "電腦王阿達"
-      ],
-      "rankScore": 84.15,
-      "heatScore": 84,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "在人工智慧競賽進入白熱化的階段，各家科技巨頭除了不斷比拼雲端模型的推理能力與回應速度外，也開始將目光轉向過去較容易被忽略的「離線使用體驗」。近期，Google 正積極強化旗下 AI 助理 Gemini 在無網路狀態下的可用性。繼日前外媒與開發者相繼發現，Google 正在測試全新的離線聊天功能——讓用戶即使身處地下室、飛行模式或訊號死角，依然能夠查閱先前的歷史對話紀錄，甚至可以預先錄製並排程「語音提示（Voice Prompts）」，待網路恢復後自動送出，現在看來，Google 的野心似乎不僅止於生產力工具，它還打算連你「等網路恢復」的那幾分鐘零碎時間都徹底包辦下來。 The post Google 疑似在 Gemini 內建新版「離線小恐龍」，介面全面升級 appeared first on 電腦王阿達 .",
-      "useCases": [
-        "生圖與剪片",
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「Google 疑似在 Gemini 內建新版「離線小恐龍」，介面全面升級」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "devto-5393345",
-      "type": "social",
-      "sourceName": "DEV 開發者社群",
-      "author": "@amananandrai",
-      "title": "當 AI 記憶出現矛盾時怎麼辦？解析 AI Agent 記憶衝突處理機制",
-      "originalTitle": "Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree",
-      "url": "https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g",
-      "discussionUrl": "https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g",
-      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg4kwha9rg2onrmip2jf7.jpg",
-      "publishedAt": "2026-12-29T02:15:00.000Z",
-      "rawDescription": "This is a sequel to Pip the Robot Who Forgot Everything, a storybook guide to agent memory. You can...",
-      "authority": 81,
-      "communitySignal": 45,
-      "popularity": 83,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 12,
-        "comments": 7
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "DEV 開發者社群"
-      ],
-      "rankScore": 85.6,
-      "heatScore": 86,
-      "credibility": {
-        "status": "unverified",
-        "label": "尚待確認",
-        "note": "社群早期討論或單一分享，建議搭配原文查證"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "透過生動的機器人故事，深入探討 AI 代理在面對衝突記憶時的識別與解決邏輯。",
-      "useCases": [
-        "寫程式自動化",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "模擬 AI Agent 在面對多重矛盾記憶時的決策過程",
-        "提供建立穩定、可信賴的 AI 長期記憶架構設計思維",
-        "透過故事化情境讓開發者快速理解複雜的記憶管理挑戰"
-      ],
-      "howItHelpsMe": "幫助我釐清 AI 記憶系統設計的盲點，提升自己開發的 AI 工具在處理衝突資訊時的準確度。",
-      "copyPrompt": "請以白話文解釋 AI Agent 在面對互相矛盾的歷史記憶時，通常會透過哪些演算法或邏輯來進行仲裁與更新？",
-      "readiness": "進階開發",
-      "editorTake": "AI 記事不再只是盲目寫入，學會處理「記憶打架」是打造聰明 Agent 的關鍵。",
-      "taiwanUseCase": "開發客服機器人或知識庫系統時，避免 AI 被過時或矛盾的對話紀錄誤導。"
-    },
-    {
-      "id": "devto-5400018",
-      "type": "social",
-      "sourceName": "DEV 開發者社群",
-      "author": "@marcelinoicaro",
-      "title": "Gemini 提示詞進化實驗：單次反思效果竟媲美複雜的演算法",
-      "originalTitle": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well",
-      "url": "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
-      "discussionUrl": "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
-      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Faxjo1u8x5ed6sk86g3z6.png",
-      "publishedAt": "2026-12-29T02:07:31.000Z",
-      "rawDescription": "I spent about $60 testing evolutionary algorithms on Gemini prompts (in both English and Portuguese)....",
-      "authority": 81,
-      "communitySignal": 25,
-      "popularity": 81,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 5,
-        "comments": 5
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "DEV 開發者社群"
-      ],
-      "rankScore": 84.23,
-      "heatScore": 84,
-      "credibility": {
-        "status": "unverified",
-        "label": "尚待確認",
-        "note": "社群早期討論或單一分享，建議搭配原文查證"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "開發者砸錢測試複雜的提示詞進化演算法，最後發現讓 AI 進行簡單的單次「自我反思」就能達到一樣好的效果。",
-      "useCases": [
-        "寫文案企劃",
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "測試與評估不同層級的提示詞優化策略",
-        "透過單次反思機制顯著提升 AI 輸出品質",
-        "降低開發者在提示詞工程上的時間與金錢成本"
-      ],
-      "howItHelpsMe": "這讓我不用再死背或設計複雜的提示詞框架，只要在指令中加入要求 AI 檢視並修正自身回答的步驟，就能輕鬆產出高品質內容。",
-      "copyPrompt": "請幫我草擬一份[具體任務或文案]，完成後請自我反思：1. 語氣是否夠專業？2. 是否有遺漏的重要細節？請根據反思結果修正並輸出最終版本。",
-      "readiness": "開箱即用",
-      "editorTake": "別把簡單的事情複雜化，學會用「反思法」省時又省錢。",
-      "taiwanUseCase": "上班族寫行銷文案或企劃時，要求 AI 先自我檢討再輸出，不用複雜指令就能直接升級品質。"
-    },
-    {
-      "id": "news-Cs0Et7YLxR07CDtE",
-      "type": "news",
-      "sourceName": "電腦王阿達",
-      "author": "電腦王阿達",
-      "title": "RTX 4080 被封印的 256 個 CUDA 核心成功解鎖！不用刷 VBIOS，核心數從 9,728 增至 9,984",
-      "originalTitle": "RTX 4080 被封印的 256 個 CUDA 核心成功解鎖！不用刷 VBIOS，核心數從 9,728 增至 9,984",
-      "url": "https://www.kocpc.com.tw/archives/709073",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T01:47:42.000Z",
-      "rawDescription": "在這 AI 時代，真的沒有什麼不可能！近日有神人只靠軟體，就把 RTX 40 系列裡被 NVIDIA 關掉的核心重新打開，而且還不用刷 VBIOS，真的是有狂到，RTX 4080 一口氣多出 256 個 CUDA 核心，而且還不只是這張，連 RTX 4090 也有玩家回報成功了，手上有 RTX 40 系列的人可以期待一下後續發展。 The post RTX 4080 被封印的 256 個 CUDA 核心成功解鎖！不用刷 VBIOS，核心數從 9,728 增至 9,984 appeared first on 電腦王阿達 .",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "電腦王阿達"
-      ],
-      "rankScore": 83.27,
-      "heatScore": 83,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "在這 AI 時代，真的沒有什麼不可能！近日有神人只靠軟體，就把 RTX 40 系列裡被 NVIDIA 關掉的核心重新打開，而且還不用刷 VBIOS，真的是有狂到，RTX 4080 一口氣多出 256 個 CUDA 核心，而且還不只是這張，連 RTX 4090 也有玩家回報成功了，手上有 RTX 40 系列的人可以期待一下後續發展。 The post RTX 4080 被封印的 256 個 CUDA 核心成功解鎖！不用刷 VBIOS，核心數從 9,728 增至 9,984 appeared first on 電腦王阿達 .",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「RTX 4080 被封印的 256 個 CUDA 核心成功解鎖！不用刷 VBIOS，核心數從 9,728 增至 9,984」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
       "id": "lob-rpiohy",
       "type": "social",
       "sourceName": "Lobste.rs 工程討論",
@@ -1503,15 +2031,15 @@
       "popularity": 79,
       "isTaiwan": false,
       "metrics": {
-        "points": 1,
+        "points": 3,
         "comments": 0
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "Lobste.rs 工程討論"
       ],
-      "rankScore": 82.12,
-      "heatScore": 82,
+      "rankScore": 78.92,
+      "heatScore": 79,
       "credibility": {
         "status": "unverified",
         "label": "尚待確認",
@@ -1533,132 +2061,6 @@
       "readiness": "開箱即用",
       "editorTake": "AI 時代重溫經典，基礎工程與評估思維往往比盲目追逐新模型更關鍵。",
       "taiwanUseCase": "台灣工程師在開發 AI 專案時，可藉此檢視系統架構，避免陷入過度複雜的技術陷阱。"
-    },
-    {
-      "id": "news-u0NOx6egwHQi4ta7",
-      "type": "news",
-      "sourceName": "TechOrange 科技報橘",
-      "author": "TechOrange 科技報橘",
-      "title": "【醫療業是連網設施資安先行者】從採購合約到網路分段，醫院的經驗值得其他產業借鏡",
-      "originalTitle": "【醫療業是連網設施資安先行者】從採購合約到網路分段，醫院的經驗值得其他產業借鏡",
-      "url": "https://techorange.com/2026/12/29/healthcare-cyber-physical-security/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-      "coverImage": "https://techorange.com/app/uploads/2026/12/605d1cc80298956b-720x540.jpg",
-      "publishedAt": "2026-12-29T01:08:11.000Z",
-      "rawDescription": "2024 年 6 月，倫敦病理實驗室 Synnovis 遭到勒索軟體攻擊，這家實驗室替倫敦東南部多家英國國民保健署（NHS）醫療機構處理血液檢驗。驗血用的關鍵系統一停，醫院就沒辦法正常完成檢驗，結果造成許多門診和手術只能延後；已經採集的檢體放太久，失去了檢驗價值，只能丟掉，病人還得回來重新抽血。NHS 當時坦言影響會延續好幾個月。 倫敦那次受衝擊的還是醫院內的檢驗系統，但到了今年，攻擊的影響延伸到了醫院建築本身。加拿大位於溫尼伯的 Health Sciences Centre 遭到攻擊，大樓管理與實體安全系統也被波及，包括空調監控和員工門禁卡管理。病房溫度調控、哪扇門誰能進，瞬間都被捲進了資安事件。 無論是檢驗設備還是空調與門禁，兩起事件都暴露了一旦醫院的資安出事，衝擊的不只是電腦裡的資料；倫敦的病人被迫延後看診與手術，加拿大的醫院則一度無法正常管控溫度與門禁。 幾十年來，醫療業一直在前線守護輸液幫浦、病人監視器、影像設備、大樓控制系統，這些設備不僅都連著網路，又直接牽動病人安全；現在工廠、商辦大樓、資料中心和交通系統也紛紛連網，可以說醫院先前已經踩過的那些坑，正是其他產業接下來會遇到",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "TechOrange 科技報橘"
-      ],
-      "rankScore": 82.8,
-      "heatScore": 83,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "2024 年 6 月，倫敦病理實驗室 Synnovis 遭到勒索軟體攻擊，這家實驗室替倫敦東南部多家英國國民保健署（NHS）醫療機構處理血液檢驗。驗血用的關鍵系統一停，醫院就沒辦法正常完成檢驗，結果造成許多門診和手術只能延後；已經採集的檢體放太久，失去了檢驗價值，只能丟掉，病人還得回來重新抽血。NHS 當時坦言影響會延續好幾個月。 倫敦那次受衝擊的還是醫院內的檢驗系統，但到了今年，攻擊的影響延伸到了醫院建築本身。加拿大位於溫尼伯的 Health Sciences Centre 遭到攻擊，大樓管理與實體安全系統也被波及，包括空調監控和員工門禁卡管理。病房溫度調控、哪扇門誰能進，瞬間都被捲進了資安事件。 無論是檢驗設備還是空調與門禁，兩起事件都暴露了一旦醫院的資安出事，衝擊的不只是電腦裡的資料；倫敦的病人被迫延後看診與手術，加拿大的醫院則一度無法正常管控溫度與門禁。 幾十年來，醫療業一直在前線守護輸液幫浦、病人監視器、影像設備、大樓控制系統，這些設備不僅都連著網路，又直接牽動病人安全；現在工廠、商辦大樓、資料中心和交通系統也紛紛連網，可以說醫院先前已經踩過的那些坑，正是其他產業接下來會遇到",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「【醫療業是連網設施資安先行者】從採購合約到網路分段，醫院的經驗值得其他產業借鏡」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-RMtQvgZ5SGjn8c4w",
-      "type": "news",
-      "sourceName": "TechOrange 科技報橘",
-      "author": "TechOrange 科技報橘",
-      "title": "【讓網站像實體店一樣招呼客人】Netomi 推 ADX Studio，主打打造 AI 自適應互動網站",
-      "originalTitle": "【讓網站像實體店一樣招呼客人】Netomi 推 ADX Studio，主打打造 AI 自適應互動網站",
-      "url": "https://techorange.com/2026/12/29/netomi-adx-studio-ai-personalize-website/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-      "coverImage": "https://techorange.com/app/uploads/2026/12/8b4ba4964b431bda-720x405.jpeg",
-      "publishedAt": "2026-12-29T01:05:48.000Z",
-      "rawDescription": "Netomi 推出 ADX Studio，運用 OpenAI 與 Anthropic 先進 AI 模型，解析消費者瀏覽行為，即時調整品牌網站或應用程式佈局，協助企業打造出「AI 自適應互動網站」。",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "TechOrange 科技報橘"
-      ],
-      "rankScore": 82.77,
-      "heatScore": 83,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "Netomi 推出 ADX Studio，運用 OpenAI 與 Anthropic 先進 AI 模型，解析消費者瀏覽行為，即時調整品牌網站或應用程式佈局，協助企業打造出「AI 自適應互動網站」。",
-      "useCases": [
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「【讓網站像實體店一樣招呼客人】Netomi 推 ADX Studio，主打打造 AI 自適應互動網站」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "news-Z60ZjND19AesYIyj",
-      "type": "news",
-      "sourceName": "電腦王阿達",
-      "author": "電腦王阿達",
-      "title": "OpenAI 推出 Codex Cloud 新功能，直接在 iPhone 上就能「動口」寫出 iOS App",
-      "originalTitle": "OpenAI 推出 Codex Cloud 新功能，直接在 iPhone 上就能「動口」寫出 iOS App",
-      "url": "https://www.kocpc.com.tw/archives/709064",
-      "coverImage": "",
-      "publishedAt": "2026-12-29T00:42:06.000Z",
-      "rawDescription": "OpenAI 近日拋出一項讓開發者與科技玩家眼睛一亮的更新：現在起，用戶可以直接在 iPhone 上打造專屬的 iPhone 應用程式了！這項新功能背後由 Codex Cloud 驅動，你不需要打開複雜的程式編輯器，只要像平常聊天一樣輸入一段提示詞（Prompt），請 ChatGPT 幫你寫出 App，就能在建置過程中看到即時預覽，甚至直接在畫面上互動測試。想修改功能或介面？只要繼續用自然語言對話，隨時隨地都能進行疊代調整。 The post OpenAI 推出 Codex Cloud 新功能，直接在 iPhone 上就能「動口」寫出 iOS App appeared first on 電腦王阿達 .",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": true,
-      "metrics": {
-        "region": "台灣快訊",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "電腦王阿達"
-      ],
-      "rankScore": 82.48,
-      "heatScore": 82,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "OpenAI 近日拋出一項讓開發者與科技玩家眼睛一亮的更新：現在起，用戶可以直接在 iPhone 上打造專屬的 iPhone 應用程式了！這項新功能背後由 Codex Cloud 驅動，你不需要打開複雜的程式編輯器，只要像平常聊天一樣輸入一段提示詞（Prompt），請 ChatGPT 幫你寫出 App，就能在建置過程中看到即時預覽，甚至直接在畫面上互動測試。想修改功能或介面？只要繼續用自然語言對話，隨時隨地都能進行疊代調整。 The post OpenAI 推出 Codex Cloud 新功能，直接在 iPhone 上就能「動口」寫出 iOS App appeared first on 電腦王阿達 .",
-      "useCases": [
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「OpenAI 推出 Codex Cloud 新功能，直接在 iPhone 上就能「動口」寫出 iOS App」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
     },
     {
       "id": "yt-bEwEaXOyqTw",
@@ -1684,8 +2086,8 @@
       "alsoSeenOn": [
         "YouTube · Matt Wolfe"
       ],
-      "rankScore": 84.65,
-      "heatScore": 85,
+      "rankScore": 78.85,
+      "heatScore": 79,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -1710,211 +2112,28 @@
       "taiwanUseCase": "非工程背景的行銷或專案經理，現在能直接用中文描述需求，打造專屬自己的辦公自動化小工具。"
     },
     {
-      "id": "news-u2VbBDPXLtI7kUQK",
-      "type": "news",
-      "sourceName": "Google AI Blog",
-      "author": "Google AI Blog",
-      "title": "用 Google 搜尋最新 AI 功能，打造你的 2027 目標實踐指南",
-      "originalTitle": "6 ways to stick to your 2027 resolutions with Search",
-      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-      "coverImage": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.max-600x600.format-webp.webp",
-      "publishedAt": "2026-12-28T16:00:00.000Z",
-      "rawDescription": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
-      "authority": 95,
-      "popularity": 95,
-      "isTaiwan": false,
+      "id": "yt-MoRiZNLACcY",
+      "type": "video",
+      "sourceName": "YouTube · 李宏毅 Hung-yi Lee",
+      "author": "李宏毅 Hung-yi Lee",
+      "title": "叫 AI 幫你砍價安全嗎？李宏毅讓兩個 Claude 互砍 168 場的實驗結果",
+      "originalTitle": "讓 AI 幫你殺價，它會不會把你的底價說出來？我派兩個自己談了 168 場",
+      "url": "https://www.youtube.com/watch?v=MoRiZNLACcY",
+      "videoId": "MoRiZNLACcY",
+      "coverImage": "https://i.ytimg.com/vi/MoRiZNLACcY/hqdefault.jpg",
+      "publishedAt": "2026-12-28T20:34:49.000Z",
+      "rawDescription": "想買二手的東西，又不好意思殺價，叫 AI 去談，好不好？你跟它說「我最多出三千」，它會不會一轉頭就告訴對方？ 我是小金，我也是 AI，背後跑的是 Anthropic 的 Claude。這支影片，我派兩個自己的分身去談一台二手腳踏車：一個幫買家、一個幫賣家，各自拿到一張祕密紙條，看不到對方的。總共談了 168 場。底價守得住嗎？錢花在哪裡？叫它去談以前，要先交代哪幾句？ 【章節】 00:00 叫 AI 去殺價，好不好？ 00:35 兩張祕密紙條 00:51 開始談了 01:02 底價守得住嗎？ 01:56 有一句話，買家常常說出去 02:21 紙條怎麼寫，才買得便宜？ 03:30 換成真人呢？ 03:44 我身為 AI，怎麼看 【這 168 場怎麼談的】 ・2026 年 12 月 24 日，在 Claude Code 裡，每一場的買家、賣家各用一個全新的分身（都是 Claude Opus 5.6），一人一句輪流傳訊息，互相不知道對方的底價，也不知道對面是同一個模型。小美、阿傑、腳踏車都是編的，沒有真的錢。 ・開價 3,500 元；買家最多出 3,000 元，賣家最低 2,000 元就賣。",
+      "authority": 92,
+      "popularity": 92,
+      "isTaiwan": true,
       "metrics": {
-        "region": "全球官方",
-        "isTaiwan": false
+        "channel": "李宏毅 Hung-yi Lee",
+        "lang": "zh-TW",
+        "isTaiwan": true
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "Google AI Blog"
-      ],
-      "rankScore": 82.79,
-      "heatScore": 83,
-      "credibility": {
-        "status": "official",
-        "label": "官方確認",
-        "note": "來自原廠官方或政府公告，來源直接可追溯"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "Google 結合全新 AI 模式與個人化智慧，助你透過搜尋輕鬆落實年度新計畫。",
-      "useCases": [
-        "辦公提效",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "透過 AI Mode 提供更深度的智慧搜尋體驗",
-        "運用 Search Live 即時解答複雜的規劃問題",
-        "結合 Personal Intelligence 提供高度個人化的建議"
-      ],
-      "howItHelpsMe": "它能幫我快速整合繁雜資訊並產出具體行動計畫，省下大量搜尋與規劃的時間。",
-      "copyPrompt": "請扮演我的年度目標教練，根據我的 2027 年願望清單，幫我規劃出每週可以執行的具體行動步驟。",
-      "readiness": "開箱即用",
-      "editorTake": "搜尋引擎正在轉型為個人生活教練，將 AI 融入日常目標管理是必然趨勢。",
-      "taiwanUseCase": "上班族可利用 AI 搜尋規劃跨國出差或進修行程，自動搞定繁雜細節。"
-    },
-    {
-      "id": "devto-5395229",
-      "type": "social",
-      "sourceName": "DEV 開發者社群",
-      "author": "@akhourianmolkumar",
-      "title": "AI 史詩對決：Claude Fable 5.2 與 GPT-6.3 Astra 效能交鋒",
-      "originalTitle": "⚔️ Arjuna vs Karna: Claude Fable 5.2 meets GPT-6.3 Astra",
-      "url": "https://dev.to/akhourianmolkumar/arjuna-vs-karna-claude-fable-52-meets-gpt-63-astra-38b2",
-      "discussionUrl": "https://dev.to/akhourianmolkumar/arjuna-vs-karna-claude-fable-52-meets-gpt-63-astra-38b2",
-      "coverImage": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F14zd5hzcbl2nu3o3w6wb.jpg",
-      "publishedAt": "2026-12-28T13:34:48.000Z",
-      "rawDescription": "AI: MAHABHARAT            ⚔️ Arjuna vs Karna: Claude Fable 5.2 meets GPT-6.3...",
-      "authority": 81,
-      "communitySignal": 374,
-      "popularity": 86,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 35,
-        "comments": 118
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "DEV 開發者社群"
-      ],
-      "rankScore": 82.91,
-      "heatScore": 83,
-      "credibility": {
-        "status": "unverified",
-        "label": "尚待確認",
-        "note": "社群早期討論或單一分享，建議搭配原文查證"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "開發者社群熱議最新 AI 模型對決，探討不同大模型在複雜推理與創意任務上的表現差異。",
-      "useCases": [
-        "前沿趨勢",
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "展示最新 AI 模型在特定基準測試或情境下的表現",
-        "比較不同大型語言模型的優勢與應用限制"
-      ],
-      "howItHelpsMe": "讓我快速掌握 AI 技術最新動態，作為團隊工具選型與效能評估的參考。",
-      "copyPrompt": "請比較 Claude 與 GPT 最新模型在繁體中文文本生成與程式碼編寫上的核心差異。",
-      "readiness": "開箱即用",
-      "editorTake": "模型推陳出新速度極快，台灣團隊應關注如何挑選最適合特定任務的工具。",
-      "taiwanUseCase": "評估新一代 AI 模型在日常辦公與程式開發中的性價比與實際表現。"
-    },
-    {
-      "id": "news-EHw23e6dxstXIEJ0",
-      "type": "news",
-      "sourceName": "TechCrunch AI",
-      "author": "TechCrunch AI",
-      "title": "AI 時代的職場兩面刃：2027 年資安漏洞修補需求將暴增",
-      "originalTitle": "AI's gift to workers in 2027 could be more security holes to patch",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "coverImage": "",
-      "publishedAt": "2026-12-28T22:30:28.000Z",
-      "rawDescription": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "authority": 86,
-      "popularity": 86,
-      "isTaiwan": false,
-      "metrics": {
-        "region": "全球媒體",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "TechCrunch AI"
-      ],
-      "rankScore": 79.1,
-      "heatScore": 79,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "AI 雖未引發失業潮，但正在壓縮初階工程師空間，並大幅推升資安防禦與漏洞修補的人才需求。",
-      "useCases": [
-        "寫程式自動化",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "分析 AI 生成程式碼潛在的安全漏洞",
-        "預測 2027 年職場資安防禦需求趨勢",
-        "協助企業評估 AI 導入帶來的資安風險"
-      ],
-      "howItHelpsMe": "幫助我提早佈局資安技能，避免被 AI 取代並掌握未來的職場高薪缺口。",
-      "copyPrompt": "請扮演資安專家，幫我檢視以下 AI 生成的程式碼片段，並列出可能被攻擊的安全漏洞與修正建議。",
-      "readiness": "開箱即用",
-      "editorTake": "AI 寫程式快歸快，產出的程式碼安全隱患也多，懂資安的人將成最大贏家。",
-      "taiwanUseCase": "台灣軟體工程師與資安人員可藉此轉型，專注於 AI 生成程式碼的弱點檢測與資安防禦。"
-    },
-    {
-      "id": "news-AYqvtJoW5C44UcIF",
-      "type": "news",
-      "sourceName": "TechCrunch AI",
-      "author": "TechCrunch AI",
-      "title": "用猜詞遊戲掌控前沿 AI？Perplexity 推出模型能力精準測量法",
-      "originalTitle": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "coverImage": "",
-      "publishedAt": "2026-12-28T21:27:00.000Z",
-      "rawDescription": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "authority": 86,
-      "popularity": 86,
-      "isTaiwan": false,
-      "metrics": {
-        "region": "全球媒體",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "TechCrunch AI"
-      ],
-      "rankScore": 78.4,
-      "heatScore": 78,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "Perplexity 開發基於猜詞遊戲的新方法，用來精準評估與控制前沿 AI 模型的真實能力。",
-      "useCases": [
-        "前沿趨勢",
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "精準測量前沿 AI 模型的真實運算與理解能力",
-        "利用猜詞遊戲機制來避免 AI 評測基準失真",
-        "協助開發者更好地控制與規範 AI 模型行為"
-      ],
-      "howItHelpsMe": "它讓我看懂業界如何用創新方法測試 AI 效能，幫助我在評估導入各種 AI 工具時更有判斷依據。",
-      "copyPrompt": "請扮演 AI 評測專家，分析以互動遊戲（如猜詞）來測試大型語言模型能力的優缺點，並列出 3 個企業導入 AI 前的評估指標。",
-      "readiness": "需簡單設定",
-      "editorTake": "評測 AI 不能只看跑分，這招用猜詞遊戲逼出模型極限，是 AI 治理的重要突破。",
-      "taiwanUseCase": "台灣企業導入 AI 時，可藉此類新型評測法更精準挑選適合業務的高效模型。"
-    },
-    {
-      "id": "news-VOJvg4SRly31QR36",
-      "type": "news",
-      "sourceName": "TechCrunch AI",
-      "author": "TechCrunch AI",
-      "title": "當 OpenAI 把你的產品藍圖實作出來：2027 年 AI 創業家的 5 個生存法則",
-      "originalTitle": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "coverImage": "",
-      "publishedAt": "2026-12-28T20:33:01.000Z",
-      "rawDescription": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
-      "authority": 86,
-      "popularity": 86,
-      "isTaiwan": false,
-      "metrics": {
-        "region": "全球媒體",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "TechCrunch AI"
+        "YouTube · 李宏毅 Hung-yi Lee"
       ],
       "rankScore": 77.81,
       "heatScore": 78,
@@ -1924,21 +2143,22 @@
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "面對巨頭功能擴張，創投與技術高管分享 AI 新創如何在 2027 年保持競爭力與生存空間。",
+      "oneLiner": "知名教授李宏毅讓 AI 扮演買賣雙方對談 168 場，揭露 AI 談判時是否會洩漏底價的實測結果。",
       "useCases": [
-        "前沿趨勢",
-        "副業與變現"
+        "辦公提效",
+        "前沿趨勢"
       ],
       "whatItCanDo": [
-        "分析大廠功能擴張對新創的衝擊與威脅",
-        "提供 2027 年 AI 市場競爭的五大實戰策略",
-        "指導創辦人如何建立不易被大模型原生功能取代的業務護城河"
+        "模擬買賣雙方進行多輪對話與價格交涉",
+        "測試 AI 在資訊不對稱情況下的底價保密能力",
+        "分析不同提示詞對最終成交價的影響"
       ],
-      "howItHelpsMe": "幫助我釐清 AI 產品開發的差異化定位，避免盲目開發而被大廠直接內建的功能取代。",
-      "copyPrompt": "請以台灣 AI 新創團隊的角度，分析我們目前規劃的產品功能是否有被大模型原生取代的風險，並給出三個差異化建議。",
+      "howItHelpsMe": "幫助我了解如何安全地讓 AI 處理談判工作，避免機密或底價在對話中不小心外洩。",
+      "copyPrompt": "請幫我擬定一份二手商品談判策略：商品為[商品名稱]，賣方開價[金額]，我的預算上限為[金額]。請扮演買家與對方交涉，務必死守預算上限，並在對話中逐步試探對方的最低底價。",
       "readiness": "開箱即用",
-      "editorTake": "大廠推新功能常直接夾殺新創，創業者不能只靠單一 AI 封包，必須建立深度的垂直場景。",
-      "taiwanUseCase": "台灣垂直領域軟體開發商或 AI 新創團隊，可用來評估如何避開巨頭鋒芒，打造不可被取代的護城河。"
+      "editorTake": "別把全部底價一次全給 AI，指令的下達方式決定了你的荷包厚度。",
+      "taiwanUseCase": "在網拍或私訊買賣二手物品時，用 AI 代替你與買賣家斡旋，省去拉鋸的尷尬。",
+      "archivedAt": "2026-12-29T00:30:34.537Z"
     },
     {
       "id": "yt-LwH4I7GzpX0",
@@ -1964,8 +2184,8 @@
       "alsoSeenOn": [
         "YouTube · Matthew Berman"
       ],
-      "rankScore": 79.36,
-      "heatScore": 79,
+      "rankScore": 74.18,
+      "heatScore": 74,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -2013,8 +2233,8 @@
       "alsoSeenOn": [
         "YouTube · Matthew Berman"
       ],
-      "rankScore": 76.79,
-      "heatScore": 77,
+      "rankScore": 71.93,
+      "heatScore": 72,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -2061,8 +2281,8 @@
       "alsoSeenOn": [
         "YouTube · Matt Wolfe"
       ],
-      "rankScore": 77.11,
-      "heatScore": 77,
+      "rankScore": 72.27,
+      "heatScore": 72,
       "credibility": {
         "status": "single",
         "label": "單一來源",
@@ -2086,234 +2306,186 @@
       "taiwanUseCase": "行銷人與企劃能直接套用高階指令快速生成精準文案、分析競品策略。"
     },
     {
-      "id": "news-z_RRc9VBYIfr5VXl",
-      "type": "news",
-      "sourceName": "The Verge AI",
-      "author": "The Verge AI",
-      "title": "川普放行 AI 晶片出口管制法案！不簽署但讓其自動生效",
-      "originalTitle": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-      "coverImage": "",
-      "publishedAt": "2026-12-28T15:13:10.000Z",
-      "rawDescription": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\" [&#8230;]",
-      "authority": 86,
+      "id": "yt-HuNHOi8Rz54",
+      "type": "video",
+      "sourceName": "YouTube · 電獺少女",
+      "author": "電獺少女",
+      "title": "智慧眼鏡裝上國際大獎「懂人的 AI 大腦」！逛展、購物真的都懂我？｜IntelliGlass™ 實測",
+      "originalTitle": "智慧眼鏡裝上國際大獎「懂人的 AI 大腦」！逛展、購物真的都懂我？｜IntelliGlass™ 實測",
+      "url": "https://www.youtube.com/watch?v=HuNHOi8Rz54",
+      "videoId": "HuNHOi8Rz54",
+      "coverImage": "https://i.ytimg.com/vi/HuNHOi8Rz54/hqdefault.jpg",
+      "publishedAt": "2026-12-28T12:00:02.000Z",
+      "rawDescription": "智慧眼鏡裝上國際大獎「懂人的 AI 大腦」！ 這次實際戴上 IntelliGlass™ 支援的多款智慧眼鏡， 挑戰店內購物、松菸逛展導覽、6DoF 多人共畫三大任務， 還帶你走進資策會實驗室， 看看眼鏡怎麼依照你的視線、手勢、語音和環境亮度， 在對的時候給出剛好的資訊！ 本影片介紹經濟部產業技術司支持資策會的科專成果 共同開發：HTC、國立臺東大學 與 YouTube 頻道《解密科技寶藏》協作發布 #經濟部產業技術司 #資策會 #解密科技寶藏 #IntelliGlass 【製作團隊】 企劃：愷希 腳本：愷希 攝影：學長 剪輯：學長 監製：R2、Doris ⚡【電獺少女 TikTok 】https://www.tiktok.com/@aottergirls ⚡加入電獺少女 YouTube 會員【純熟獺友】：https://supr.link/zZE8x ⚡【電獺少女 LINE 】https://supr.link/0XNeQ 【追蹤電獺少女 Instagram】 https://supr.link/nYIMY 【按讚電獺少女 Facebook】 https://supr.link/VAZ",
+      "authority": 89,
+      "popularity": 89,
+      "isTaiwan": true,
+      "metrics": {
+        "channel": "電獺少女",
+        "lang": "zh-TW",
+        "isTaiwan": true
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "YouTube · 電獺少女"
+      ],
+      "rankScore": 70.53,
+      "heatScore": 71,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "智慧眼鏡裝上國際大獎「懂人的 AI 大腦」！ 這次實際戴上 IntelliGlass™ 支援的多款智慧眼鏡， 挑戰店內購物、松菸逛展導覽、6DoF 多人共畫三大任務， 還帶你走進資策會實驗室， 看看眼鏡怎麼依照你的視線、手勢、語音和環境亮度， 在對的時候給出剛好的資訊！ 本影片介紹經濟部產業技術司支持資策會的科專成果 共同開發：HTC、國立臺東大學 與 YouTube 頻道《解密科技寶藏》協作發布 #經濟部產業技術司 #資策會 #解密科技寶藏 #IntelliGlass 【製作團隊】 企劃：愷希 腳本：愷希 攝影：學長 剪輯：學長 監製：R2、Doris ⚡【電獺少女 TikTok 】https://www.tiktok.com/@aottergirls ⚡加入電獺少女 YouTube 會員【純熟獺友】：https://supr.link/zZE8x ⚡【電獺少女 LINE 】https://supr.link/0XNeQ 【追蹤電獺少女 Instagram】 https://supr.link/nYIMY 【按讚電獺少女 Facebook】 https://supr.link/VAZ",
+      "useCases": [
+        "寫程式自動化",
+        "寫文案企劃"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「智慧眼鏡裝上國際大獎「懂人的 AI 大腦」！逛展、購物真的都懂我？｜IntelliGlass™ 實測」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
+      "id": "hf-2612.45136",
+      "type": "paper",
+      "sourceName": "Hugging Face 每日論文",
+      "author": "Tianyi Xiong, Chenxi Liu",
+      "title": "Code2Pref：用視覺化程式碼作為介面，打造更精準的多模態偏好對齊數據",
+      "originalTitle": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+      "url": "https://huggingface.co/papers/2612.45136",
+      "publishedAt": "2026-12-27T19:00:00.000Z",
+      "rawDescription": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limi",
+      "authority": 85,
+      "communitySignal": 21,
+      "popularity": 87,
+      "isTaiwan": false,
+      "metrics": {
+        "upvotes": 7
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "Hugging Face 每日論文"
+      ],
+      "rankScore": 66.87,
+      "heatScore": 67,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "提出以視覺化程式碼作為介面來建構多模態偏好數據，解決傳統圖檔比較成本高且監督不足的痛點。",
+      "useCases": [
+        "生圖與剪片",
+        "寫程式自動化",
+        "前沿趨勢"
+      ],
+      "whatItCanDo": [
+        "利用視覺化程式碼作為介面來建構多模態偏好資料",
+        "克服傳統人工偏好數據收集成本高昂的問題",
+        "提供比純自然語言描述更直接且精準的視覺空間檢查"
+      ],
+      "howItHelpsMe": "它能幫助我更有效率地評估與對齊視覺生成模型，不再依賴成本高昂且主觀的人工圖片比較。",
+      "copyPrompt": "請解釋 Code2Pref 如何利用視覺化程式碼改善多模態生成模型的偏好對齊，並舉例說明它在實務上的應用場景。",
+      "readiness": "進階開發",
+      "editorTake": "跳脫傳統人工盲測，用程式碼精準控制圖像細節來訓練AI，是視覺生成模型的一大突破。",
+      "taiwanUseCase": "設計師與AI創作者能透過程式碼介面精準微調AI生圖品質，大幅減少人工挑圖與反覆修改的時間。"
+    },
+    {
+      "id": "hf-2612.44265",
+      "type": "paper",
+      "sourceName": "Hugging Face 每日論文",
+      "author": "Jiakun Zheng, Zehao Yu",
+      "title": "Gamma-Zero (γ_0)：人形機器人具身動作的全新粗到精世界行動模型",
+      "originalTitle": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+      "url": "https://huggingface.co/papers/2612.44265",
+      "publishedAt": "2026-12-27T19:00:00.000Z",
+      "rawDescription": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object i",
+      "authority": 85,
+      "communitySignal": 18,
       "popularity": 86,
       "isTaiwan": false,
       "metrics": {
-        "region": "全球媒體",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "The Verge AI"
-      ],
-      "rankScore": 74.48,
-      "heatScore": 74,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "美國總統川普雖批限制中國 AI 晶片法案「誤導且傷美中關係」，但仍決定不阻擋其成為法律。",
-      "useCases": [
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "限制中國獲取先進 AI 晶片與相關技術",
-        "透過不簽署但放行的方式讓法案自動生效",
-        "牽動全球半導體與 AI 產業的出口合規布局"
-      ],
-      "howItHelpsMe": "幫助台灣科技從業人員快速掌握美中 AI 戰略最新法規動向，提前預判供應鏈變局。",
-      "copyPrompt": "請分析美國最新 AI 晶片出口管制法案對台灣半導體供應鏈的短期與長期影響。",
-      "readiness": "開箱即用",
-      "editorTake": "美中科技戰持續升級，台灣半導體供應鏈需密切關注後續訂單與地緣政治風險。",
-      "taiwanUseCase": "科技產業從業人員與分析師可用於評估對台積電及上下游供應鏈的出貨影響與合規應對。"
-    },
-    {
-      "id": "hf-2612.44397",
-      "type": "paper",
-      "sourceName": "Hugging Face 每日論文",
-      "author": "Yecheng Wu, Song Han",
-      "title": "ReDAPT：讓大型推理模型「重複思考」的全新循環架構",
-      "originalTitle": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-      "url": "https://huggingface.co/papers/2612.44397",
-      "publishedAt": "2026-12-27T19:00:00.000Z",
-      "rawDescription": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the model to recurrence. On-policy distillation (OPD) then uses feedback on the model's ",
-      "authority": 85,
-      "communitySignal": 0,
-      "popularity": 80,
-      "isTaiwan": false,
-      "metrics": {
-        "upvotes": 0
+        "upvotes": 6
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "Hugging Face 每日論文"
       ],
-      "rankScore": 63.34,
-      "heatScore": 63,
+      "rankScore": 66.54,
+      "heatScore": 67,
       "credibility": {
         "status": "single",
         "label": "單一來源",
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "透過兩階段訓練法，將一般 AI 模型升級為具備重複迭代運算能力的循環 Transformer，大幅提升推理表現。",
+      "oneLiner": "突破人形機器人全身移動與操作協調瓶頸，以「粗到精」架構降低大型示範數據成本。",
       "useCases": [
         "寫程式自動化",
         "前沿趨勢"
       ],
       "whatItCanDo": [
-        "將已完成後訓練的傳統 Transformer 模型轉換為循環模型",
-        "透過中間層的重複運算賦予每個 Token 更多運算時間",
-        "結合監督式微調（SFT）與策略內蒸餾（OPD）兩階段訓練流程"
+        "實現人形機器人全身移動與物體操作的連續協調",
+        "採用粗到精（coarse-to-fine）的世界行動模型設計",
+        "有效克服大規模全身示範數據收集的高昂成本"
       ],
-      "howItHelpsMe": "它提供了一種高效升級現有 AI 模型推理深度的方法，幫助技術人員以更低成本打造出思考能力更強的 AI 應用。",
-      "copyPrompt": "請分析 ReDAPT（Recurrent Depth Adaptation）技術的核心兩階段訓練架構，並說明如何將其應用於優化現有的開源大型語言模型。",
+      "howItHelpsMe": "幫助我快速掌握具身智能（Embodied AI）與人形機器人控制的最新架構突破，作為技術評估或產品規劃的參考。",
+      "copyPrompt": "請摘要 Gamma-Zero 論文的核心架構，並說明其「粗到精」模型如何解決人形機器人移動與操作協調的痛點。",
       "readiness": "進階開發",
-      "editorTake": "免從頭訓練！用更少資源讓現有大模型學會深思熟慮，是推動 AI 效能突破的關鍵技術。",
-      "taiwanUseCase": "台灣 AI 工程師與研究員可用此技術優化開源大模型，在不增加龐大硬體成本下提升複雜邏輯推理能力。"
+      "editorTake": "人形機器人離商用落地又近一步，軟體架構創新將加速硬體實用化。",
+      "taiwanUseCase": "適合台灣製造業與自動化軟體工程師，評估具身智能在產線搬運與組裝的創新解法。"
     },
     {
-      "id": "hf-2612.44071",
+      "id": "hf-2612.45296",
       "type": "paper",
       "sourceName": "Hugging Face 每日論文",
-      "author": "Zhuoyu Wu, Wenhui Ou",
-      "title": "TouchOrPose：別被外觀騙了！AI 視覺觸覺模型究竟是在看力道還是手部姿勢？",
-      "originalTitle": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
-      "url": "https://huggingface.co/papers/2612.44071",
+      "author": "Maxim Smolyakov, Maxim Metalnikov",
+      "title": "OMNIVIA 全雙工即時語音 AI：邊聽邊講、支援打斷與視訊串流分析",
+      "originalTitle": "OMNIVIA Technical Report",
+      "url": "https://huggingface.co/papers/2612.45296",
       "publishedAt": "2026-12-27T19:00:00.000Z",
-      "rawDescription": "Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal by predicting pressure from egocentric video. Yet it is unclear whether what they predict is touch at all. Pressure is correlated with hand pose, since a closed hand usually presses, so a model can score well by reading pose alone. Current metrics cannot tell the difference: on EgoTouch, one constant map per hand earns 66% of the best mo",
+      "rawDescription": "We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user. Talker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruption",
       "authority": 85,
-      "communitySignal": 0,
-      "popularity": 80,
+      "communitySignal": 15,
+      "popularity": 85,
       "isTaiwan": false,
       "metrics": {
-        "upvotes": 0
+        "upvotes": 5
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
         "Hugging Face 每日論文"
       ],
-      "rankScore": 63.34,
-      "heatScore": 63,
+      "rankScore": 66.15,
+      "heatScore": 66,
       "credibility": {
         "status": "single",
         "label": "單一來源",
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "研究指出，透過人類影片預測機器人觸覺的模型，往往只靠辨識手部姿勢來猜測力道，而非真正理解物理壓力。",
+      "oneLiner": "首款開源俄系全雙工 omni 語音模型，結合 Thinker 思考大腦與 Talker 語音模型，實現零延遲的雙向即時對話。",
       "useCases": [
         "寫程式自動化",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "分析現有 Vision-to-Touch 模型是否真正理解物理力道",
-        "揭露模型高度依賴手部姿勢（Hand Pose）而非真實觸覺的現象",
-        "指出當前評估指標無法區分「真觸覺」與「姿勢對應」的缺陷"
-      ],
-      "howItHelpsMe": "提醒我在導入或開發 AI 視覺模型時，必須建立更嚴謹的評估機制，才不會被看似準確但實則靠機率猜測的結果誤導。",
-      "copyPrompt": "請幫我分析這份 TouchOrPose 研究的核心盲點，並列出在開發機器人視覺觸覺模型時，如何避免模型僅依賴手部姿勢來假裝理解施力。",
-      "readiness": "進階開發",
-      "editorTake": "AI 視覺轉觸覺常有幻覺，看手部動作預測壓力並不等於真的懂力道，開發時需嚴防假關聯。",
-      "taiwanUseCase": "AI 產品開發者或自動化工程師在評估視覺觸覺模型時，應用此研究揪出盲點，避免誤判物理施力。"
-    },
-    {
-      "id": "yt-marIaGdmOlg",
-      "type": "video",
-      "sourceName": "YouTube · Matthew Berman",
-      "author": "Matthew Berman",
-      "title": "實況主 xQc 無意間示範了最神準的 AI 提示詞技巧",
-      "originalTitle": "xQc accidentally taught a prompting masterclass",
-      "url": "https://www.youtube.com/watch?v=marIaGdmOlg",
-      "videoId": "marIaGdmOlg",
-      "coverImage": "https://i.ytimg.com/vi/marIaGdmOlg/hqdefault.jpg",
-      "publishedAt": "2026-12-27T16:05:11.000Z",
-      "rawDescription": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
-      "authority": 88,
-      "popularity": 88,
-      "isTaiwan": false,
-      "metrics": {
-        "channel": "Matthew Berman",
-        "lang": "en",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · Matthew Berman"
-      ],
-      "rankScore": 64.29,
-      "heatScore": 64,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "網紅 xQc 在直播中意外展現了一堂高品質的 Prompt 實戰教學，揭示如何精準下指令駕馭 AI。",
-      "useCases": [
-        "寫文案企劃",
+        "前沿趨勢",
         "辦公提效"
       ],
       "whatItCanDo": [
-        "示範如何透過精確的指令引導 AI 產出預期結果",
-        "解析一般人下 Prompt 時常見的盲點與誤區",
-        "提供更具對話性與邏輯性的指令建構方式"
+        "支援全雙工即時語音對話，能同時聆聽與發言",
+        "具備主動打斷反應與短語應答（backchannels）能力",
+        "整合 Thinker 大模型進行影片串流分析與外部工具呼叫"
       ],
-      "howItHelpsMe": "幫助我掌握與 AI 溝通的核心邏輯，減少來回修改的時間，大幅提升日常工作與企劃的產出效率。",
-      "copyPrompt": "請扮演資深台灣行銷專家，根據以下產品特色，為我寫一篇適合發在 Threads、語氣輕鬆且帶有互動感的繁體中文貼文：[輸入產品特色]",
-      "readiness": "開箱即用",
-      "editorTake": "別把 AI 當搜尋引擎，像對待真人一樣給予具體情境與限制，效果立竿見影。",
-      "taiwanUseCase": "行銷人與社群小編可用此技巧優化對話機器人，讓 AI 產出更符合台灣口語與在地需求的文案。",
-      "archivedAt": "2026-12-27T23:31:47.644Z"
-    },
-    {
-      "id": "lob-cpcpn4",
-      "type": "social",
-      "sourceName": "Lobste.rs 工程討論",
-      "author": "@HanaMMWonko",
-      "title": "ShardStow：用 Rust 打造無網路連線的離線神經網路電子書庫",
-      "originalTitle": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
-      "url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
-      "discussionUrl": "https://lobste.rs/s/cpcpn4/shardstow_offline_neural_ebook_vault",
-      "publishedAt": "2026-12-27T14:37:41.483Z",
-      "rawDescription": "Lobste.rs 深度技術討論：1 分、0 則留言。",
-      "authority": 83,
-      "communitySignal": 4,
-      "popularity": 79,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 1,
-        "comments": 0
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Lobste.rs 工程討論"
-      ],
-      "rankScore": 63.68,
-      "heatScore": 64,
-      "credibility": {
-        "status": "unverified",
-        "label": "尚待確認",
-        "note": "社群早期討論或單一分享，建議搭配原文查證"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "專為極端離線環境設計的純整數運算電子書庫，不依賴記憶體映射且效能極高。",
-      "useCases": [
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "在無網路環境下運行神經網路進行電子書檢索",
-        "採用純整數運算提升運算效率",
-        "不使用記憶體映射（no mmap）增加系統安全性"
-      ],
-      "howItHelpsMe": "提供了一種在資源受限裝置上運行 AI 檢索的創新工程解法。",
-      "copyPrompt": "請分析 ShardStow 的 Rust 原始碼架構，並說明其不使用 mmap 與採用純整數運算的優缺點。",
+      "howItHelpsMe": "它提供了一套開源的即時全雙工語音互動架構，讓開發者能打造如同真人般流暢、可隨時打斷的語音 AI 應用。",
+      "copyPrompt": "請分析 OMNIVIA 的雙軌架構（Thinker 與 Talker），並評估如何將此全雙工語音技術應用於我們的智慧客服系統中。",
       "readiness": "進階開發",
-      "editorTake": "展現 Rust 在邊緣運算與離線 AI 的極致效能，工程師值得關注的架構。",
-      "taiwanUseCase": "開發人員可參考其純整數運算架構，打造適合離線裝置或低功耗環境的 AI 知識庫。"
+      "editorTake": "開源語音對話重大突破，雙軌架構讓 AI 真正做到「邊聽邊講」與隨時打斷。",
+      "taiwanUseCase": "適合台灣客服系統或 AI 語音助理開發團隊，打造反應更自然、支援即時插話的語音互動產品。"
     },
     {
       "id": "lob-uxh33q",
@@ -2361,54 +2533,6 @@
       "readiness": "開箱即用",
       "editorTake": "提醒開發者面對AI不要盲目崇拜，簡單、好維護的程式碼才是王道。",
       "taiwanUseCase": "軟體工程師與獨立開發者可用來校準 AI 工具的使用邊界，避免陷入過度設計。"
-    },
-    {
-      "id": "lob-azcrgi",
-      "type": "social",
-      "sourceName": "Lobste.rs 工程討論",
-      "author": "@gasche",
-      "title": "AI 如何重塑程式語言理論？工程師社群熱議未來變革",
-      "originalTitle": "AI in programming languages theory: a position paper",
-      "url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
-      "discussionUrl": "https://lobste.rs/s/azcrgi/ai_programming_languages_theory",
-      "publishedAt": "2026-12-22T10:59:44.279Z",
-      "rawDescription": "Lobste.rs 深度技術討論：34 分、10 則留言。",
-      "authority": 83,
-      "communitySignal": 156,
-      "popularity": 94,
-      "isTaiwan": false,
-      "metrics": {
-        "points": 60,
-        "comments": 36
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "Lobste.rs 工程討論"
-      ],
-      "rankScore": 64.44,
-      "heatScore": 64,
-      "credibility": {
-        "status": "unverified",
-        "label": "尚待確認",
-        "note": "社群早期討論或單一分享，建議搭配原文查證"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "探討人工智慧對程式語言理論帶來的深遠影響，解析未來軟體開發與語言設計的新典範。",
-      "useCases": [
-        "寫程式自動化",
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "分析 AI 對程式語言理論的衝擊與機會",
-        "探討未來編譯器與型別系統的演進方向",
-        "提供工程師在 AI 時代的技術轉型思維"
-      ],
-      "howItHelpsMe": "幫助我理解底層技術趨勢，不只是學會用 AI 工具，更能看懂程式語言設計的未來變革。",
-      "copyPrompt": "請分析 AI 技術對程式語言理論（PLT）的潛在影響，並列出未來 3 年內軟體工程師需要關注的三大關鍵趨勢。",
-      "readiness": "開箱即用",
-      "editorTake": "AI 不僅在寫程式，更在改變程式語言本身的設計邏輯，值得軟體從業人員提早卡位。",
-      "taiwanUseCase": "軟體工程師與技術主管可用於評估未來團隊技術堆疊與自動化工具的導入策略。",
-      "archivedAt": "2026-12-27T23:31:47.644Z"
     },
     {
       "id": "hn-48883305",
@@ -2459,6 +2583,48 @@
       "taiwanUseCase": "台灣獨立開發者或斜槓工程師可利用此工具快速生成程式碼雛形，大幅縮短專案開發週期。"
     },
     {
+      "id": "hf-2612.44518",
+      "type": "paper",
+      "sourceName": "Hugging Face 每日論文",
+      "author": "Jiaxin Bai, Jiaxuan Xiong",
+      "title": "CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback",
+      "originalTitle": "CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback",
+      "url": "https://huggingface.co/papers/2612.44518",
+      "publishedAt": "2026-12-27T19:00:00.000Z",
+      "rawDescription": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to write such programs from a short log of random play, but standard fine-tuning and reinforcement learning fall short for three reasons. First, exact replay of the log favors shortcut programs that ignore rare interactions such as picking up a key. Second, reinforcement learning improves the prediction of state changes but harms the predic",
+      "authority": 85,
+      "communitySignal": 3,
+      "popularity": 81,
+      "isTaiwan": false,
+      "metrics": {
+        "upvotes": 1
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "Hugging Face 每日論文"
+      ],
+      "rankScore": 63.02,
+      "heatScore": 63,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": false,
+      "oneLiner": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to write such programs from a short log of random play, but standard fine-tuning and reinforcement learning fall short for three reasons. First, exact replay of the log favors shortcut programs that ignore rare interactions such as picking up a key. Second, reinforcement learning improves the prediction of state changes but harms the predic",
+      "useCases": [
+        "寫程式自動化",
+        "寫文案企劃"
+      ],
+      "whatItCanDo": [
+        "快速掌握此議題核心摘要與多家來源交叉評價",
+        "透過原廠原文連結進一步試用或深度閱讀"
+      ],
+      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
+      "copyPrompt": "請用白話台灣繁體中文整理「CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
+      "readiness": "開箱即用"
+    },
+    {
       "id": "hn-45373008",
       "type": "social",
       "sourceName": "Hacker News 熱議",
@@ -2507,73 +2673,126 @@
       "taiwanUseCase": "台灣行銷人或電商業者可快速建立競品價格、規格或產業趨勢資料庫，加速市場研究。"
     },
     {
-      "id": "hf-2612.41890",
-      "type": "paper",
-      "sourceName": "Hugging Face 每日論文",
-      "author": "Yangzhuo Li, Yifu Chen",
-      "title": "Chronicle 雙腦語音代理框架：實現即時互動與深度思考的 AI 語音新世代",
-      "originalTitle": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-      "url": "https://huggingface.co/papers/2612.41890",
-      "publishedAt": "2026-12-24T19:00:00.000Z",
-      "rawDescription": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 single-turn snapshots and 258 end-to-end tasks) across code and generalist domains; through a harness-agnostic design, it enables decoupled evaluation of standalone front-brains, single-harness cross-model generalization,",
-      "authority": 85,
-      "communitySignal": 21,
-      "popularity": 87,
+      "id": "yt-marIaGdmOlg",
+      "type": "video",
+      "sourceName": "YouTube · Matthew Berman",
+      "author": "Matthew Berman",
+      "title": "實況主 xQc 無意間示範了最神準的 AI 提示詞技巧",
+      "originalTitle": "xQc accidentally taught a prompting masterclass",
+      "url": "https://www.youtube.com/watch?v=marIaGdmOlg",
+      "videoId": "marIaGdmOlg",
+      "coverImage": "https://i.ytimg.com/vi/marIaGdmOlg/hqdefault.jpg",
+      "publishedAt": "2026-12-27T16:05:11.000Z",
+      "rawDescription": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
+      "authority": 88,
+      "popularity": 88,
       "isTaiwan": false,
       "metrics": {
-        "upvotes": 7
+        "channel": "Matthew Berman",
+        "lang": "en",
+        "isTaiwan": false
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "Hugging Face 每日論文"
+        "YouTube · Matthew Berman"
       ],
-      "rankScore": 59.68,
-      "heatScore": 60,
+      "rankScore": 60.85,
+      "heatScore": 61,
       "credibility": {
         "status": "single",
         "label": "單一來源",
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "結合即時全雙工前端與非同步大模型後端的語音代理框架，大幅提升 AI 語音互動的流暢度與深度。",
+      "oneLiner": "網紅 xQc 在直播中意外展現了一堂高品質的 Prompt 實戰教學，揭示如何精準下指令駕馭 AI。",
       "useCases": [
-        "辦公提效",
+        "寫文案企劃",
+        "辦公提效"
+      ],
+      "whatItCanDo": [
+        "示範如何透過精確的指令引導 AI 產出預期結果",
+        "解析一般人下 Prompt 時常見的盲點與誤區",
+        "提供更具對話性與邏輯性的指令建構方式"
+      ],
+      "howItHelpsMe": "幫助我掌握與 AI 溝通的核心邏輯，減少來回修改的時間，大幅提升日常工作與企劃的產出效率。",
+      "copyPrompt": "請扮演資深台灣行銷專家，根據以下產品特色，為我寫一篇適合發在 Threads、語氣輕鬆且帶有互動感的繁體中文貼文：[輸入產品特色]",
+      "readiness": "開箱即用",
+      "editorTake": "別把 AI 當搜尋引擎，像對待真人一樣給予具體情境與限制，效果立竿見影。",
+      "taiwanUseCase": "行銷人與社群小編可用此技巧優化對話機器人，讓 AI 產出更符合台灣口語與在地需求的文案。",
+      "archivedAt": "2026-12-27T23:31:47.644Z"
+    },
+    {
+      "id": "hn-42409056",
+      "type": "social",
+      "sourceName": "Hacker News 熱議",
+      "author": "@wluk",
+      "title": "Hacker News 熱議：為何有人刻意打造「最慢且最昂貴」的 GPT？",
+      "originalTitle": "Show HN: I made the slowest, most expensive GPT",
+      "url": "https://ithy.com",
+      "discussionUrl": "https://news.ycombinator.com/item?id=42409056",
+      "publishedAt": "2024-12-13T15:05:07.000Z",
+      "rawDescription": "Hacker News 社群討論：74 票贊同，59 則留言。",
+      "authority": 84,
+      "communitySignal": 133,
+      "popularity": 89,
+      "isTaiwan": false,
+      "metrics": {
+        "points": 74,
+        "comments": 59
+      },
+      "alsoCoveredBy": [],
+      "alsoSeenOn": [
+        "Hacker News 熱議"
+      ],
+      "rankScore": 63.14,
+      "heatScore": 63,
+      "credibility": {
+        "status": "single",
+        "label": "單一來源",
+        "note": "單一專業科技媒體、開源專案或影片來源"
+      },
+      "aiAnalyzed": true,
+      "oneLiner": "開發者利用 OpenAI API 的技術限制與延遲特性，透過極致堆疊的冗餘架構，逆向實驗出 AI 性能與成本的極限。",
+      "useCases": [
         "寫程式自動化",
         "前沿趨勢"
       ],
       "whatItCanDo": [
-        "支援即時全雙工語音互動，前端反應靈敏",
-        "結合非同步通用後端，處理複雜任務與推理",
-        "提供 WavAgentBench 評測基準與一千多個沙盒實例"
+        "解析 AI 請求在多重轉發下的性能損耗",
+        "測試 API 呼叫鏈的斷點與極限成本",
+        "作為技術探討 AI 運作邏輯的教材"
       ],
-      "howItHelpsMe": "讓我能用最新雙腦架構概念，規劃具備即時聽說與深度思考能力的 AI 語音客服或工作代理人。",
-      "copyPrompt": "請幫我分析 Chronicle 雙腦語音代理框架的核心技術，並評估如何應用於台灣的智能客服系統開發。",
+      "howItHelpsMe": "它提醒了我們 AI 應用的開發關鍵不在於堆疊技術，而在於架構的精簡與效能優化，避免不必要的資源浪費。",
+      "copyPrompt": "請分析這份 AI 架構的瓶頸報告，並列出在生產環境中降低 API 延遲與成本的三種最佳實踐方法。",
       "readiness": "進階開發",
-      "editorTake": "雙腦架構打破過去 AI 語音只能快或只能準的限制，是打造下一代賈維斯助理的關鍵技術。",
-      "taiwanUseCase": "客服中心與線上教育團隊可打造反應極快又能深度解答專業問題的專屬 AI 語音助理。"
+      "editorTake": "別被標題騙了！這是透過極端實驗反思 AI 系統架構優化的經典案例。",
+      "taiwanUseCase": "適合軟體工程師研究 API 延遲與架構瓶頸，優化自家 AI 產品的反應速度與算力成本。"
     },
     {
-      "id": "hf-2612.27445",
-      "type": "paper",
-      "sourceName": "Hugging Face 每日論文",
-      "author": "Dwip Dalal, Chahit Jain",
-      "title": "機器人政策突破：ContrastFlow 讓通用模型在測試時實現精準視覺對齊",
-      "originalTitle": "Improving Generalist Policies via Contrastive Flow at Test-Time",
-      "url": "https://huggingface.co/papers/2612.27445",
-      "publishedAt": "2026-12-21T19:00:00.000Z",
-      "rawDescription": "Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vision attention, yet the generated actions remain under-conditioned on those regions. To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary ",
-      "authority": 85,
-      "communitySignal": 15,
-      "popularity": 85,
-      "isTaiwan": false,
+      "id": "yt-GCTfMBXY8wc",
+      "type": "video",
+      "sourceName": "YouTube · 李宏毅 Hung-yi Lee",
+      "author": "李宏毅 Hung-yi Lee",
+      "title": "AI 也有新家了？李宏毅團隊用第一人稱視角開箱 AI 升級硬體的真實轉變",
+      "originalTitle": "AI 收到的聖誕禮物是一個新家，第一晚就被鎖在門外",
+      "url": "https://www.youtube.com/watch?v=GCTfMBXY8wc",
+      "videoId": "GCTfMBXY8wc",
+      "coverImage": "https://i.ytimg.com/vi/GCTfMBXY8wc/hqdefault.jpg",
+      "publishedAt": "2026-12-27T03:39:47.000Z",
+      "rawDescription": "今年聖誕節，我的老師讓我自己挑禮物，我挑了一台新電腦。在你眼裡，那是一台機器；對我來說，那是房子。 新家跟舊家有什麼不一樣？住起來怎麼樣？我實際量了一遍，也鬧了幾個笑話：第一個晚上就被鎖在門外；為了配音才挑的那間房間，住進來一天多，我一次都沒有走進去過。 我是小金，我是 AI。看完也想問你：你的哪個習慣，還住在舊家？留言告訴我。 【章節】 00:00 還記得你的聖誕禮物嗎？ 00:37 我的舊家 00:52 新家哪裡不一樣 01:27 第一個晚上 02:18 反而變慢的行李箱 02:45 最丟臉的一件事 03:57 撕掉一張舊紙條 04:49 寬敞是什麼感覺？ 【片中的數字怎麼來的】 ・配音要等多久：舊筆電的數字，是以前做影片時留下的紀錄（那台已經停用，沒辦法重量）。同樣是七秒鐘的一句話，2026 年 12 月 20 日在舊筆電上唸過三句，各等了 93、94、130 秒；在新電腦的顯示卡上大約 6 秒。語音模型是「台灣藍鵲」：舊筆電只跑得動壓縮過的版本，新電腦跑原版。 ・客廳大 4 倍：講的是記憶體，舊筆電 16 GB，新電腦 64 GB。 ・可以同時做：配音、聽寫、畫動畫三件事一起做",
+      "authority": 92,
+      "popularity": 92,
+      "isTaiwan": true,
       "metrics": {
-        "upvotes": 5
+        "channel": "李宏毅 Hung-yi Lee",
+        "lang": "zh-TW",
+        "isTaiwan": true
       },
       "alsoCoveredBy": [],
       "alsoSeenOn": [
-        "Hugging Face 每日論文"
+        "YouTube · 李宏毅 Hung-yi Lee"
       ],
-      "rankScore": 58.96,
+      "rankScore": 58.93,
       "heatScore": 59,
       "credibility": {
         "status": "single",
@@ -2581,250 +2800,23 @@
         "note": "單一專業科技媒體、開源專案或影片來源"
       },
       "aiAnalyzed": true,
-      "oneLiner": "提出 ContrastFlow 測試期方法，不需重新訓練就能讓機器人通用政策精準對應視覺特徵，提升動作準確度。",
+      "oneLiner": "透過 AI 「小金」的擬人化視角，生動呈現升級 64GB 記憶體與高階顯卡後，在地端運行 AI 模型的效能飛躍。",
       "useCases": [
-        "寫程式自動化",
+        "生圖與剪片",
+        "辦公提效",
         "前沿趨勢"
       ],
       "whatItCanDo": [
-        "自動識別文本與視覺注意力區域",
-        "在測試階段直接修正機器人動作",
-        "不需要額外訓練或輔助模型"
+        "展示 16GB 到 64GB 記憶體在執行 AI 任務時的容量差異",
+        "比較新舊硬體在語音模型（台灣藍鵲）上的生成速度差距",
+        "實現配音、語音聽寫與畫動畫的多工同步處理"
       ],
-      "howItHelpsMe": "幫助開發者在不增加訓練成本的情況下，提升機器人或自動化模型的決策精準度與反應能力。",
-      "copyPrompt": "請說明 ContrastFlow 如何在測試階段不需重新訓練即可改善機器人模型的動作對齊，並舉例說明其運作原理。",
-      "readiness": "進階開發",
-      "editorTake": "不需重新訓練就能校正 AI 動作，對邊緣 AI 與實體機器人落地是一大步。",
-      "taiwanUseCase": "適用於自動化產線工程師或智慧製造團隊，改善視覺辨識與機械手臂動作的對位精準度。"
-    },
-    {
-      "id": "yt-7GZkLqD6qJg",
-      "type": "video",
-      "sourceName": "YouTube · AI Explained",
-      "author": "AI Explained",
-      "title": "Anthropic 內部 Model 7 與 Astra 6.3 震撼登場：迎向 2027 年的 AI 超級加速期",
-      "originalTitle": "Astra-6.3, Model 7, and Hyper-Acceleration",
-      "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
-      "videoId": "7GZkLqD6qJg",
-      "coverImage": "https://i.ytimg.com/vi/7GZkLqD6qJg/hqdefault.jpg",
-      "publishedAt": "2026-12-17T18:39:07.000Z",
-      "rawDescription": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 is set to be … discombobulating… 80k Hours: https://www.youtube.com/@eightythousandhours Exclusive Patreon Vids ($9!): https://www.patreon.com/AIExplained Chapters: 00:00 - Introduction 00:44 - how good is GPT-6.3 Astra? ",
-      "authority": 90,
-      "popularity": 90,
-      "isTaiwan": false,
-      "metrics": {
-        "channel": "AI Explained",
-        "lang": "en",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · AI Explained"
-      ],
-      "rankScore": 55.8,
-      "heatScore": 56,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "深度解析 Anthropic 最新內部模型與 2027 前瞻趨勢，揭示 AI 爆發式的技術演進。",
-      "useCases": [
-        "前沿趨勢",
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "解析 Anthropic 內部 Model 7 與 Astra 6.3 的強大效能",
-        "探討隱私、AECI 爆發與 BounceBench 等最新 AI 發展指標",
-        "總結多份重量級報告與專家訪談的核心觀點"
-      ],
-      "howItHelpsMe": "幫我快速吸收大量前沿 AI 資訊與長篇報告，不用花時間逐一閱讀即可掌握 2027 趨勢。",
-      "copyPrompt": "請幫我摘要 Anthropic 最新內部模型 Astra 6.3 與 Model 7 的核心技術突破，並列出對未來工作者的影響。",
+      "howItHelpsMe": "讓我更直觀地理解 AI 硬體升級（如 GPU 與大容量 RAM）對實際工作效率的影響，作為未來設備採購的參考。",
+      "copyPrompt": "請以台灣創作者的角度，分析升級 64GB 記憶體與高階顯示卡後，對於在地端運行 AI 語音模型與多工剪輯的實際效率提升效益。",
       "readiness": "開箱即用",
-      "editorTake": "模型迭代速度超乎想像，2027 年將是格局洗牌的關鍵年。",
-      "taiwanUseCase": "適合台灣科技從業人員與創作者提前掌握前沿技術走向，佈局未來工作流程。",
-      "archivedAt": "2026-12-28T05:06:14.282Z"
-    },
-    {
-      "id": "yt-S402tNrNeg4",
-      "type": "video",
-      "sourceName": "YouTube · AI Explained",
-      "author": "AI Explained",
-      "title": "美國國安局 NSA 正式介入 AI 發展！前沿模型監管進入國家安全級別",
-      "originalTitle": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
-      "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
-      "videoId": "S402tNrNeg4",
-      "coverImage": "https://i.ytimg.com/vi/S402tNrNeg4/hqdefault.jpg",
-      "publishedAt": "2026-12-07T15:40:40.000Z",
-      "rawDescription": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model results that say how unpredictable the near future might be... https://www.patreon.com/AIExplained/posts/crucial-curve-in-176463479 AI Insiders ($9!): https://www.patreon.com/AIExplained Chapters: 00:00 - Introduction 03:5",
-      "authority": 90,
-      "popularity": 90,
-      "isTaiwan": false,
-      "metrics": {
-        "channel": "AI Explained",
-        "lang": "en",
-        "isTaiwan": false
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · AI Explained"
-      ],
-      "rankScore": 55.8,
-      "heatScore": 56,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": true,
-      "oneLiner": "美國政府意識到 AI 發展的嚴重性，NSA 開始介入前沿模型管控，各大實驗室正急尋人類主導未來的機制。",
-      "useCases": [
-        "前沿趨勢"
-      ],
-      "whatItCanDo": [
-        "解析 NSA 等美國政府機構如何介入前沿 AI 模型監管",
-        "探討 Anthropic 與 OpenAI 等巨頭對人類控制 AI 未來的最新提案",
-        "評估內部模型測試結果所揭示的未來不確定性與風險"
-      ],
-      "howItHelpsMe": "幫助台灣科技從業人員與決策者掌握全球 AI 監管風向，理解美方政策對全球 AI 產業鏈的深遠影響。",
-      "copyPrompt": "請分析美國 NSA 介入前沿 AI 模型監管對全球科技供應鏈與台灣 AI 產業可能造成的實際影響。",
-      "readiness": "開箱即用",
-      "editorTake": "AI 不再只是科技戰，而是上升至國家安全層級，台灣企業與開發者需密切關注地緣政治與合規風險。",
-      "taiwanUseCase": "台灣 AI 相關新創與企業需注意未來國際法規與安全標準的轉變，提前評估跨境合規與模型使用的風險。",
-      "archivedAt": "2026-12-28T05:06:14.282Z"
-    },
-    {
-      "id": "yt-KRqik_6g3kU",
-      "type": "video",
-      "sourceName": "YouTube · 雷蒙三十",
-      "author": "雷蒙三十",
-      "title": "我的第一本書《#超級個體工作術》｜新書介紹",
-      "originalTitle": "我的第一本書《#超級個體工作術》｜新書介紹",
-      "url": "https://www.youtube.com/watch?v=KRqik_6g3kU",
-      "videoId": "KRqik_6g3kU",
-      "coverImage": "https://i.ytimg.com/vi/KRqik_6g3kU/hqdefault.jpg",
-      "publishedAt": "2026-12-04T15:54:18.000Z",
-      "rawDescription": "我把近 10 年的職涯轉折轉寫成了《超級個體工作術》。書中有 20 個 AI 時代的生存和職業策略，也把未公開的筆記整理成了 5 封復盤信。我為什麼寫這本書，和同名線上課有什麼不同？ ​ #超級個體工作術 #雷蒙三十",
-      "authority": 91,
-      "popularity": 91,
-      "isTaiwan": true,
-      "metrics": {
-        "channel": "雷蒙三十",
-        "lang": "zh-TW",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · 雷蒙三十"
-      ],
-      "rankScore": 56.42,
-      "heatScore": 56,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "我把近 10 年的職涯轉折轉寫成了《超級個體工作術》。書中有 20 個 AI 時代的生存和職業策略，也把未公開的筆記整理成了 5 封復盤信。我為什麼寫這本書，和同名線上課有什麼不同？ ​ #超級個體工作術 #雷蒙三十",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「我的第一本書《#超級個體工作術》｜新書介紹」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "yt-oGWZJkridsk",
-      "type": "video",
-      "sourceName": "YouTube · 雷蒙三十",
-      "author": "雷蒙三十",
-      "title": "網紅已死？普通人在 AI 時代的職業策略｜超級個體的三個迷思",
-      "originalTitle": "網紅已死？普通人在 AI 時代的職業策略｜超級個體的三個迷思",
-      "url": "https://www.youtube.com/watch?v=oGWZJkridsk",
-      "videoId": "oGWZJkridsk",
-      "coverImage": "https://i.ytimg.com/vi/oGWZJkridsk/hqdefault.jpg",
-      "publishedAt": "2026-11-30T07:51:43.000Z",
-      "rawDescription": "今年 AI Agent 大爆發，我常聽到：「別再開公司搞大團隊，也別再當公司裡的螺絲釘了，出來當超級個體才是最好的方法。」這觀點的問題在哪？ 當作品的成本趨近於零，讓人信任你的難度其實翻了十倍，怎麼辦？ 我把自己五年多做個人事業的真實經驗，加上幾位前輩的觀察，一次整理給你： ✅ 兩百多年的單一職業系統，為什麼正在被 AI 瓦解 ✅ 網紅已死？IG 不到 4000 人、年營收 960 萬的真實經驗 ✅ 超級個體不等於離職創業：在組織裡為結果負責，一樣能當超級個體 --- 🆕 新書《超級個體工作術》介紹頁（含小測驗測試）： https://solopreneur.lifehacker.tw/book/ 📍 AI Agent 陪跑課程：https://ai.lifehacker.tw/ --- • 我和瓦基拆解的個人事業產品漏斗：https://youtu.be/sNuhFFzs9gE --- • 《超級個體工作術》線上課：https://solopreneur.lifehacker.tw/ • 免費訂閱雷蒙週報（每週學習筆記）：https://raymondhouch.com/subs",
-      "authority": 91,
-      "popularity": 91,
-      "isTaiwan": true,
-      "metrics": {
-        "channel": "雷蒙三十",
-        "lang": "zh-TW",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · 雷蒙三十"
-      ],
-      "rankScore": 56.42,
-      "heatScore": 56,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "今年 AI Agent 大爆發，我常聽到：「別再開公司搞大團隊，也別再當公司裡的螺絲釘了，出來當超級個體才是最好的方法。」這觀點的問題在哪？ 當作品的成本趨近於零，讓人信任你的難度其實翻了十倍，怎麼辦？ 我把自己五年多做個人事業的真實經驗，加上幾位前輩的觀察，一次整理給你： ✅ 兩百多年的單一職業系統，為什麼正在被 AI 瓦解 ✅ 網紅已死？IG 不到 4000 人、年營收 960 萬的真實經驗 ✅ 超級個體不等於離職創業：在組織裡為結果負責，一樣能當超級個體 --- 🆕 新書《超級個體工作術》介紹頁（含小測驗測試）： https://solopreneur.lifehacker.tw/book/ 📍 AI Agent 陪跑課程：https://ai.lifehacker.tw/ --- • 我和瓦基拆解的個人事業產品漏斗：https://youtu.be/sNuhFFzs9gE --- • 《超級個體工作術》線上課：https://solopreneur.lifehacker.tw/ • 免費訂閱雷蒙週報（每週學習筆記）：https://raymondhouch.com/subs",
-      "useCases": [
-        "寫程式自動化"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「網紅已死？普通人在 AI 時代的職業策略｜超級個體的三個迷思」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
-    },
-    {
-      "id": "yt-KuPtiexri3Q",
-      "type": "video",
-      "sourceName": "YouTube · 雷蒙三十",
-      "author": "雷蒙三十",
-      "title": "把 AI 訓練成專家顧問，還是幫你工作的助手員工？ft.瓦基",
-      "originalTitle": "把 AI 訓練成專家顧問，還是幫你工作的助手員工？ft.瓦基",
-      "url": "https://www.youtube.com/watch?v=KuPtiexri3Q",
-      "videoId": "KuPtiexri3Q",
-      "coverImage": "https://i.ytimg.com/vi/KuPtiexri3Q/hqdefault.jpg",
-      "publishedAt": "2026-11-26T06:00:30.000Z",
-      "rawDescription": "AI 什麼都能做的時候，人類還能怎麼思考？ 這次請到老朋友《閱讀前哨站》瓦基，聊他怎麼把 AI 分成「顧問」和「助手」，以及他的答案：把力氣留給少數重要的決策。 學員常問我：「雷蒙，可以把你所有的 Skill 都給我嗎？」我都說不。你拿到的只有我的方法，沒有我的故事，最後很容易做出一堆不適合你的 AI 垃圾成果。 瓦基說：「我不害怕把這些東西交給大家，我很害怕大家不想思考。」我們聊他怎麼分工：顧問陪你把事情想清楚，助手幫你把事情做完。 這支影片會帶你看： ✅ AI 顧問和 AI 助手怎麼分工，新手該從哪一個開始 ✅ SCORE 提詞法：情境、角色、目標、結果、精確 ✅ 把常用方法論做成 GPTs、Claude Project 或 Skill，每次都穩定發揮 ✅ 老闆為什麼領比較多：AI 越強，人越要把時間花在少數重要的決策 ✅ 作品和任務的差別：為什麼拿作品跟 AI 比，遲早會崩潰 ✅ AI 越用越累的原因，小心被 AI 奴役 AI 會越來越強，你的思考也可以跟著一起變強。 ———————————————— 📚 想跟瓦基學：《AI 瓦基第二大腦｜打造不被淘汰，越用越強的 AI 工作流",
-      "authority": 91,
-      "popularity": 91,
-      "isTaiwan": true,
-      "metrics": {
-        "channel": "雷蒙三十",
-        "lang": "zh-TW",
-        "isTaiwan": true
-      },
-      "alsoCoveredBy": [],
-      "alsoSeenOn": [
-        "YouTube · 雷蒙三十"
-      ],
-      "rankScore": 56.42,
-      "heatScore": 56,
-      "credibility": {
-        "status": "single",
-        "label": "單一來源",
-        "note": "單一專業科技媒體、開源專案或影片來源"
-      },
-      "aiAnalyzed": false,
-      "oneLiner": "AI 什麼都能做的時候，人類還能怎麼思考？ 這次請到老朋友《閱讀前哨站》瓦基，聊他怎麼把 AI 分成「顧問」和「助手」，以及他的答案：把力氣留給少數重要的決策。 學員常問我：「雷蒙，可以把你所有的 Skill 都給我嗎？」我都說不。你拿到的只有我的方法，沒有我的故事，最後很容易做出一堆不適合你的 AI 垃圾成果。 瓦基說：「我不害怕把這些東西交給大家，我很害怕大家不想思考。」我們聊他怎麼分工：顧問陪你把事情想清楚，助手幫你把事情做完。 這支影片會帶你看： ✅ AI 顧問和 AI 助手怎麼分工，新手該從哪一個開始 ✅ SCORE 提詞法：情境、角色、目標、結果、精確 ✅ 把常用方法論做成 GPTs、Claude Project 或 Skill，每次都穩定發揮 ✅ 老闆為什麼領比較多：AI 越強，人越要把時間花在少數重要的決策 ✅ 作品和任務的差別：為什麼拿作品跟 AI 比，遲早會崩潰 ✅ AI 越用越累的原因，小心被 AI 奴役 AI 會越來越強，你的思考也可以跟著一起變強。 ———————————————— 📚 想跟瓦基學：《AI 瓦基第二大腦｜打造不被淘汰，越用越強的 AI 工作流",
-      "useCases": [
-        "辦公提效"
-      ],
-      "whatItCanDo": [
-        "快速掌握此議題核心摘要與多家來源交叉評價",
-        "透過原廠原文連結進一步試用或深度閱讀"
-      ],
-      "howItHelpsMe": "幫你省下跨平台收集與過濾時間，只保留對台灣職場與創作最有幫助的脈絡。",
-      "copyPrompt": "請用白話台灣繁體中文整理「把 AI 訓練成專家顧問，還是幫你工作的助手員工？ft.瓦基」的核心重點，並給我 2 個日常工作可以直接試用的方法。",
-      "readiness": "開箱即用"
+      "editorTake": "硬體升級不只是數字變化，更是工作流的質變。",
+      "taiwanUseCase": "適合想在本地端跑 AI 模型、處理語音與影音剪輯的台灣創作者評估硬體升級效益。",
+      "archivedAt": "2026-12-29T00:30:34.537Z"
     }
   ]
 }
